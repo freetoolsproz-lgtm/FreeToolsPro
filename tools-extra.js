@@ -337,6 +337,7 @@ function exSetupCropper(tool) {
   };
 
   tool.exCropLoad = async (file) => {
+    const loadRun = async () => {
     const url = URL.createObjectURL(file);
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
     st.src = img; st.natW = img.naturalWidth; st.natH = img.naturalHeight;
@@ -349,6 +350,9 @@ function exSetupCropper(tool) {
     img.style.width = st.dw + 'px'; img.style.height = st.dh + 'px';
     stage.hidden = false;
     initBox();
+    };
+    st.loadPromise = loadRun();
+    return st.loadPromise;
   };
 
   tool.prepareThumb = async function (item) {
@@ -387,7 +391,19 @@ function exSetupCropper(tool) {
 
 async function exProcCrop(tool) {
   const st = tool.cropState;
-  if (!st.src || !st.natW) throw new Error(t('error.noFiles'));
+  // Wait for the preview image if the user clicked Apply during loading.
+  if (st.loadPromise) { try { await st.loadPromise; } catch (e) { /* fall through to direct load */ } }
+  if (!st.src || !st.natW) {
+    const f = tool.items[0] && tool.items[0].file;
+    if (!f) throw new Error(t('error.noFiles'));
+    const im = await loadImageFromFile(f);
+    const fmt0 = tool.val('cropFormat'), jpg0 = fmt0 === 'jpeg';
+    const c0 = makeCanvas(im.naturalWidth, im.naturalHeight, jpg0 ? '#ffffff' : null);
+    c0.getContext('2d').drawImage(im, 0, 0);
+    const b0 = await canvasToBlob(c0, jpg0 ? 'image/jpeg' : 'image/png', 0.92);
+    if (tool.compare && tool.val('cmpOn') && tool.beforeUrl) tool.compare.show(tool.beforeUrl, URL.createObjectURL(b0));
+    return [exResult(b0, 'cropped-image.' + (jpg0 ? 'jpg' : 'png'), im.naturalWidth + '×' + im.naturalHeight, true)];
+  }
   const sx = st.x * st.natW / st.dw, sy = st.y * st.natH / st.dh;
   const sw = st.w * st.natW / st.dw, sh = st.h * st.natH / st.dh;
   const fmt = tool.val('cropFormat'), jpg = fmt === 'jpeg';
