@@ -93,6 +93,18 @@ Every processor is local: Canvas, pdf-lib, pdf.js, JSZip, Tesseract.js, exifr, q
 
 EN / UR / AR / HI with `dir="rtl"` for Urdu and Arabic. Codes, URLs, numbers, dates, Base64 and HEX/RGB stay `dir="ltr"`. All titles, labels, buttons, placeholders and error strings are translated.
 
+## Admin Dashboard (Supabase analytics + auth)
+
+A separate, WordPress-style admin lives at `/admin` (see `admin/index.html`).
+It is noindex and fully separate from the public site in design and
+navigation. Access requires a Supabase Auth session whose user is listed in
+the `admin_users` table (server-side authorization via the
+`require-admin` edge function).
+
+Setup: see [ADMIN_SETUP.md](ADMIN_SETUP.md). Tracking on the public site is
+provided by `supabase-config.js` + `analytics.js` (page views, tool usage,
+unique visitors with country/city only).
+
 ## Deploy
 
 Static folder → Cloudflare Pages (build command empty, output `/`). Replace placeholder `canonical`/`og:url` before going live.

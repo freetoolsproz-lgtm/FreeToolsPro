@@ -58,6 +58,8 @@
   </script>
 
   <!-- ===================== App styles ===================== -->
+  <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
+  <script src="supabase-config.js"></script>
   <link rel="stylesheet" href="style.css" />
 
   <!-- ===================== Client-side libraries =====================
@@ -69,6 +71,7 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
+  <script src="analytics.js" defer></script>
   <script src="app.js" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
   <script src="tools-extra.js" defer></script>

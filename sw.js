@@ -3,6 +3,7 @@ const CACHE = 'freetoolspro-live-v1';
 
 const LOCAL = [
   './', './index.html', './standalone.html', './style.css',
+  './supabase-config.js', './analytics.js',
   './app.js', './tools-extra.js', './tools-daily.js', './tools-pro.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './vendor/pdf-lib.min.js', './vendor/pdf-lib-encrypt.min.js',
