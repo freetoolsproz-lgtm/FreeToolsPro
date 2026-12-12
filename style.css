@@ -1086,3 +1086,6 @@ html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
   .app-header .lang-btn { min-width: 27px; padding-inline: 5px; font-size: 10px; }
   .app-header .icon-btn { width: 32px; height: 32px; }
 }
+
+/* Typing test sentence */
+.tt-sentence { margin-top: 12px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.7; letter-spacing: .02em; }

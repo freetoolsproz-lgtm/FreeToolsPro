@@ -76,6 +76,7 @@
   <script src="tools-pro.js" defer></script>
   <script src="tools-more.js" defer></script>
   <script src="tools-wasm.js" defer></script>
+  <script src="tools-new.js" defer></script>
   <script src="ui-premium.js" defer></script>
 </head>
 
@@ -157,7 +158,7 @@
               <span class="feature-pill"><i data-lucide="user-round-x" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
               <span class="feature-pill"><i data-lucide="droplet-off" class="h-3.5 w-3.5"></i><span data-i18n="hero.b2">No watermarks</span></span>
               <span class="feature-pill"><i data-lucide="infinity" class="h-3.5 w-3.5"></i><span data-i18n="hero.b3">Unlimited &amp; free</span></span>
-              <span class="feature-pill accent"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">70+ pro tools</span></span>
+              <span class="feature-pill accent"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -296,6 +297,16 @@
         <button class="tab-btn" data-route="resume" data-category="text" data-search="ats friendly resume cv builder pdf templates"><i data-lucide="file-user" class="tab-ico"></i><span data-i18n="nav.resume">resume</span></button>
         <button class="tab-btn" data-route="bulk-codes" data-category="daily" data-search="bulk qr barcode generator csv zip download"><i data-lucide="qr-code" class="tab-ico"></i><span data-i18n="nav.bulkCodes">bulk-codes</span></button>
         <button class="tab-btn" data-route="schema-gen" data-category="dev" data-search="schema markup json ld seo meta tags generator"><i data-lucide="search-check" class="tab-ico"></i><span data-i18n="nav.schemaGen">schema-gen</span></button>
+        <button class="tab-btn" data-route="emi-calculator" data-category="text" data-search="emi loan monthly payment calculator"><i data-lucide="calculator" class="tab-ico"></i><span data-i18n="nav.emiCalc">emi-calculator</span></button>
+        <button class="tab-btn" data-route="gst-calculator" data-category="text" data-search="gst tax discount calculator price"><i data-lucide="percent" class="tab-ico"></i><span data-i18n="nav.gstCalc">gst-calculator</span></button>
+        <button class="tab-btn" data-route="sip-calculator" data-category="text" data-search="sip investment mutual fund returns calculator"><i data-lucide="trending-up" class="tab-ico"></i><span data-i18n="nav.sipCalc">sip-calculator</span></button>
+        <button class="tab-btn" data-route="whatsapp-direct" data-category="daily" data-search="whatsapp direct chat wa.me phone link"><i data-lucide="message-circle" class="tab-ico"></i><span data-i18n="nav.whatsapp">whatsapp-direct</span></button>
+        <button class="tab-btn" data-route="circle-dp" data-category="image" data-search="circle profile picture dp maker border"><i data-lucide="circle-user-round" class="tab-ico"></i><span data-i18n="nav.circleDp">circle-dp</span></button>
+        <button class="tab-btn" data-route="meme-generator" data-category="image" data-search="meme generator top bottom text"><i data-lucide="laugh" class="tab-ico"></i><span data-i18n="nav.meme">meme-generator</span></button>
+        <button class="tab-btn" data-route="color-picker" data-category="image" data-search="image color picker eyedropper hex rgb pixel"><i data-lucide="pipette" class="tab-ico"></i><span data-i18n="nav.colorPicker">color-picker</span></button>
+        <button class="tab-btn" data-route="typing-test" data-category="text" data-search="typing speed test wpm accuracy sentences"><i data-lucide="keyboard" class="tab-ico"></i><span data-i18n="nav.typing">typing-test</span></button>
+        <button class="tab-btn" data-route="notepad" data-category="text" data-search="auto save notepad notes localstorage"><i data-lucide="sticky-note" class="tab-ico"></i><span data-i18n="nav.notepad">notepad</span></button>
+        <button class="tab-btn" data-route="list-cleaner" data-category="text" data-search="list cleaner sorter duplicates empty sort numbering"><i data-lucide="list-checks" class="tab-ico"></i><span data-i18n="nav.listCleaner">list-cleaner</span></button>
       </div>
     </nav>
 
@@ -2271,6 +2282,176 @@ HELLO again</textarea></label>
         </div>
       </div>
     </section>
+
+      <!-- 71. EMI CALCULATOR -->
+      <section class="tool-panel" id="panel-emi-calculator" data-tool="emi-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="calculator" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="emi.title">EMI Calculator</h2><p class="panel-desc" data-i18n="emi.desc">Monthly EMI, total interest and total payable for any loan — live.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="emi.amount">Loan amount</span><input type="number" class="input" data-opt="emiAmount" value="500000" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="emi.rate">Annual interest (%)</span><input type="number" class="input" data-opt="emiRate" value="8.5" min="0" step="any" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="emi.years">Tenure (years)</span><input type="number" class="input" data-opt="emiYears" value="5" min="0" step="any" dir="ltr" /></label>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="emi.monthly">Monthly EMI</span><strong data-emi="monthly">—</strong></div>
+          <div class="stat-card"><span data-i18n="emi.interest">Total interest</span><strong data-emi="interest">—</strong></div>
+          <div class="stat-card"><span data-i18n="emi.total">Total payable</span><strong data-emi="total">—</strong></div>
+        </div>
+      </section>
+
+      <!-- 72. GST & DISCOUNT CALCULATOR -->
+      <section class="tool-panel" id="panel-gst-calculator" data-tool="gst-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="percent" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="gst.title">GST &amp; Discount Calculator</h2><p class="panel-desc" data-i18n="gst.desc">Add or remove tax after discount and see the final total instantly.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="gst.price">Price</span><input type="number" class="input" data-opt="gstPrice" value="1000" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="gst.discount">Discount (%)</span><input type="number" class="input" data-opt="gstDisc" value="10" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="gst.tax">Tax / GST (%)</span><input type="number" class="input" data-opt="gstTax" value="18" min="0" dir="ltr" /></label>
+          <div class="field"><span class="field-label" data-i18n="gst.mode">Tax mode</span><div class="segmented" data-seg="gstMode"><button class="seg-btn active" data-value="add" data-i18n="gst.add">Add tax</button><button class="seg-btn" data-value="remove" data-i18n="gst.remove">Remove tax</button></div></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="gst.discounted">Discounted price</span><strong data-gst="discounted">—</strong></div>
+          <div class="stat-card"><span data-i18n="gst.taxAmount">Tax amount</span><strong data-gst="tax">—</strong></div>
+          <div class="stat-card"><span data-i18n="gst.final">Final total</span><strong data-gst="final">—</strong></div>
+        </div>
+      </section>
+
+      <!-- 73. SIP CALCULATOR -->
+      <section class="tool-panel" id="panel-sip-calculator" data-tool="sip-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="trending-up" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="sip.title">SIP Calculator</h2><p class="panel-desc" data-i18n="sip.desc">See how a monthly SIP can grow with compounding returns.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="sip.monthly">Monthly investment</span><input type="number" class="input" data-opt="sipMonthly" value="10000" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="sip.ret">Expected return (%)</span><input type="number" class="input" data-opt="sipReturn" value="12" min="0" step="any" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="sip.years">Time period (years)</span><input type="number" class="input" data-opt="sipYears" value="10" min="0" step="any" dir="ltr" /></label>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="sip.invested">Total invested</span><strong data-sip="invested">—</strong></div>
+          <div class="stat-card"><span data-i18n="sip.returns">Est. returns</span><strong data-sip="returns">—</strong></div>
+          <div class="stat-card"><span data-i18n="sip.maturity">Maturity value</span><strong data-sip="maturity">—</strong></div>
+        </div>
+      </section>
+
+      <!-- 74. WHATSAPP DIRECT -->
+      <section class="tool-panel" id="panel-whatsapp-direct" data-tool="whatsapp-direct" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="message-circle" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="wa.title">WhatsApp Direct Chat</h2><p class="panel-desc" data-i18n="wa.desc">Open a WhatsApp chat without saving the number first.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="wa.code">Country code</span><input type="text" class="input" data-opt="waCode" value="+92" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="wa.phone">Phone number</span><input type="tel" class="input" data-opt="waPhone" placeholder="300 1234567" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="wa.message">Message (optional)</span><input type="text" class="input" data-opt="waMsg" dir="auto" /></label>
+        </div>
+        <label class="field"><span class="field-label" data-i18n="wa.link">Direct link</span><input type="text" class="input" data-wa-out readonly dir="ltr" /></label>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-wa-open><i data-lucide="message-circle" class="btn-ico"></i><span data-i18n="wa.open">Open Chat</span></button>
+          <button class="btn btn-ghost" data-wa-copy><i data-lucide="copy" class="btn-ico"></i><span data-i18n="wa.copy">Copy Link</span></button>
+        </div>
+      </section>
+
+      <!-- 75. CIRCLE DP MAKER -->
+      <section class="tool-panel" id="panel-circle-dp" data-tool="circle-dp" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="circle-user-round" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="dp.title">Circle DP Maker</h2><p class="panel-desc" data-i18n="dp.desc">Turn any photo into a circular profile picture with a colored border.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="dp.color">Border color</span><input type="color" class="color-input" data-opt="dpColor" value="#4f46e5" /></label>
+          <label class="field"><span class="field-label"><span data-i18n="dp.width">Border thickness</span> <b data-val="dpWidth">10</b></span><input type="range" class="range" data-opt="dpWidth" min="0" max="48" value="10" /></label>
+        </div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop a photo</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose photo" /></label>
+        <div class="custom" data-custom><div class="canvas-preview checker" data-dp-preview hidden><canvas data-dp-canvas width="512" height="512"></canvas></div></div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="circle-user-round" class="btn-ico"></i><span data-i18n="dp.generate">Make Circle DP</span></button>
+          <button class="btn btn-ghost" data-dp-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="quote.download">Download PNG</span></button>
+          <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 76. MEME GENERATOR -->
+      <section class="tool-panel" id="panel-meme-generator" data-tool="meme-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="laugh" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="meme.title">Meme Generator</h2><p class="panel-desc" data-i18n="meme.desc">Add bold top and bottom text with a black outline to any image.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="meme.top">Top text</span><input type="text" class="input" data-opt="memeTop" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="meme.bottom">Bottom text</span><input type="text" class="input" data-opt="memeBottom" dir="auto" /></label>
+          <label class="field"><span class="field-label"><span data-i18n="meme.size">Font size</span> <b data-val="memeSize">54</b></span><input type="range" class="range" data-opt="memeSize" min="24" max="110" value="54" /></label>
+        </div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop an image</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose image" /></label>
+        <div class="custom" data-custom><div class="canvas-preview" data-meme-preview hidden><canvas data-meme-canvas></canvas></div></div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="laugh" class="btn-ico"></i><span data-i18n="meme.generate">Make Meme</span></button>
+          <button class="btn btn-ghost" data-meme-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="quote.download">Download PNG</span></button>
+          <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 77. IMAGE COLOR PICKER -->
+      <section class="tool-panel" id="panel-color-picker" data-tool="color-picker" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="pipette" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="cp.title">Image Color Picker</h2><p class="panel-desc" data-i18n="cp.desc">Upload an image and tap any pixel to copy its exact HEX and RGB color.</p></div></div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop an image</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose image" /></label>
+        <div class="custom" data-custom>
+          <div class="b64-work" data-cp-work hidden>
+            <div class="b64-top">
+              <div class="b64-preview"><canvas data-cp-canvas></canvas></div>
+              <div class="color-card">
+                <span class="field-label" data-i18n="b64.pickedColor">Picked color</span>
+                <div class="color-swatch" data-cp-swatch></div>
+                <div class="color-values">
+                  <code data-cp-hex dir="ltr">#000000</code><button class="tiny-btn" data-cp-copy="hex" data-i18n="b64.copyHex">Copy HEX</button>
+                  <code data-cp-rgb dir="ltr">rgb(0, 0, 0)</code><button class="tiny-btn" data-cp-copy="rgb" data-i18n="b64.copyRgb">Copy RGB</button>
+                </div>
+                <p class="field-hint" data-i18n="b64.tapHint">Tap anywhere on the image to pick a color.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 78. TYPING SPEED TEST -->
+      <section class="tool-panel" id="panel-typing-test" data-tool="typing-test" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="keyboard" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="tt.title">Typing Speed Test</h2><p class="panel-desc" data-i18n="tt.desc">Type the sentence and watch your live WPM and accuracy.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="tt.time">Time</span><strong data-tt="time" dir="ltr">00:00</strong></div>
+          <div class="stat-card"><span data-i18n="tt.wpm">WPM</span><strong data-tt="wpm" dir="ltr">0</strong></div>
+          <div class="stat-card"><span data-i18n="tt.accuracy">Accuracy</span><strong data-tt="accuracy" dir="ltr">100%</strong></div>
+        </div>
+        <div class="tt-sentence" data-tt-sentence dir="ltr"></div>
+        <label class="field"><span class="field-label" data-i18n="tt.yourTyping">Your typing</span><textarea class="input code-area" data-opt="ttInput" rows="4" dir="ltr" spellcheck="false"></textarea></label>
+        <div class="panel-actions"><button class="btn btn-primary" data-tt-new><i data-lucide="refresh-cw" class="btn-ico"></i><span data-i18n="tt.newSentence">New Sentence</span></button></div>
+      </section>
+
+      <!-- 79. AUTO-SAVE NOTEPAD -->
+      <section class="tool-panel" id="panel-notepad" data-tool="notepad" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="sticky-note" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="np.title">Auto-Save Notepad</h2><p class="panel-desc" data-i18n="np.desc">Notes save automatically in your browser — nothing leaves your device.</p><span class="page-count" data-np-saved></span></div></div>
+        <label class="field"><textarea class="input code-area" data-opt="npText" rows="11" dir="auto" data-i18n-placeholder="np.placeholder" placeholder="Start typing… your note saves automatically."></textarea></label>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="np.words">Words</span><strong data-np="words">0</strong></div>
+          <div class="stat-card"><span data-i18n="np.chars">Characters</span><strong data-np="chars">0</strong></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-ghost" data-np-copy><i data-lucide="copy" class="btn-ico"></i><span data-i18n="np.copy">Copy</span></button>
+          <button class="btn btn-ghost" data-np-download><i data-lucide="download" class="btn-ico"></i><span data-i18n="np.download">Download .txt</span></button>
+          <button class="btn btn-quiet" data-np-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+      </section>
+
+      <!-- 80. LIST CLEANER & SORTER -->
+      <section class="tool-panel" id="panel-list-cleaner" data-tool="list-cleaner" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="list-checks" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="lc.title">List Cleaner &amp; Sorter</h2><p class="panel-desc" data-i18n="lc.desc">Clean, sort and number any list in one place.</p></div></div>
+        <div class="two-col">
+          <label class="field"><span class="field-label" data-i18n="lc.input">Input list</span><textarea class="input code-area" data-opt="lcInput" rows="9" dir="auto"></textarea></label>
+          <label class="field"><span class="field-label" data-i18n="lc.output">Result</span><textarea class="input code-area" data-lc-out rows="9" dir="auto" readonly></textarea></label>
+        </div>
+        <div class="action-grid">
+          <button class="preset-btn" data-lc="dedupe" data-i18n="lc.dedupe">Remove Duplicates</button>
+          <button class="preset-btn" data-lc="empty" data-i18n="lc.empty">Remove Empty Lines</button>
+          <button class="preset-btn" data-lc="az" data-i18n="lc.az">Sort A–Z</button>
+          <button class="preset-btn" data-lc="za" data-i18n="lc.za">Sort Z–A</button>
+          <button class="preset-btn" data-lc="numbering" data-i18n="lc.numbering">Add Numbering</button>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-ghost" data-lc-copy><i data-lucide="copy" class="btn-ico"></i><span data-i18n="lc.copy">Copy Result</span></button>
+          <button class="btn btn-quiet" data-lc-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+      </section>
 
     <!-- ======================= HOW IT WORKS ======================== -->
     <section class="info-section" id="how-it-works">
