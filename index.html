@@ -83,6 +83,13 @@
 <body class="min-h-screen antialiased selection:bg-indigo-500/30">
   <div class="ambient-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grid-lines"></span></div>
 
+  <div class="top-strip">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <span class="top-strip-item"><i data-lucide="rocket"></i><span data-i18n="saas.topPrivate">100% Private — Files never leave your device.</span></span>
+      <span class="top-strip-item top-strip-fast"><i data-lucide="shield-check"></i><span data-i18n="saas.topFast">Fast • Secure • Free</span></span>
+    </div>
+  </div>
+
   <!-- ============================ HEADER ============================ -->
   <header class="app-header sticky top-0 z-40">
     <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
@@ -98,9 +105,11 @@
       </a>
 
       <nav class="top-links" aria-label="Main navigation">
-        <a href="#tool-grid-section" data-i18n="premium.navTools">Tools</a>
-        <a href="#how-it-works" data-i18n="premium.navHow">How it works</a>
-        <a href="#faq" data-i18n="premium.navFaq">FAQ</a>
+        <a class="active" href="#home" data-i18n="premium.navHome">Home</a>
+        <a href="#library" data-i18n="premium.navTools">Tools</a>
+        <a href="#how-it-works" data-i18n="premium.navAbout">About</a>
+        <a href="#privacy-security" data-i18n="premium.footerPrivacy">Privacy</a>
+        <a href="mailto:freetoolsproz@gmail.com" data-i18n="premium.navContact">Contact</a>
       </nav>
       <div class="flex-1"></div>
 
@@ -148,31 +157,32 @@
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary hero-cta" id="hero-explore">
-                <i data-lucide="sparkles" class="btn-ico"></i><span data-i18n="hero.explore">Explore Tools</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i>
+                <i data-lucide="rocket" class="btn-ico"></i><span data-i18n="hero.explore">Explore Tools</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i>
               </button>
               <button type="button" class="btn btn-ghost hero-demo-btn" id="hero-demo">
                 <i data-lucide="play" class="btn-ico"></i><span data-i18n="hero.demo">Watch Demo</span>
               </button>
             </div>
             <div class="hero-pills">
-              <span class="feature-pill"><i data-lucide="user-round-x" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
+              <span class="feature-pill"><i data-lucide="lock" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
               <span class="feature-pill"><i data-lucide="droplet-off" class="h-3.5 w-3.5"></i><span data-i18n="hero.b2">No watermarks</span></span>
               <span class="feature-pill"><i data-lucide="infinity" class="h-3.5 w-3.5"></i><span data-i18n="hero.b3">Unlimited &amp; free</span></span>
-              <span class="feature-pill accent"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
+              <span class="feature-pill accent"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
-            <span class="hero-orbit"></span>
-            <div class="hero-doc-back"></div>
-            <div class="hero-doc">
-              <span class="hero-doc-head"><i data-lucide="file-text"></i></span>
-              <span class="doc-line w90"></span><span class="doc-line w70"></span><span class="doc-line w85"></span><span class="doc-line w55"></span>
-              <span class="hero-pdf-badge" dir="ltr">PDF</span>
+            <span class="hero-halo halo-1"></span><span class="hero-halo halo-2"></span>
+            <div class="hero-laptop">
+              <div class="hero-screen">
+                <span class="hero-screen-bolt"><i data-lucide="zap"></i></span>
+                <span class="hero-screen-line w85"></span><span class="hero-screen-line w65"></span><span class="hero-screen-line w75"></span>
+              </div>
+              <div class="hero-laptop-base"></div>
             </div>
-            <span class="hero-chip chip-image"><i data-lucide="image"></i></span>
-            <span class="hero-chip chip-crop"><i data-lucide="crop"></i></span>
-            <span class="hero-chip chip-expand"><i data-lucide="expand"></i></span>
-            <span class="hero-chip chip-spark"><i data-lucide="sparkles"></i></span>
+            <span class="hero-chip chip-pdf" dir="ltr">PDF</span>
+            <span class="hero-chip chip-image2"><i data-lucide="image"></i></span>
+            <span class="hero-chip chip-doc"><i data-lucide="file-text"></i></span>
+            <span class="hero-shield"><i data-lucide="shield-check"></i></span>
           </div>
         </div>
       </div>
@@ -220,7 +230,10 @@
 
     <!-- ==================== HOME CATEGORY CARDS ==================== -->
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
-      <div class="home-cat-head"><span class="grid-kicker" data-i18n="lib.categoriesKicker">Browse by category</span><h2 data-i18n="lib.categoriesTitle">Find the right tool in seconds</h2></div>
+      <div class="home-cat-head our-tools-head">
+        <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
+        <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
+      </div>
       <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
 
@@ -316,6 +329,17 @@
       <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
       <span class="grid-count" id="library-count"></span>
     </div>
+
+    <!-- ========================= TRUST STRIP ======================== -->
+    <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">
+      <div class="trust-strip">
+        <span class="trust-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <div class="trust-item"><span class="trust-ico green"><i data-lucide="shield-check"></i></span><span><strong data-i18n="trust.privateT">100% Private</strong><small data-i18n="trust.privateD">On your device</small></span></div>
+        <div class="trust-item"><span class="trust-ico violet"><i data-lucide="zap"></i></span><span><strong data-i18n="trust.fastT">Ultra Fast</strong><small data-i18n="trust.fastD">In Your Browser</small></span></div>
+        <div class="trust-item"><span class="trust-ico pink"><i data-lucide="heart"></i></span><span><strong data-i18n="trust.lovedT">Trusted by Users</strong><small data-i18n="trust.lovedD">Around the world</small></span></div>
+        <div class="trust-item"><span class="trust-ico amber"><i data-lucide="star"></i></span><span><strong data-i18n="trust.toolsT">80+ Pro Tools</strong><small data-i18n="trust.toolsD">And growing</small></span></div>
+      </div>
+    </section>
 
     <!-- ======================= TOOL CARD GRID ====================== -->
     <section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section">
@@ -2558,8 +2582,17 @@ HELLO again</textarea></label>
     </section>
   </main>
 
+  <!-- =========================== CTA BANNER ========================= -->
+  <section class="cta2-wrap mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="cta2-banner reveal">
+      <span class="cta2-ico" aria-hidden="true"><i data-lucide="send"></i></span>
+      <div class="cta2-copy"><h2 data-i18n="cta2.title">Everything you need, one tap away.</h2><p data-i18n="cta2.sub">Fast. Secure. Free.</p></div>
+      <button type="button" class="btn btn-primary cta2-btn" id="cta2-start"><span data-i18n="cta2.button">Start Exploring</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i></button>
+    </div>
+  </section>
+
   <!-- ============================ FOOTER =========================== -->
-  <footer class="app-footer premium-footer">
+  <footer class="app-footer premium-footer" id="site-footer">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -2567,6 +2600,7 @@ HELLO again</textarea></label>
           <strong class="text-lg" data-i18n="app.name">FreeToolsPro</strong>
           <p data-i18n="footer.privacyLine">Private by design. Files never leave your device.</p>
           <div class="footer-pills"><span>100% FREE</span><span>NO UPLOAD</span><span>PWA</span></div>
+          <div class="footer-socials"><a href="https://github.com/freetoolsproz-lgtm/FreeToolsPro" target="_blank" rel="noopener" aria-label="GitHub repository"><i data-lucide="github"></i></a><button type="button" id="to-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button></div>
         </div>
         <div class="footer-col"><h4 data-i18n="premium.footerTools">Tools</h4>
           <a href="#tool-grid-section" data-i18n="find.imageTools">Image Tools</a>

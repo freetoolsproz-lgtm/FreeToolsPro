@@ -1151,6 +1151,110 @@ html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
 /* Typing test sentence */
 .tt-sentence { margin-top: 12px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.7; letter-spacing: .02em; }
 
+/* ============================================================================
+   SAAS REDESIGN V3 — reference-inspired premium surfaces
+   ============================================================================ */
+/* top utility strip */
+.top-strip { background: linear-gradient(90deg, #4c1d95, #6d28d9 45%, #2563eb); color: #fff; }
+.top-strip-inner, .top-strip > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; padding-bottom: 7px; font-size: 11.5px; font-weight: 700; }
+.top-strip-item { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.top-strip-item svg { width: 14px; height: 14px; flex: none; }
+@media (max-width: 520px) { .top-strip-fast { display: none; } .top-strip > div { justify-content: center; } }
+
+/* nav links */
+.top-links a { position: relative; }
+.top-links a.active { color: var(--primary); }
+.top-links a.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+/* hero laptop artwork */
+.hero-halo { position: absolute; left: 50%; top: 56%; border-radius: 50%; pointer-events: none; }
+.halo-1 { width: 480px; height: 160px; transform: translate(-50%,-50%) rotate(-10deg); border: 2px solid color-mix(in srgb, var(--primary) 45%, transparent); }
+.halo-2 { width: 380px; height: 120px; transform: translate(-50%,-50%) rotate(7deg); border: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.hero-laptop { position: absolute; width: min(370px, 82%); left: 50%; top: 47%; transform: translate(-50%,-50%) rotate(-4deg); }
+.hero-screen { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; min-height: 235px; padding: 26px; border-radius: 18px; background: linear-gradient(145deg, #1e1b4b, #4f46e5 58%, #2563eb); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 24px 50px color-mix(in srgb, var(--primary) 38%, transparent); }
+.hero-screen-bolt { display: grid; place-items: center; color: #fff; }
+.hero-screen-bolt svg { width: 66px; height: 66px; fill: #fff; filter: drop-shadow(0 0 18px rgba(165,180,252,.95)); }
+.hero-screen-line { display: block; height: 8px; border-radius: 999px; background: rgba(255,255,255,.38); }
+.hero-screen-line.w85 { width: 85%; } .hero-screen-line.w65 { width: 65%; } .hero-screen-line.w75 { width: 75%; }
+.hero-laptop-base { width: 112%; height: 15px; margin: 9px 0 0 -6%; border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #334155, #0f172a); box-shadow: 0 16px 30px rgba(2,6,23,.35); }
+.chip-pdf { top: 2%; inset-inline-end: 10%; width: 66px; height: 80px; border-radius: 14px; color: #fff; font-size: 17px; font-weight: 900; letter-spacing: .03em; background: linear-gradient(150deg, #e11d48, #be123c); border-color: rgba(255,255,255,.5); transform: rotate(8deg); animation: chipFloat 5s ease-in-out infinite alternate; }
+.chip-image2 { top: 12%; inset-inline-start: 2%; }
+.chip-doc { top: 42%; inset-inline-start: -2%; color: #fff; background: linear-gradient(135deg, #16a34a, #059669); border-color: rgba(255,255,255,.5); animation-delay: -2s; }
+.hero-shield { position: absolute; right: 2%; bottom: 4%; display: grid; place-items: center; width: 86px; height: 86px; border-radius: 28px; color: #fff; background: linear-gradient(140deg, #7c3aed, #2563eb); box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 45%, transparent); transform: rotate(6deg); }
+.hero-shield svg { width: 44px; height: 44px; }
+@media (max-width: 640px) {
+  .hero-laptop { width: 78%; }
+  .hero-screen { min-height: 180px; }
+  .hero-screen-bolt svg { width: 50px; height: 50px; }
+  .chip-pdf { width: 52px; height: 64px; font-size: 14px; }
+  .hero-shield { width: 64px; height: 64px; border-radius: 20px; }
+  .hero-shield svg { width: 32px; height: 32px; }
+}
+
+/* Our Tools panel + category cards */
+#home-categories { margin-top: 16px; padding: 22px; border-radius: 26px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+@media (min-width: 1024px) { .home-cat-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.our-tools-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.our-tools-head h2 { font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+.our-tools-head p { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.our-tools-ico { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #6d28d9, #2563eb); box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 38%, transparent); }
+.our-tools-ico svg { width: 24px; height: 24px; }
+.home-cat-card { position: relative; min-height: 158px; }
+.home-cat-card::after { content: '→'; position: absolute; bottom: 14px; inset-inline-end: 14px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.75); color: #4338ca; font-weight: 900; font-size: 14px; box-shadow: 0 4px 12px rgba(2,6,23,.10); }
+html[dir="rtl"] .home-cat-card::after { content: '←'; }
+.home-cat-card:nth-child(1) { background: linear-gradient(140deg, #ede9fe, #e0e7ff); }
+.home-cat-card:nth-child(2) { background: linear-gradient(140deg, #dbeafe, #e0f2fe); }
+.home-cat-card:nth-child(3) { background: linear-gradient(140deg, #ffe4e6, #fff1f2); }
+.home-cat-card:nth-child(4) { background: linear-gradient(140deg, #dcfce7, #ecfdf5); }
+.home-cat-card:nth-child(5) { background: linear-gradient(140deg, #fef3c7, #fffbeb); }
+.home-cat-card:nth-child(6) { background: linear-gradient(140deg, #ccfbf1, #ecfeff); }
+.home-cat-card .home-cat-body strong { color: #1e1b4b; }
+.home-cat-card .home-cat-body small { color: #475569; }
+.home-cat-count { background: rgba(255,255,255,.72); color: #4338ca; max-width: calc(100% - 44px); }
+.home-cat-card:nth-child(1) .home-cat-ico { background: linear-gradient(135deg,#7c3aed,#4f46e5); }
+.home-cat-card:nth-child(2) .home-cat-ico { background: linear-gradient(135deg,#2563eb,#0284c7); }
+.home-cat-card:nth-child(3) .home-cat-ico { background: linear-gradient(135deg,#e11d48,#be123c); }
+.home-cat-card:nth-child(4) .home-cat-ico { background: linear-gradient(135deg,#16a34a,#059669); }
+.home-cat-card:nth-child(5) .home-cat-ico { background: linear-gradient(135deg,#f59e0b,#f97316); }
+.home-cat-card:nth-child(6) .home-cat-ico { background: linear-gradient(135deg,#0d9488,#0891b2); }
+
+/* Trust strip */
+.trust-wrap { padding-top: 18px; }
+.trust-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; padding: 20px 26px; border-radius: 22px; color: #fff; background: linear-gradient(120deg, #2e1065, #4c1d95 45%, #1e3a8a); box-shadow: 0 18px 40px color-mix(in srgb, var(--primary) 28%, transparent); }
+.trust-shield { display: grid; place-items: center; width: 62px; height: 62px; flex: none; border-radius: 50%; color: #a5b4fc; border: 2px solid rgba(165,180,252,.55); background: rgba(129,140,248,.14); }
+.trust-shield svg { width: 30px; height: 30px; }
+.trust-item { display: flex; align-items: center; gap: 10px; }
+.trust-item strong { display: block; font-size: 13.5px; font-weight: 850; }
+.trust-item small { font-size: 11px; color: rgba(255,255,255,.78); }
+.trust-ico { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; background: rgba(255,255,255,.14); }
+.trust-ico svg { width: 19px; height: 19px; }
+.trust-ico.green { color: #4ade80; } .trust-ico.violet { color: #c4b5fd; } .trust-ico.pink { color: #fb7185; } .trust-ico.amber { color: #fbbf24; }
+.trust-ico.pink svg { fill: #fb7185; } .trust-ico.amber svg { fill: #fbbf24; }
+
+/* Light CTA banner */
+.cta2-wrap { padding-top: 26px; padding-bottom: 6px; }
+.cta2-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 26px 30px; border-radius: 26px; background: linear-gradient(120deg, #ede9fe, #e0f2fe); border: 1px solid var(--border); box-shadow: var(--shadow); }
+html.dark .cta2-banner { background: linear-gradient(120deg, #1e1b4b, #172554); }
+.cta2-ico { display: grid; place-items: center; width: 58px; height: 58px; flex: none; border-radius: 19px; color: #fff; background: linear-gradient(135deg, #6d28d9, #2563eb); transform: rotate(-8deg); box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 35%, transparent); }
+.cta2-ico svg { width: 27px; height: 27px; }
+.cta2-copy h2 { font-size: clamp(20px, 2.6vw, 27px); font-weight: 900; letter-spacing: -.02em; color: var(--text); }
+.cta2-copy p { margin-top: 3px; font-size: 13px; color: var(--muted); }
+.cta2-btn { margin-inline-start: auto; padding: 13px 22px !important; border-radius: 999px !important; }
+@media (max-width: 640px) { .cta2-btn { margin-inline-start: 0; width: 100%; justify-content: center; } .trust-shield { width: 48px; height: 48px; } }
+
+/* Dark premium footer */
+.premium-footer { background: linear-gradient(180deg, #1e1b4b, #0b1026) !important; color: #cbd5e1; border-top: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+.premium-footer .footer-col h4 { color: #fff; }
+.premium-footer .footer-brand p, .premium-footer .footer-col p { color: #94a3b8; }
+.premium-footer .footer-col a { color: #a5b4fc; }
+.premium-footer .footer-col a:hover { color: #fff; }
+.premium-footer .footer-pills span { background: rgba(129,140,248,.18); color: #c7d2fe; }
+.premium-footer .footer-copy { color: #94a3b8; }
+.footer-socials { display: flex; gap: 8px; margin-top: 12px; }
+.footer-socials a, .footer-socials button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #e0e7ff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); transition: .18s; }
+.footer-socials a:hover, .footer-socials button:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+.footer-socials svg { width: 17px; height: 17px; }
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
@@ -2656,6 +2760,7 @@ function setView(mode) {
   const on = (id, visible) => { const el = document.getElementById(id); if (el) el.hidden = !visible; };
   on('home-categories', mode === 'home');
   on('featured-section', mode === 'home');
+  on('trust-strip', mode === 'home');
   on('popular-section', mode === 'home');
   on('library-bar', mode === 'category' || mode === 'all');
   on('tool-grid-section', mode === 'category' || mode === 'all');
@@ -7256,6 +7361,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'Offline capable', 'premium.sec3d': 'Installable PWA with cached libraries for offline use.',
     'premium.footerTools': 'Tools', 'premium.footerExplore': 'Explore', 'premium.footerPrivacy': 'Privacy & security',
     'premium.footerBuilt': 'Built for privacy', 'premium.footerNote': 'No server uploads. No paid APIs. Everything runs in your browser.',
+    'saas.topPrivate': '100% Private — Files never leave your device.', 'saas.topFast': 'Fast • Secure • Free',
+    'premium.navHome': 'Home', 'premium.navAbout': 'About', 'premium.navContact': 'Contact',
+    'ourTools.title': 'Our Tools', 'ourTools.sub': 'Powerful tools at your fingertips',
+    'trust.privateT': '100% Private', 'trust.privateD': 'On your device', 'trust.fastT': 'Ultra Fast', 'trust.fastD': 'In Your Browser',
+    'trust.lovedT': 'Trusted by Users', 'trust.lovedD': 'Around the world', 'trust.toolsT': '80+ Pro Tools', 'trust.toolsD': 'And growing',
+    'cta2.title': 'Everything you need, one tap away.', 'cta2.sub': 'Fast. Secure. Free.', 'cta2.button': 'Start Exploring',
     'promo.title': 'Powerful Online Tools for Everyone', 'promo.sub': 'Fast. Secure. 100% Free.', 'promo.cta': 'Start Now',
     'testi.kicker': 'Loved worldwide', 'testi.title': 'People love FreeToolsPro',
     'testi.t1q': 'I merged and compressed dozens of PDFs without uploading anything sensitive. It just works.', 'testi.t1r': 'Student',
@@ -7278,6 +7389,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'آف لائن قابل', 'premium.sec3d': 'انسٹال ایبل PWA، آف لائن استعمال کے لیے کیش لائبریریاں۔',
     'premium.footerTools': 'ٹولز', 'premium.footerExplore': ' دریچہ', 'premium.footerPrivacy': 'رازداری اور تحفظ',
     'premium.footerBuilt': 'پرائیویسی کے لیے', 'premium.footerNote': 'کوئی سرور اپلوڈ نہیں، کوئی پیڈ API نہیں — سب براؤزر میں۔',
+    'saas.topPrivate': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔', 'saas.topFast': 'تیز • محفوظ • مفت',
+    'premium.navHome': 'ہوم', 'premium.navAbout': 'ہمارے بارے میں', 'premium.navContact': 'رابطہ',
+    'ourTools.title': 'ہمارے ٹولز', 'ourTools.sub': 'طاقتور ٹولز آپ کی انگلیوں پر',
+    'trust.privateT': '100% نجی', 'trust.privateD': 'آپ کے آلے پر', 'trust.fastT': 'انتہائی تیز', 'trust.fastD': 'آپ کے براؤزر میں',
+    'trust.lovedT': 'صارفین کا اعتماد', 'trust.lovedD': 'دنیا بھر میں', 'trust.toolsT': '80+ پیشہ ور ٹولز', 'trust.toolsD': 'اور بڑھتے ہوئے',
+    'cta2.title': 'ہر چیز ایک ٹیپ کے فاصلے پر۔', 'cta2.sub': 'تیز۔ محفوظ۔ مفت۔', 'cta2.button': 'تلاش شروع کریں',
     'promo.title': 'ہر کسی کے لیے طاقتور آن لائن ٹولز', 'promo.sub': 'تیز۔ محفوظ۔ 100% مفت۔', 'promo.cta': 'ابھی شروع کریں',
     'testi.kicker': 'دنیا بھر میں پسندیدہ', 'testi.title': 'لوگ FreeToolsPro پسند کرتے ہیں',
     'testi.t1q': 'میں نے بغیر کچھ اپلوڈ کیے درجنوں PDF ملا کر کمپریس کیے۔ سب بہترین چلا۔', 'testi.t1r': 'طالب علم',
@@ -7300,6 +7417,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'يعمل دون اتصال', 'premium.sec3d': 'تطبيق PWA قابل للتثبيت مع مكتبات مخزّنة.',
     'premium.footerTools': 'الأدوات', 'premium.footerExplore': 'استكشف', 'premium.footerPrivacy': 'الخصوصية والأمان',
     'premium.footerBuilt': 'صُمم للخصوصية', 'premium.footerNote': 'بلا رفع إلى خادم وبلا واجهات مدفوعة — كل شيء في متصفحك.',
+    'saas.topPrivate': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.', 'saas.topFast': 'سريع • آمن • مجاني',
+    'premium.navHome': 'الرئيسية', 'premium.navAbout': 'حولنا', 'premium.navContact': 'اتصل بنا',
+    'ourTools.title': 'أدواتنا', 'ourTools.sub': 'أدوات قوية بين يديك',
+    'trust.privateT': 'خصوصية 100%', 'trust.privateD': 'على جهازك', 'trust.fastT': 'فائق السرعة', 'trust.fastD': 'في متصفحك',
+    'trust.lovedT': 'موثوق من المستخدمين', 'trust.lovedD': 'حول العالم', 'trust.toolsT': 'أكثر من 80 أداة', 'trust.toolsD': 'والمزيد قادم',
+    'cta2.title': 'كل ما تحتاجه بضغطة واحدة.', 'cta2.sub': 'سريع. آمن. مجاني.', 'cta2.button': 'ابدأ الاستكشاف',
     'promo.title': 'أدوات قوية على الإنترنت للجميع', 'promo.sub': 'سريعة. آمنة. مجانية 100%.', 'promo.cta': 'ابدأ الآن',
     'testi.kicker': 'محبوبة حول العالم', 'testi.title': 'الناس يحبون FreeToolsPro',
     'testi.t1q': 'دمجت وضغطت عشرات ملفات PDF دون رفع أي شيء حساس. يعمل ببساطة.', 'testi.t1r': 'طالب',
@@ -7322,6 +7445,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'ऑफ़लाइन सक्षम', 'premium.sec3d': 'इंस्टॉल करने योग्य PWA, कैश लाइब्रेरी के साथ।',
     'premium.footerTools': 'टूल्स', 'premium.footerExplore': 'देखें', 'premium.footerPrivacy': 'गोपनीयता और सुरक्षा',
     'premium.footerBuilt': 'गोपनीयता के लिए', 'premium.footerNote': 'कोई सर्वर अपलोड नहीं, कोई पेड API नहीं — सब ब्राउज़र में।',
+    'saas.topPrivate': '100% निजी — आपकी फ़ाइलें कभी आपके डिवाइस से नहीं जातीं।', 'saas.topFast': 'तेज़ • सुरक्षित • मुफ़्त',
+    'premium.navHome': 'होम', 'premium.navAbout': 'हमारे बारे में', 'premium.navContact': 'संपर्क',
+    'ourTools.title': 'हमारे टूल्स', 'ourTools.sub': 'शक्तिशाली टूल्स आपकी उंगलियों पर',
+    'trust.privateT': '100% निजी', 'trust.privateD': 'आपके डिवाइस पर', 'trust.fastT': 'अल्ट्रा फ़ास्ट', 'trust.fastD': 'आपके ब्राउज़र में',
+    'trust.lovedT': 'उपयोगकर्ताओं का भरोसा', 'trust.lovedD': 'दुनिया भर में', 'trust.toolsT': '80+ प्रो टूल्स', 'trust.toolsD': 'और बढ़ रहे',
+    'cta2.title': 'आपको जो चाहिए, एक टैप की दूरी पर।', 'cta2.sub': 'तेज़। सुरक्षित। मुफ़्त।', 'cta2.button': 'एक्सप्लोर शुरू करें',
     'promo.title': 'सभी के लिए शक्तिशाली ऑनलाइन टूल्स', 'promo.sub': 'तेज़। सुरक्षित। 100% मुफ़्त।', 'promo.cta': 'अभी शुरू करें',
     'testi.kicker': 'दुनिया भर में पसंदीदा', 'testi.title': 'लोग FreeToolsPro को पसंद करते हैं',
     'testi.t1q': 'मैंने बिना कुछ अपलोड किए दर्जनों PDF मर्ज और कंप्रेस किए। सब बढ़िया चला।', 'testi.t1r': 'छात्र',
@@ -7428,6 +7557,11 @@ function initHeroActions() {
     location.hash = '#library';
     setTimeout(() => document.getElementById('tool-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   });
+  document.getElementById('cta2-start')?.addEventListener('click', () => {
+    location.hash = '#library';
+    setTimeout(() => document.getElementById('tool-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  });
+  document.getElementById('to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
 function initPremiumUI() {
@@ -7466,6 +7600,13 @@ function initPremiumUI() {
 <body class="min-h-screen antialiased selection:bg-indigo-500/30">
   <div class="ambient-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grid-lines"></span></div>
 
+  <div class="top-strip">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <span class="top-strip-item"><i data-lucide="rocket"></i><span data-i18n="saas.topPrivate">100% Private — Files never leave your device.</span></span>
+      <span class="top-strip-item top-strip-fast"><i data-lucide="shield-check"></i><span data-i18n="saas.topFast">Fast • Secure • Free</span></span>
+    </div>
+  </div>
+
   <!-- ============================ HEADER ============================ -->
   <header class="app-header sticky top-0 z-40">
     <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
@@ -7481,9 +7622,11 @@ function initPremiumUI() {
       </a>
 
       <nav class="top-links" aria-label="Main navigation">
-        <a href="#tool-grid-section" data-i18n="premium.navTools">Tools</a>
-        <a href="#how-it-works" data-i18n="premium.navHow">How it works</a>
-        <a href="#faq" data-i18n="premium.navFaq">FAQ</a>
+        <a class="active" href="#home" data-i18n="premium.navHome">Home</a>
+        <a href="#library" data-i18n="premium.navTools">Tools</a>
+        <a href="#how-it-works" data-i18n="premium.navAbout">About</a>
+        <a href="#privacy-security" data-i18n="premium.footerPrivacy">Privacy</a>
+        <a href="mailto:freetoolsproz@gmail.com" data-i18n="premium.navContact">Contact</a>
       </nav>
       <div class="flex-1"></div>
 
@@ -7531,31 +7674,32 @@ function initPremiumUI() {
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary hero-cta" id="hero-explore">
-                <i data-lucide="sparkles" class="btn-ico"></i><span data-i18n="hero.explore">Explore Tools</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i>
+                <i data-lucide="rocket" class="btn-ico"></i><span data-i18n="hero.explore">Explore Tools</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i>
               </button>
               <button type="button" class="btn btn-ghost hero-demo-btn" id="hero-demo">
                 <i data-lucide="play" class="btn-ico"></i><span data-i18n="hero.demo">Watch Demo</span>
               </button>
             </div>
             <div class="hero-pills">
-              <span class="feature-pill"><i data-lucide="user-round-x" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
+              <span class="feature-pill"><i data-lucide="lock" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
               <span class="feature-pill"><i data-lucide="droplet-off" class="h-3.5 w-3.5"></i><span data-i18n="hero.b2">No watermarks</span></span>
               <span class="feature-pill"><i data-lucide="infinity" class="h-3.5 w-3.5"></i><span data-i18n="hero.b3">Unlimited &amp; free</span></span>
-              <span class="feature-pill accent"><i data-lucide="sparkles" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
+              <span class="feature-pill accent"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
-            <span class="hero-orbit"></span>
-            <div class="hero-doc-back"></div>
-            <div class="hero-doc">
-              <span class="hero-doc-head"><i data-lucide="file-text"></i></span>
-              <span class="doc-line w90"></span><span class="doc-line w70"></span><span class="doc-line w85"></span><span class="doc-line w55"></span>
-              <span class="hero-pdf-badge" dir="ltr">PDF</span>
+            <span class="hero-halo halo-1"></span><span class="hero-halo halo-2"></span>
+            <div class="hero-laptop">
+              <div class="hero-screen">
+                <span class="hero-screen-bolt"><i data-lucide="zap"></i></span>
+                <span class="hero-screen-line w85"></span><span class="hero-screen-line w65"></span><span class="hero-screen-line w75"></span>
+              </div>
+              <div class="hero-laptop-base"></div>
             </div>
-            <span class="hero-chip chip-image"><i data-lucide="image"></i></span>
-            <span class="hero-chip chip-crop"><i data-lucide="crop"></i></span>
-            <span class="hero-chip chip-expand"><i data-lucide="expand"></i></span>
-            <span class="hero-chip chip-spark"><i data-lucide="sparkles"></i></span>
+            <span class="hero-chip chip-pdf" dir="ltr">PDF</span>
+            <span class="hero-chip chip-image2"><i data-lucide="image"></i></span>
+            <span class="hero-chip chip-doc"><i data-lucide="file-text"></i></span>
+            <span class="hero-shield"><i data-lucide="shield-check"></i></span>
           </div>
         </div>
       </div>
@@ -7603,7 +7747,10 @@ function initPremiumUI() {
 
     <!-- ==================== HOME CATEGORY CARDS ==================== -->
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
-      <div class="home-cat-head"><span class="grid-kicker" data-i18n="lib.categoriesKicker">Browse by category</span><h2 data-i18n="lib.categoriesTitle">Find the right tool in seconds</h2></div>
+      <div class="home-cat-head our-tools-head">
+        <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
+        <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
+      </div>
       <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
 
@@ -7699,6 +7846,17 @@ function initPremiumUI() {
       <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
       <span class="grid-count" id="library-count"></span>
     </div>
+
+    <!-- ========================= TRUST STRIP ======================== -->
+    <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">
+      <div class="trust-strip">
+        <span class="trust-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <div class="trust-item"><span class="trust-ico green"><i data-lucide="shield-check"></i></span><span><strong data-i18n="trust.privateT">100% Private</strong><small data-i18n="trust.privateD">On your device</small></span></div>
+        <div class="trust-item"><span class="trust-ico violet"><i data-lucide="zap"></i></span><span><strong data-i18n="trust.fastT">Ultra Fast</strong><small data-i18n="trust.fastD">In Your Browser</small></span></div>
+        <div class="trust-item"><span class="trust-ico pink"><i data-lucide="heart"></i></span><span><strong data-i18n="trust.lovedT">Trusted by Users</strong><small data-i18n="trust.lovedD">Around the world</small></span></div>
+        <div class="trust-item"><span class="trust-ico amber"><i data-lucide="star"></i></span><span><strong data-i18n="trust.toolsT">80+ Pro Tools</strong><small data-i18n="trust.toolsD">And growing</small></span></div>
+      </div>
+    </section>
 
     <!-- ======================= TOOL CARD GRID ====================== -->
     <section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section">
@@ -9941,8 +10099,17 @@ HELLO again</textarea></label>
     </section>
   </main>
 
+  <!-- =========================== CTA BANNER ========================= -->
+  <section class="cta2-wrap mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="cta2-banner reveal">
+      <span class="cta2-ico" aria-hidden="true"><i data-lucide="send"></i></span>
+      <div class="cta2-copy"><h2 data-i18n="cta2.title">Everything you need, one tap away.</h2><p data-i18n="cta2.sub">Fast. Secure. Free.</p></div>
+      <button type="button" class="btn btn-primary cta2-btn" id="cta2-start"><span data-i18n="cta2.button">Start Exploring</span><i data-lucide="arrow-right" class="btn-ico hero-arrow"></i></button>
+    </div>
+  </section>
+
   <!-- ============================ FOOTER =========================== -->
-  <footer class="app-footer premium-footer">
+  <footer class="app-footer premium-footer" id="site-footer">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -9950,6 +10117,7 @@ HELLO again</textarea></label>
           <strong class="text-lg" data-i18n="app.name">FreeToolsPro</strong>
           <p data-i18n="footer.privacyLine">Private by design. Files never leave your device.</p>
           <div class="footer-pills"><span>100% FREE</span><span>NO UPLOAD</span><span>PWA</span></div>
+          <div class="footer-socials"><a href="https://github.com/freetoolsproz-lgtm/FreeToolsPro" target="_blank" rel="noopener" aria-label="GitHub repository"><i data-lucide="github"></i></a><button type="button" id="to-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button></div>
         </div>
         <div class="footer-col"><h4 data-i18n="premium.footerTools">Tools</h4>
           <a href="#tool-grid-section" data-i18n="find.imageTools">Image Tools</a>

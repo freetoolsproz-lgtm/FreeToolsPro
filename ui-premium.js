@@ -22,6 +22,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'Offline capable', 'premium.sec3d': 'Installable PWA with cached libraries for offline use.',
     'premium.footerTools': 'Tools', 'premium.footerExplore': 'Explore', 'premium.footerPrivacy': 'Privacy & security',
     'premium.footerBuilt': 'Built for privacy', 'premium.footerNote': 'No server uploads. No paid APIs. Everything runs in your browser.',
+    'saas.topPrivate': '100% Private — Files never leave your device.', 'saas.topFast': 'Fast • Secure • Free',
+    'premium.navHome': 'Home', 'premium.navAbout': 'About', 'premium.navContact': 'Contact',
+    'ourTools.title': 'Our Tools', 'ourTools.sub': 'Powerful tools at your fingertips',
+    'trust.privateT': '100% Private', 'trust.privateD': 'On your device', 'trust.fastT': 'Ultra Fast', 'trust.fastD': 'In Your Browser',
+    'trust.lovedT': 'Trusted by Users', 'trust.lovedD': 'Around the world', 'trust.toolsT': '80+ Pro Tools', 'trust.toolsD': 'And growing',
+    'cta2.title': 'Everything you need, one tap away.', 'cta2.sub': 'Fast. Secure. Free.', 'cta2.button': 'Start Exploring',
     'promo.title': 'Powerful Online Tools for Everyone', 'promo.sub': 'Fast. Secure. 100% Free.', 'promo.cta': 'Start Now',
     'testi.kicker': 'Loved worldwide', 'testi.title': 'People love FreeToolsPro',
     'testi.t1q': 'I merged and compressed dozens of PDFs without uploading anything sensitive. It just works.', 'testi.t1r': 'Student',
@@ -44,6 +50,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'آف لائن قابل', 'premium.sec3d': 'انسٹال ایبل PWA، آف لائن استعمال کے لیے کیش لائبریریاں۔',
     'premium.footerTools': 'ٹولز', 'premium.footerExplore': ' دریچہ', 'premium.footerPrivacy': 'رازداری اور تحفظ',
     'premium.footerBuilt': 'پرائیویسی کے لیے', 'premium.footerNote': 'کوئی سرور اپلوڈ نہیں، کوئی پیڈ API نہیں — سب براؤزر میں۔',
+    'saas.topPrivate': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔', 'saas.topFast': 'تیز • محفوظ • مفت',
+    'premium.navHome': 'ہوم', 'premium.navAbout': 'ہمارے بارے میں', 'premium.navContact': 'رابطہ',
+    'ourTools.title': 'ہمارے ٹولز', 'ourTools.sub': 'طاقتور ٹولز آپ کی انگلیوں پر',
+    'trust.privateT': '100% نجی', 'trust.privateD': 'آپ کے آلے پر', 'trust.fastT': 'انتہائی تیز', 'trust.fastD': 'آپ کے براؤزر میں',
+    'trust.lovedT': 'صارفین کا اعتماد', 'trust.lovedD': 'دنیا بھر میں', 'trust.toolsT': '80+ پیشہ ور ٹولز', 'trust.toolsD': 'اور بڑھتے ہوئے',
+    'cta2.title': 'ہر چیز ایک ٹیپ کے فاصلے پر۔', 'cta2.sub': 'تیز۔ محفوظ۔ مفت۔', 'cta2.button': 'تلاش شروع کریں',
     'promo.title': 'ہر کسی کے لیے طاقتور آن لائن ٹولز', 'promo.sub': 'تیز۔ محفوظ۔ 100% مفت۔', 'promo.cta': 'ابھی شروع کریں',
     'testi.kicker': 'دنیا بھر میں پسندیدہ', 'testi.title': 'لوگ FreeToolsPro پسند کرتے ہیں',
     'testi.t1q': 'میں نے بغیر کچھ اپلوڈ کیے درجنوں PDF ملا کر کمپریس کیے۔ سب بہترین چلا۔', 'testi.t1r': 'طالب علم',
@@ -66,6 +78,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'يعمل دون اتصال', 'premium.sec3d': 'تطبيق PWA قابل للتثبيت مع مكتبات مخزّنة.',
     'premium.footerTools': 'الأدوات', 'premium.footerExplore': 'استكشف', 'premium.footerPrivacy': 'الخصوصية والأمان',
     'premium.footerBuilt': 'صُمم للخصوصية', 'premium.footerNote': 'بلا رفع إلى خادم وبلا واجهات مدفوعة — كل شيء في متصفحك.',
+    'saas.topPrivate': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.', 'saas.topFast': 'سريع • آمن • مجاني',
+    'premium.navHome': 'الرئيسية', 'premium.navAbout': 'حولنا', 'premium.navContact': 'اتصل بنا',
+    'ourTools.title': 'أدواتنا', 'ourTools.sub': 'أدوات قوية بين يديك',
+    'trust.privateT': 'خصوصية 100%', 'trust.privateD': 'على جهازك', 'trust.fastT': 'فائق السرعة', 'trust.fastD': 'في متصفحك',
+    'trust.lovedT': 'موثوق من المستخدمين', 'trust.lovedD': 'حول العالم', 'trust.toolsT': 'أكثر من 80 أداة', 'trust.toolsD': 'والمزيد قادم',
+    'cta2.title': 'كل ما تحتاجه بضغطة واحدة.', 'cta2.sub': 'سريع. آمن. مجاني.', 'cta2.button': 'ابدأ الاستكشاف',
     'promo.title': 'أدوات قوية على الإنترنت للجميع', 'promo.sub': 'سريعة. آمنة. مجانية 100%.', 'promo.cta': 'ابدأ الآن',
     'testi.kicker': 'محبوبة حول العالم', 'testi.title': 'الناس يحبون FreeToolsPro',
     'testi.t1q': 'دمجت وضغطت عشرات ملفات PDF دون رفع أي شيء حساس. يعمل ببساطة.', 'testi.t1r': 'طالب',
@@ -88,6 +106,12 @@ const PREMIUM_I18N = {
     'premium.sec3t': 'ऑफ़लाइन सक्षम', 'premium.sec3d': 'इंस्टॉल करने योग्य PWA, कैश लाइब्रेरी के साथ।',
     'premium.footerTools': 'टूल्स', 'premium.footerExplore': 'देखें', 'premium.footerPrivacy': 'गोपनीयता और सुरक्षा',
     'premium.footerBuilt': 'गोपनीयता के लिए', 'premium.footerNote': 'कोई सर्वर अपलोड नहीं, कोई पेड API नहीं — सब ब्राउज़र में।',
+    'saas.topPrivate': '100% निजी — आपकी फ़ाइलें कभी आपके डिवाइस से नहीं जातीं।', 'saas.topFast': 'तेज़ • सुरक्षित • मुफ़्त',
+    'premium.navHome': 'होम', 'premium.navAbout': 'हमारे बारे में', 'premium.navContact': 'संपर्क',
+    'ourTools.title': 'हमारे टूल्स', 'ourTools.sub': 'शक्तिशाली टूल्स आपकी उंगलियों पर',
+    'trust.privateT': '100% निजी', 'trust.privateD': 'आपके डिवाइस पर', 'trust.fastT': 'अल्ट्रा फ़ास्ट', 'trust.fastD': 'आपके ब्राउज़र में',
+    'trust.lovedT': 'उपयोगकर्ताओं का भरोसा', 'trust.lovedD': 'दुनिया भर में', 'trust.toolsT': '80+ प्रो टूल्स', 'trust.toolsD': 'और बढ़ रहे',
+    'cta2.title': 'आपको जो चाहिए, एक टैप की दूरी पर।', 'cta2.sub': 'तेज़। सुरक्षित। मुफ़्त।', 'cta2.button': 'एक्सप्लोर शुरू करें',
     'promo.title': 'सभी के लिए शक्तिशाली ऑनलाइन टूल्स', 'promo.sub': 'तेज़। सुरक्षित। 100% मुफ़्त।', 'promo.cta': 'अभी शुरू करें',
     'testi.kicker': 'दुनिया भर में पसंदीदा', 'testi.title': 'लोग FreeToolsPro को पसंद करते हैं',
     'testi.t1q': 'मैंने बिना कुछ अपलोड किए दर्जनों PDF मर्ज और कंप्रेस किए। सब बढ़िया चला।', 'testi.t1r': 'छात्र',
@@ -194,6 +218,11 @@ function initHeroActions() {
     location.hash = '#library';
     setTimeout(() => document.getElementById('tool-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   });
+  document.getElementById('cta2-start')?.addEventListener('click', () => {
+    location.hash = '#library';
+    setTimeout(() => document.getElementById('tool-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  });
+  document.getElementById('to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
 function initPremiumUI() {
