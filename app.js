@@ -1,0 +1,1700 @@
+/* ============================================================================
+   FreeToolsPro — app.js
+   Fully client-side image & PDF toolkit. No network requests for file data.
+
+   Structure:
+     1. i18n dictionaries (EN / UR / AR / HI)
+     2. Generic helpers (bytes, download, canvas, image decoding, toasts)
+     3. ToolApp framework (drop zone, file queue, reordering, progress, results)
+     4. Six process functions (the actual converters)
+     5. Theme, language, hash routing, bootstrap
+   ============================================================================ */
+
+'use strict';
+
+/* ==========================================================================
+   1. TRANSLATIONS
+   Every visible string lives here. `t(key)` falls back to English.
+   ========================================================================== */
+const I18N = {
+  en: {
+    'app.name': 'FreeToolsPro', 'app.sub': 'Work Smarter. Faster.',
+    'header.privacy': '100% Private — Files never leave your device.',
+    'hero.title': 'All Your Image & PDF Tools. One Place. Zero Uploads.', 'hero.l1': 'All Your', 'hero.l2': 'Image & PDF Tools.', 'hero.l3': 'One Place.', 'hero.l4': 'Zero Uploads.', 'hero.explore': 'Explore Tools', 'hero.demo': 'Watch Demo',
+    'hero.sub': 'Convert, compress, resize, merge and edit files right in your browser. Fast, secure and completely free.',
+    'hero.b1': 'No sign-up', 'hero.b2': 'No watermarks', 'hero.b3': 'Unlimited & free',
+    'nav.converter': 'Convert', 'nav.compressor': 'Compress', 'nav.resizer': 'Resize',
+    'nav.imagetopdf': 'Images → PDF', 'nav.mergepdf': 'Merge PDF', 'nav.splitpdf': 'Split / PDF→Img',
+    'common.dropTitle': 'Drag & drop files here', 'common.dropSub': 'or click to browse',
+    'common.dropHint': 'Everything stays on your device', 'common.zip': 'Download All (ZIP)',
+    'common.pasteHint': 'You can also paste an image (Ctrl/⌘ + V)', 'common.clear': 'Clear', 'common.download': 'Download', 'common.remove': 'Remove',
+    'common.up': 'Move up', 'common.down': 'Move down',
+    'status.queued': 'Queued', 'status.working': 'Working', 'status.done': 'Done', 'status.error': 'Error',
+    'out.empty': 'Your results will appear here', 'out.title': 'Results',
+    'out.saved': 'saved', 'out.stripped': 'metadata stripped', 'out.pages': 'pages',
+    'conv.title': 'Image Format Converter', 'conv.desc': 'Convert JPG, PNG, BMP or WebP to WebP, PNG or JPG locally.',
+    'conv.format': 'Output format', 'conv.quality': 'Quality', 'conv.action': 'Convert Images',
+    'comp.title': 'Smart Image Compressor', 'comp.desc': 'Compress up to 30 images by quality or a target KB size. Aspect ratio preserved.',
+    'comp.mode': 'Compression mode', 'comp.modeQuality': 'By quality', 'comp.modeSize': 'By target size',
+    'comp.quality': 'Quality', 'comp.target': 'Target size (KB)',
+    'comp.targetHint': 'We auto-tune quality & scale to get as close as possible.',
+    'comp.maxWidth': 'Max width (0 = original)', 'comp.action': 'Compress Images',
+    'res.title': 'Image Resizer & Metadata Stripper', 'res.desc': 'Resize by presets or custom size. EXIF/GPS metadata is stripped automatically.',
+    'res.mode': 'Resize mode', 'res.preset': 'Preset', 'res.custom': 'Custom',
+    'res.width': 'Width (px)', 'res.height': 'Height (px)', 'res.lock': 'Lock aspect ratio (uses source image)',
+    'res.fit': 'Fit mode', 'res.fitCover': 'Cover — crop to fill', 'res.fitContain': 'Contain — fit inside',
+    'res.fitStretch': 'Stretch — exact size', 'res.action': 'Resize & Strip Metadata',
+    'i2p.title': 'Images to PDF', 'i2p.desc': 'Combine images into one PDF. Reorder them, then choose page size and margin.',
+    'i2p.pageSize': 'Page size', 'i2p.a4': 'A4 (210×297 mm)', 'i2p.fit': 'Fit to image',
+    'i2p.margin': 'Margin (mm)', 'i2p.reorderHint': 'Use the ↑ ↓ buttons to reorder pages before creating the PDF.',
+    'i2p.action': 'Create PDF',
+    'merge.title': 'Merge PDF', 'merge.desc': 'Combine multiple PDFs into one document. Drag or use arrows to reorder.',
+    'merge.reorderHint': 'Files are merged in the order shown. Use ↑ ↓ to change it.', 'merge.action': 'Merge PDFs',
+    'split.title': 'Split / Extract PDF & PDF to Image', 'split.desc': 'Extract page ranges into a new PDF, or render pages to JPG/WebP images.',
+    'split.mode': 'Mode', 'split.extract': 'Extract pages', 'split.toImages': 'PDF to images',
+    'split.range': 'Page range', 'split.rangeHint': 'Use commas and hyphens: 1-3, 5, 8-10. Leave blank for all pages.',
+    'split.imgFormat': 'Image format', 'split.scale': 'Render scale (2 = 144 DPI)', 'split.action': 'Process PDF',
+    'how.kicker': 'Simple by design', 'how.title': 'How it works', 'how.sub': 'Four steps. No uploads. No waiting.',
+    'how.s1t': 'Choose a Tool', 'how.s1d': 'Select the tool you need to get started.',
+    'how.s2t': 'Select Your File', 'how.s2d': 'Add your file or paste it here.',
+    'how.s3t': 'Process Instantly', 'how.s3d': 'Get the result in seconds, right in your browser.',
+    'how.s4t': 'Download Result', 'how.s4d': 'Save your file instantly.',
+    'faq.kicker': 'Good to know', 'faq.title': 'Frequently asked questions', 'faq.sub': 'Everything you might be wondering about.',
+    'faq.q1': 'Are my files uploaded anywhere?', 'faq.a1': 'No. Every conversion runs inside your browser using JavaScript. Your files are never sent to a server, so they stay on your device.',
+    'faq.q2': 'Does it work offline?', 'faq.a2': 'After the page and its libraries have loaded once, yes — all processing is local. A local copy of the libraries is bundled for extra reliability.',
+    'faq.q3': 'Is there a file size or count limit?', 'faq.a3': 'There is no upload limit because there is no upload. Very large files use your device memory, so batches are kept reasonable (30 images at a time).',
+    'faq.q4': 'What image formats are supported?', 'faq.a4': 'Input supports JPG, PNG, BMP, WebP and GIF (via canvas). Output options are WebP, PNG and JPG.',
+    'faq.q5': 'Is EXIF / GPS metadata removed?', 'faq.a5': 'Yes. The Resizer redraws each image on a canvas, which strips all embedded metadata including location data.',
+    'faq.q6': 'Is it really free?', 'faq.a6': 'Yes — completely free, with no sign-up and no watermarks. You can deploy this page as a static site anywhere.',
+    'footer.privacyLine': 'Private by design. Files never leave your device.', 'footer.rights': '© 2026 FreeToolsPro. Built for privacy.',
+    'error.noFiles': 'Add some files first.', 'error.unsupported': 'Unsupported file type skipped.',
+    'error.tooMany': 'Maximum file limit reached.', 'error.generic': 'Something went wrong. Please try again.', 'error.libs': 'Some libraries could not be loaded. Check your connection.', 'error.exifrLib': 'Metadata reader unavailable.', 'error.qrLib': 'QR library unavailable.', 'error.ocrLib': 'OCR engine unavailable.', 'error.encryptLib': 'PDF encryption library unavailable.', 'error.pdfLibs': 'PDF libraries unavailable.',
+    'error.badRange': 'That page range is invalid.', 'error.noPages': 'No pages matched that range.',
+    'toast.done': 'Done — results ready', 'toast.zipping': 'Building ZIP…', 'toast.zipDone': 'ZIP downloaded', 'fav.title': 'Favorites', 'fav.pin': 'Pin / unpin tool', 'fav.added': 'Tool pinned', 'fav.removed': 'Tool unpinned', 'find.dev': 'Developer Tools', 'find.allSub': 'Every tool in one place', 'find.imageToolsSub': 'Edit, design & brand', 'find.pdfToolsSub': 'Merge, sign & secure', 'find.textCalcSub': 'Write, count & calculate', 'find.dailySub': 'Everyday browser tools', 'find.devSub': 'Code, data & SEO', 'palette.title': 'Jump to a tool', 'palette.placeholder': 'Search all tools, categories and actions...', 'palette.results': 'tools', 'palette.empty': 'No tools found.', 'palette.hint': 'Use ↑ ↓ to navigate, Enter to open, Esc to close', 'palette.close': 'Close', 'grid.kicker': 'Tool library', 'grid.title': 'Everything you need, one tap away', 'grid.tools': 'tools', 'grid.back': 'All tools', 'lib.allTools': 'All tools', 'lib.viewAll': 'View all tools', 'lib.loadMore': 'Load more tools', 'lib.categoriesKicker': 'Browse by category', 'lib.categoriesTitle': 'Find the right tool in seconds', 'cmp.enable': 'Before / After comparison', 'cmp.color': 'Divider color', 'cmp.before': 'BEFORE', 'cmp.after': 'AFTER', 'cmp.hint': 'Drag the line to compare',
+  },
+
+  ur: {
+    'app.name': 'FreeToolsPro', 'app.sub': 'سمارٹ کام کریں۔ تیز کام کریں۔',
+    'header.privacy': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔',
+    'hero.title': 'آپ کے تمام تصویر اور پی ڈی ایف ٹولز۔ ایک جگہ۔ بغیر اپلوڈ۔', 'hero.l1': 'آپ کے تمام', 'hero.l2': 'تصویر اور پی ڈی ایف ٹولز۔', 'hero.l3': 'ایک جگہ۔', 'hero.l4': 'بغیر اپلوڈ۔', 'hero.explore': 'ٹولز دیکھیں', 'hero.demo': 'ڈیمو دیکھیں',
+    'hero.sub': 'تصاویر اور فائلوں کو اپنے براؤزر میں ہی بدلیں، سکیڑیں، ری سائز کریں، ملایں اور الگ کریں۔ کچھ بھی سرور پر نہیں بھیجا جاتا۔',
+    'hero.b1': 'بغیر سائن اپ', 'hero.b2': 'بغیر واٹر مارک', 'hero.b3': 'لامحدت اور مفت',
+    'nav.converter': 'تبدیل کریں', 'nav.compressor': 'کمپریس', 'nav.resizer': 'ری سائز',
+    'nav.imagetopdf': 'تصاویر → پی ڈی ایف', 'nav.mergepdf': 'پی ڈی ایف ملائیں', 'nav.splitpdf': 'الگ کریں / تصویر',
+    'common.dropTitle': 'فائلیں یہاں چھوڑیں', 'common.dropSub': 'یا براؤز کرنے کے لیے کلک کریں',
+    'common.dropHint': 'سب کچھ آپ کے آلے پر رہتا ہے', 'common.zip': 'سب ZIP میں ڈاؤن لوڈ کریں',
+    'common.pasteHint': 'آپ تصویر پیسٹ بھی کر سکتے ہیں (Ctrl/⌘ + V)', 'common.clear': 'صاف کریں', 'common.download': 'ڈاؤن لوڈ', 'common.remove': 'ہٹائیں',
+    'common.up': 'اوپر لے جائیں', 'common.down': 'نیچے لے جائیں',
+    'status.queued': 'قطار میں', 'status.working': 'جاری ہے', 'status.done': 'مکمل', 'status.error': 'خرابی',
+    'out.empty': 'آپ کے نتائج یہاں ظاہر ہوں گے', 'out.title': 'نتائج',
+    'out.saved': 'بچایا گیا', 'out.stripped': 'میٹا ڈیٹا ہٹایا گیا', 'out.pages': 'صفحات',
+    'conv.title': 'تصویر فارمیٹ کنورٹر', 'conv.desc': 'JPG، PNG، BMP یا WebP کو مقامی طور پر WebP، PNG یا JPG میں بدلیں۔',
+    'conv.format': 'آؤٹ پٹ فارمیٹ', 'conv.quality': 'کوالٹی', 'conv.action': 'تصاویر تبدیل کریں',
+    'comp.title': 'سمارٹ اميج کمپریسر', 'comp.desc': '30 تک تصاویر کو کوالٹی یا KB سائز کے مطابق کمپریس کریں۔ تناسب برقرار رہتا ہے۔',
+    'comp.mode': 'کمپریشن موڈ', 'comp.modeQuality': 'کوالٹی کے حساب', 'comp.modeSize': 'سائز کے حساب',
+    'comp.quality': 'کوالٹی', 'comp.target': 'ہدف سائز (KB)',
+    'comp.targetHint': 'ہم کوالٹی اور سائز خودکار ایڈجسٹ کرتے ہیں۔',
+    'comp.maxWidth': 'زیادہ سے زیادہ چوڑائی (0 = اصل)', 'comp.action': 'تصاویر کمپریس کریں',
+    'res.title': 'تصویر ری سائز اور میٹا ڈیٹا ہٹانا', 'res.desc': 'پری سیٹ یا حسبِ سائز ری سائز کریں۔ EXIF/GPS میٹا ڈیٹا خودکار ہٹایا جاتا ہے۔',
+    'res.mode': 'ری سائز موڈ', 'res.preset': 'پری سیٹ', 'res.custom': 'حسبِ سائز',
+    'res.width': 'چوڑائی (px)', 'res.height': 'اونچائی (px)', 'res.lock': 'تناسب بند کریں (اصل تصویر سے)',
+    'res.fit': 'فٹ موڈ', 'res.fitCover': 'کاور — کاٹ کر بھریں', 'res.fitContain': 'کنٹین — اندر فٹ کریں',
+    'res.fitStretch': 'اسٹریچ — بالکل سائز', 'res.action': 'ری سائز اور میٹا ڈیٹا ہٹائیں',
+    'i2p.title': 'تصاویر سے پی ڈی ایف', 'i2p.desc': 'کئی تصاویر کو ایک پی ڈی ایف میں ملائیں۔ ترتیب بدلیں، صفحہ سائز اور حاشیہ چنیں۔',
+    'i2p.pageSize': 'صفحہ سائز', 'i2p.a4': 'A4 (210×297 mm)', 'i2p.fit': 'تصویر کے مطابق',
+    'i2p.margin': 'حاشیہ (mm)', 'i2p.reorderHint': 'پی ڈی ایف بنانے سے پہلے ↑ ↓ بٹنوں سے صفحات کی ترتیب بدلیں۔',
+    'i2p.action': 'پی ڈی ایف بنائیں',
+    'merge.title': 'پی ڈی ایف ملائیں', 'merge.desc': 'کئی پی ڈی ایف کو ایک دستاویز میں ملائیں۔ ترتیب بدلنے کے لیے گھسیٹیں یا تیر استعمال کریں۔',
+    'merge.reorderHint': 'فائلیں دکھائی گئی ترتیب میں ملیں گی۔ بدلنے کے لیے ↑ ↓ استعمال کریں۔', 'merge.action': 'پی ڈی ایف ملائیں',
+    'split.title': 'پی ڈی ایف الگ کریں / تصویر بنائیں', 'split.desc': 'صفحات کی حد نکال کر نیا پی ڈی ایف بنائیں، یا صفحات کو JPG/WebP تصاویر میں بدلیں۔',
+    'split.mode': 'موڈ', 'split.extract': 'صفحات نکالیں', 'split.toImages': 'پی ڈی ایف سے تصاویر',
+    'split.range': 'صفحات کی حد', 'split.rangeHint': 'کاما اور ہائفن استعمال کریں: 1-3، 5، 8-10۔ سب کے لیے خالی چھوڑیں۔',
+    'split.imgFormat': 'تصویر فارمیٹ', 'split.scale': 'رینڈر اسکیل (2 = 144 DPI)', 'split.action': 'پی ڈی ایف پر عمل کریں',
+    'how.kicker': 'سادہ ڈیزائن', 'how.title': 'یہ کیسے کام کرتا ہے', 'how.sub': 'چار قدم۔ بغیر اپلوڈ۔ بغیر انتظار۔',
+    'how.s1t': 'ٹول چنیں', 'how.s1d': 'اوپر والے ٹیبز سے مطلوبہ کنورٹر چنیں۔',
+    'how.s2t': 'فائلیں چھوڑیں', 'how.s2d': 'فائلیں گھسیٹ کر لائیں یا براؤز کریں۔ جتنی چاہیں شامل کریں۔',
+    'how.s3t': 'آپشنز طے کریں', 'how.s3d': 'فارمیٹ، کوالٹی، سائز یا صفحات کی حد چنیں۔',
+    'how.s4t': 'فوراً ڈاؤن لوڈ', 'how.s4d': 'ہر فائل الگ یا سب ایک ZIP میں محفوظ کریں۔',
+    'faq.kicker': 'جاننے کے لیے', 'faq.title': 'عام سوالات اور جوابات', 'faq.sub': 'سب کچھ جو آپ سوچ سکتے ہیں۔',
+    'faq.q1': 'کیا میری فائلیں کہیں اپلوڈ ہوتی ہیں؟', 'faq.a1': 'نہیں۔ ہر تبدیلی آپ کے براؤزر میں جاوا اسکرپٹ سے ہوتی ہے۔ فائلیں کبھی سرور پر نہیں جاتیں۔',
+    'faq.q2': 'کیا یہ آف لائن کام کرتا ہے؟', 'faq.a2': 'ایک بار صفحہ اور لائبریریاں لوڈ ہونے کے بعد، ہاں — تمام عمل مقامی ہے۔ اضافی بھروسے کے لیے لائبریریوں کی مقامی کاپی بھی شامل ہے۔',
+    'faq.q3': 'کیا فائل سائز یا تعداد کی حد ہے؟', 'faq.a3': 'اپلوڈ ہی نہیں تو حد بھی نہیں۔ بڑی فائلوں کے لیے آلے کی میموری استعمال ہوتی ہے، اس لیے ایک بار میں 30 تصاویر رکھی گئی ہیں۔',
+    'faq.q4': 'کس تصویری فارمیٹس کی حمایت ہے؟', 'faq.a4': 'ان پٹ JPG، PNG، BMP، WebP اور GIF کو سپورٹ کرتا ہے۔ آؤٹ پٹ WebP، PNG اور JPG ہیں۔',
+    'faq.q5': 'کیا EXIF / GPS میٹا ڈیٹا ہٹایا جاتا ہے؟', 'faq.a5': 'ہاں۔ ری سائزر ہر تصویر کو کینوس پر دوبارہ کھینچتا ہے، جس سے مقام سمیت تمام میٹا ڈیٹا چلا جاتا ہے۔',
+    'faq.q6': 'کیا یہ واقعی مفت ہے؟', 'faq.a6': 'ہاں — مکمل مفت، بغیر سائن اپ اور بغیر واٹر مارک۔ آپ اس صفحے کو کسی بھی جگہ اسٹیٹک سائٹ کے طور پر چلا سکتے ہیں۔',
+    'footer.privacyLine': 'نجی ہونے کے لیے ڈیزائن۔ فائلیں آلے سے نہیں جاتیں۔', 'footer.rights': '© 2026 FreeToolsPro۔ پرائیویسی کے لیے بنایا گیا۔',
+    'error.noFiles': 'پہلے کچھ فائلیں شامل کریں۔', 'error.unsupported': 'غیر معاون فائل چھوڑ دی گئی۔',
+    'error.tooMany': 'زیادہ سے زیادہ فائلوں کی حد پہنچ گئی۔', 'error.generic': 'کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔', 'error.libs': 'کچھ لائبریریاں لوڈ نہیں ہوئیں۔ اپنا کنکشن چیک کریں۔', 'error.exifrLib': 'میٹا ڈیٹا ریڈر دستیاب نہیں۔', 'error.qrLib': 'QR لائبریری دستیاب نہیں۔', 'error.ocrLib': 'OCR انجن دستیاب نہیں۔', 'error.encryptLib': 'PDF انکرپشن لائبریری دستیاب نہیں۔', 'error.pdfLibs': 'PDF لائبریریاں دستیاب نہیں۔',
+    'error.badRange': 'صفحات کی یہ حد درست نہیں۔', 'error.noPages': 'اس حد سے کوئی صفحہ نہیں ملا۔',
+    'toast.done': 'مکمل — نتائج تیار ہیں', 'toast.zipping': 'ZIP بنایا جا رہا ہے…', 'toast.zipDone': 'ZIP ڈاؤن لوڈ ہو گیا', 'fav.title': 'پسندیدہ', 'fav.pin': 'ٹول پن کریں / ہٹائیں', 'fav.added': 'ٹول پن کیا گیا', 'fav.removed': 'ٹول پن سے ہٹایا گیا', 'find.dev': 'ڈویلپر ٹولز', 'find.allSub': 'تمام ٹولز ایک جگہ', 'find.imageToolsSub': 'تبدیلی، ڈیزائن اور برانڈنگ', 'find.pdfToolsSub': 'ملانا، سائن اور تحفظ', 'find.textCalcSub': 'لکھنا، شمار اور حساب', 'find.dailySub': 'روزمرہ براؤزر ٹولز', 'find.devSub': 'کوڈ، ڈیٹا اور SEO', 'palette.title': 'ٹول پر جائیں', 'palette.placeholder': 'تمام ٹولز اور کیٹیگریز تلاش کریں...', 'palette.results': 'ٹولز', 'palette.empty': 'کوئی ٹول نہیں ملا۔', 'palette.hint': '↑ ↓ سے منتقل، Enter سے کھولیں، Esc سے بند کریں', 'palette.close': 'بند کریں', 'grid.kicker': 'ٹول لائبریری', 'grid.title': 'سب کچھ ایک ٹیپ کے فاصلے پر', 'grid.tools': 'ٹولز', 'grid.back': 'تمام ٹولز', 'lib.allTools': 'تمام ٹولز', 'lib.viewAll': 'تمام ٹولز دیکھیں', 'lib.loadMore': 'مزید ٹولز دیکھیں', 'lib.categoriesKicker': 'قسم کے مطابق دیکھیں', 'lib.categoriesTitle': 'درست ٹول پلیٹ میں تلاش کریں', 'cmp.enable': 'پہلے / بعد کا موازنہ', 'cmp.color': 'لکیر کا رنگ', 'cmp.before': 'پہلے', 'cmp.after': 'بعد', 'cmp.hint': 'موازنے کے لیے لکیر کھینچیں',
+  },
+
+  ar: {
+    'app.name': 'FreeToolsPro', 'app.sub': 'اعمل بذكاء. أسرع.',
+    'header.privacy': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.',
+    'hero.title': 'كل أدوات الصور و PDF لديك. مكان واحد. بلا رفع.', 'hero.l1': 'كل أدوات', 'hero.l2': 'الصور و PDF لديك.', 'hero.l3': 'مكان واحد.', 'hero.l4': 'بلا رفع.', 'hero.explore': 'استكشف الأدوات', 'hero.demo': 'شاهد العرض',
+    'hero.sub': 'حوّل واضغط وغيّر الحجم وادمج وقسّم الملفات داخل متصفحك. لا يُرسل أي شيء إلى خادم.',
+    'hero.b1': 'بلا تسجيل', 'hero.b2': 'بلا علامات مائية', 'hero.b3': 'مجاني بلا حدود',
+    'nav.converter': 'تحويل', 'nav.compressor': 'ضغط', 'nav.resizer': 'تغيير الحجم',
+    'nav.imagetopdf': 'صور → PDF', 'nav.mergepdf': 'دمج PDF', 'nav.splitpdf': 'تقسيم / صور',
+    'common.dropTitle': 'اسحب الملفات وأفلتها هنا', 'common.dropSub': 'أو انقر للتصفح',
+    'common.dropHint': 'كل شيء يبقى على جهازك', 'common.zip': 'تنزيل الكل (ZIP)',
+    'common.pasteHint': 'يمكنك أيضاً لصق صورة (Ctrl/⌘ + V)', 'common.clear': 'مسح', 'common.download': 'تنزيل', 'common.remove': 'إزالة',
+    'common.up': 'تحريك لأعلى', 'common.down': 'تحريك لأسفل',
+    'status.queued': 'في الانتظار', 'status.working': 'جارٍ المعالجة', 'status.done': 'تم', 'status.error': 'خطأ',
+    'out.empty': 'ستظهر نتائجك هنا', 'out.title': 'النتائج',
+    'out.saved': 'تم توفيره', 'out.stripped': 'تمت إزالة البيانات الوصفية', 'out.pages': 'صفحات',
+    'conv.title': 'محول صيغ الصور', 'conv.desc': 'حوّل JPG و PNG و BMP و WebP إلى WebP أو PNG أو JPG محلياً.',
+    'conv.format': 'صيغة الإخراج', 'conv.quality': 'الجودة', 'conv.action': 'تحويل الصور',
+    'comp.title': 'ضاغط الصور الذكي', 'comp.desc': 'اضغط حتى 30 صورة حسب الجودة أو حجم KB المستهدف. النسبة محفوظة.',
+    'comp.mode': 'وضع الضغط', 'comp.modeQuality': 'حسب الجودة', 'comp.modeSize': 'حسب الحجم',
+    'comp.quality': 'الجودة', 'comp.target': 'الحجم المستهدف (KB)',
+    'comp.targetHint': 'نضبط الجودة والحجم تلقائياً للاقتراب من الهدف.',
+    'comp.maxWidth': 'أقصى عرض (0 = الأصلي)', 'comp.action': 'ضغط الصور',
+    'res.title': 'تغيير حجم الصورة وإزالة البيانات الوصفية', 'res.desc': 'غيّر الحجم بإعدادات مسبقة أو مخصصة. تُزال بيانات EXIF/GPS تلقائياً.',
+    'res.mode': 'وضع تغيير الحجم', 'res.preset': 'إعداد مسبق', 'res.custom': 'مخصص',
+    'res.width': 'العرض (px)', 'res.height': 'الارتفاع (px)', 'res.lock': 'تثبيت النسبة (من الصورة الأصلية)',
+    'res.fit': 'وضع الملاءمة', 'res.fitCover': 'ملء — قص للملء', 'res.fitContain': 'احتواء — ملاءمة بالداخل',
+    'res.fitStretch': 'تمديد — حجم محدد', 'res.action': 'تغيير الحجم وإزالة البيانات',
+    'i2p.title': 'صور إلى PDF', 'i2p.desc': 'اجمع صوراً في ملف PDF واحد. رتّبها ثم اختر حجم الصفحة والهامش.',
+    'i2p.pageSize': 'حجم الصفحة', 'i2p.a4': 'A4 (210×297 mm)', 'i2p.fit': 'حسب الصورة',
+    'i2p.margin': 'الهامش (mm)', 'i2p.reorderHint': 'استخدم ↑ ↓ لترتيب الصفحات قبل إنشاء PDF.',
+    'i2p.action': 'إنشاء PDF',
+    'merge.title': 'دمج PDF', 'merge.desc': 'ادمج عدة ملفات PDF في مستند واحد. أعد الترتيب بالسحب أو الأسهم.',
+    'merge.reorderHint': 'تُدمج الملفات بالترتيب المعروض. استخدم ↑ ↓ للتغيير.', 'merge.action': 'دمج ملفات PDF',
+    'split.title': 'تقسيم/استخراج PDF و PDF إلى صور', 'split.desc': 'استخرج نطاق صفحات في PDF جديد، أو حوّل الصفحات إلى صور JPG/WebP.',
+    'split.mode': 'الوضع', 'split.extract': 'استخراج الصفحات', 'split.toImages': 'PDF إلى صور',
+    'split.range': 'نطاق الصفحات', 'split.rangeHint': 'استخدم الفواصل والشرطات: 1-3، 5، 8-10. اتركه فارغاً لكل الصفحات.',
+    'split.imgFormat': 'صيغة الصورة', 'split.scale': 'مقياس العرض (2 = 144 DPI)', 'split.action': 'معالجة PDF',
+    'how.kicker': 'بسيط بالتصميم', 'how.title': 'كيف يعمل', 'how.sub': 'أربع خطوات. بلا رفع. بلا انتظار.',
+    'how.s1t': 'اختر أداة', 'how.s1d': 'اختر المحول الذي تحتاجه من علامات التبويب.',
+    'how.s2t': 'أفلت ملفاتك', 'how.s2d': 'اسحب الملفات أو تصفح. أضف ما تحتاجه.',
+    'how.s3t': 'اضبط الخيارات', 'how.s3d': 'اختر الصيغة والجودة والحجم أو نطاق الصفحات.',
+    'how.s4t': 'نزّل فوراً', 'how.s4d': 'احفظ كل ملف أو خذها كلها في ZIP واحد.',
+    'faq.kicker': 'معلومات مفيدة', 'faq.title': 'الأسئلة الشائعة', 'faq.sub': 'كل ما قد تسأل عنه.',
+    'faq.q1': 'هل تُرفع ملفاتي إلى مكان ما؟', 'faq.a1': 'لا. كل تحويل يع داخل متصفحك باستخدام JavaScript. لا تُرسل ملفاتك إلى أي خادم.',
+    'faq.q2': 'هل يعمل دون اتصال؟', 'faq.a2': 'بعد تحميل الصفحة ومكتباتها مرة واحدة، نعم — كل المعالجة محلية. نسخة محلية من المكتبات مضمّنة لزيادة الموثوقية.',
+    'faq.q3': 'هل يوجد حد لحجم أو عدد الملفات؟', 'faq.a3': 'لا يوجد حد رفع لأنه لا يوجد رفع. الملفات الكبيرة تستخدم ذاكرة جهازك، لذا حُددت الدفعات بـ 30 صورة.',
+    'faq.q4': 'ما صيغ الصور المدعومة؟', 'faq.a4': 'الإدخال يدعم JPG و PNG و BMP و WebP و GIF. الإخراج WebP و PNG و JPG.',
+    'faq.q5': 'هل تُزال بيانات EXIF/GPS؟', 'faq.a5': 'نعم. يعيد مُغيّر الحجم رسم كل صورة على لوح رسم، مما يزيل كل البيانات المضمنة بما فيها الموقع.',
+    'faq.q6': 'هل هو مجاني فعلاً؟', 'faq.a6': 'نعم — مجاني تماماً، بلا تسجيل وبلا علامات مائية. يمكنك نشر الصفحة كموقع ثابت في أي مكان.',
+    'footer.privacyLine': 'مصمم للخصوصية. ملفاتك لا تغادر جهازك.', 'footer.rights': '© 2026 FreeToolsPro. صُنع من أجل الخصوصية.',
+    'error.noFiles': 'أضف بعض الملفات أولاً.', 'error.unsupported': 'تم تخطي ملف غير مدعوم.',
+    'error.tooMany': 'تم بلوغ الحد الأقصى للملفات.', 'error.generic': 'حدث خطأ. يرجى المحاولة مرة أخرى.', 'error.libs': 'تعذر تحميل بعض المكتبات. تحقق من اتصالك.', 'error.exifrLib': 'قارئ البيانات الوصفية غير متاح.', 'error.qrLib': 'مكتبة QR غير متاحة.', 'error.ocrLib': 'محرك OCR غير متاح.', 'error.encryptLib': 'مكتبة تشفير PDF غير متاحة.', 'error.pdfLibs': 'مكتبات PDF غير متاحة.',
+    'error.badRange': 'نطاق الصفحات غير صالح.', 'error.noPages': 'لم يتم العثور على صفحات في هذا النطاق.',
+    'toast.done': 'تم — النتائج جاهزة', 'toast.zipping': 'جارٍ إنشاء ZIP…', 'toast.zipDone': 'تم تنزيل ZIP', 'fav.title': 'المفضلة', 'fav.pin': 'تثبيت الأداة / إلغاؤها', 'fav.added': 'تم تثبيت الأداة', 'fav.removed': 'تم إلغاء التثبيت', 'find.dev': 'أدوات المطورين', 'find.allSub': 'كل الأدوات في مكان واحد', 'find.imageToolsSub': 'تعديل وتصميم وعلامات تجارية', 'find.pdfToolsSub': 'دمج وتوقيع وحماية', 'find.textCalcSub': 'كتابة وعدّ وحسابات', 'find.dailySub': 'أدوات المتصفح اليومية', 'find.devSub': 'أكواد وبيانات وSEO', 'palette.title': 'انتقل إلى أداة', 'palette.placeholder': 'ابحث في كل الأدوات والفئات...', 'palette.results': 'أدوات', 'palette.empty': 'لا توجد أدوات مطابقة.', 'palette.hint': '↑ ↓ للتنقل، Enter للفتح، Esc للإغلاق', 'palette.close': 'إغلاق', 'grid.kicker': 'مكتبة الأدوات', 'grid.title': 'كل ما تحتاجه بضغطة واحدة', 'grid.tools': 'أدوات', 'grid.back': 'كل الأدوات', 'lib.allTools': 'كل الأدوات', 'lib.viewAll': 'عرض كل الأدوات', 'lib.loadMore': 'تحميل المزيد', 'lib.categoriesKicker': 'تصفح حسب الفئة', 'lib.categoriesTitle': 'اعثر على الأداة المناسبة بسرعة', 'cmp.enable': 'مقارنة قبل/بعد', 'cmp.color': 'لون الخط الفاصل', 'cmp.before': 'قبل', 'cmp.after': 'بعد', 'cmp.hint': 'اسحب الخط للمقارنة',
+  },
+
+  hi: {
+    'app.name': 'FreeToolsPro', 'app.sub': 'स्मार्ट काम करें। तेज़ काम करें।',
+    'header.privacy': '100% निजी — आपकी फ़ाइलें कभी आपके डिवाइस से नहीं जातीं।',
+    'hero.title': 'आपके सभी इमेज और PDF टूल। एक जगह। बिना अपलोड।', 'hero.l1': 'आपके सभी', 'hero.l2': 'इमेज और PDF टूल।', 'hero.l3': 'एक जगह।', 'hero.l4': 'बिना अपलोड।', 'hero.explore': 'टूल्स देखें', 'hero.demo': 'डेमो देखें',
+    'hero.sub': ' फ़ाइलों को अपने ब्राउज़र में ही बदलें, compress करें, resize करें, मर्ज और स्प्लिट करें। कुछ भी सर्वर पर नहीं भेजा जाता।',
+    'hero.b1': 'बिना साइन-अप', 'hero.b2': 'बिना वॉटरमार्क', 'hero.b3': 'असीमित और मुफ़्त',
+    'nav.converter': 'कन्वर्ट', 'nav.compressor': 'कंप्रेस', 'nav.resizer': 'रीसाइज़',
+    'nav.imagetopdf': 'इमेज → PDF', 'nav.mergepdf': 'PDF मर्ज', 'nav.splitpdf': 'स्प्लिट / इमेज',
+    'common.dropTitle': 'फ़ाइलें यहाँ छोड़ें', 'common.dropSub': 'या ब्राउज़ करने के लिए क्लिक करें',
+    'common.dropHint': 'सब कुछ आपके डिवाइस पर रहता है', 'common.zip': 'सभी ZIP में डाउनलोड करें',
+    'common.pasteHint': 'आप इमेज पेस्ट भी कर सकते हैं (Ctrl/⌘ + V)', 'common.clear': 'साफ़ करें', 'common.download': 'डाउनलोड', 'common.remove': 'हटाएँ',
+    'common.up': 'ऊपर ले जाएँ', 'common.down': 'नीचे ले जाएँ',
+    'status.queued': 'कतार में', 'status.working': 'चल रहा है', 'status.done': 'पूर्ण', 'status.error': 'त्रुटि',
+    'out.empty': 'आपके परिणाम यहाँ दिखेंगे', 'out.title': 'परिणाम',
+    'out.saved': 'बचाया गया', 'out.stripped': 'मेटाडेटा हटाया गया', 'out.pages': 'पृष्ठ',
+    'conv.title': 'इमेज फ़ॉर्मैट कन्वर्टर', 'conv.desc': 'JPG, PNG, BMP या WebP को स्थानीय रूप से WebP, PNG या JPG में बदलें।',
+    'conv.format': 'आउटपुट फ़ॉर्मैट', 'conv.quality': 'गुणवत्ता', 'conv.action': 'इमेज बदलें',
+    'comp.title': 'स्मार्ट इमेज कंप्रेसर', 'comp.desc': '30 तक इमेज को गुणवत्ता या KB आकार के अनुसार compress करें। अनुपात बना रहता है।',
+    'comp.mode': 'कंप्रेशन मोड', 'comp.modeQuality': 'गुणवत्ता अनुसार', 'comp.modeSize': 'आकार अनुसार',
+    'comp.quality': 'गुणवत्ता', 'comp.target': 'लक्ष्य आकार (KB)',
+    'comp.targetHint': 'हम गुणवत्ता और आकार स्वतः समायोजित करते हैं।',
+    'comp.maxWidth': 'अधिकतम चौड़ाई (0 = मूल)', 'comp.action': 'इमेज compress करें',
+    'res.title': 'इमेज रीसाइज़ और मेटाडेटा हटाना', 'res.desc': 'प्रीसेट या कस्टम आकार में रीसाइज़ करें। EXIF/GPS मेटाडेटा स्वतः हटाया जाता है।',
+    'res.mode': 'रीसाइज़ मोड', 'res.preset': 'प्रीसेट', 'res.custom': 'कस्टम',
+    'res.width': 'चौड़ाई (px)', 'res.height': 'ऊँचाई (px)', 'res.lock': 'अनुपात लॉक करें (मूल इमेज से)',
+    'res.fit': 'फ़िट मोड', 'res.fitCover': 'कवर — काटकर भरें', 'res.fitContain': 'कंटेन — अंदर फ़िट करें',
+    'res.fitStretch': 'स्ट्रेच — ठीक आकार', 'res.action': 'रीसाइज़ और मेटाडेटा हटाएँ',
+    'i2p.title': 'इमेज से PDF', 'i2p.desc': 'कई इमेज को एक PDF में मिलाएँ। क्रम बदलें, फिर पृष्ठ आकार और मार्जिन चुनें।',
+    'i2p.pageSize': 'पृष्ठ आकार', 'i2p.a4': 'A4 (210×297 mm)', 'i2p.fit': 'इमेज के अनुसार',
+    'i2p.margin': 'मार्जिन (mm)', 'i2p.reorderHint': 'PDF बनाने से पहले ↑ ↓ बटन से पृष्ठों का क्रम बदलें।',
+    'i2p.action': 'PDF बनाएँ',
+    'merge.title': 'PDF मर्ज करें', 'merge.desc': 'कई PDF को एक दस्तावेज़ में मिलाएँ। क्रम बदलने के लिए खींचें या तीर-use करें।',
+    'merge.reorderHint': 'फ़ाइलें दिखाए गए क्रम में मिलेंगी। बदलने के लिए ↑ ↓ use करें।', 'merge.action': 'PDF मर्ज करें',
+    'split.title': 'PDF स्प्लिट / निकालें और PDF से इमेज', 'split.desc': 'पृष्ठों की सीमा निकालकर नया PDF बनाएँ, या पृष्ठों को JPG/WebP इमेज में बदलें।',
+    'split.mode': 'मोड', 'split.extract': 'पृष्ठ निकालें', 'split.toImages': 'PDF से इमेज',
+    'split.range': 'पृष्ठ सीमा', 'split.rangeHint': 'कॉमा और हाइफ़न use करें: 1-3, 5, 8-10। सभी के लिए खाली छोड़ें।',
+    'split.imgFormat': 'इमेज फ़ॉर्मैट', 'split.scale': 'रेंडर स्केल (2 = 144 DPI)', 'split.action': 'PDF प्रोसेस करें',
+    'how.kicker': 'सरल डिज़ाइन', 'how.title': 'यह कैसे काम करता है', 'how.sub': 'चार चरण। बिना अपलोड। बिना इंतज़ार।',
+    'how.s1t': 'टूल चुनें', 'how.s1d': 'ऊपर के टैब से अपना कन्वर्टर चुनें।',
+    'how.s2t': 'फ़ाइलें छोड़ें', 'how.s2d': 'फ़ाइलें खींचकर लाएँ या ब्राउज़ करें। जितनी चाहें जोड़ें।',
+    'how.s3t': 'विकल्प सेट करें', 'how.s3d': 'फ़ॉर्मैट, गुणवत्ता, आकार या पृष्ठ सीमा चुनें।',
+    'how.s4t': 'तुरंत डाउनलोड', 'how.s4d': 'हर फ़ाइल अलग या सभी एक ZIP में सेव करें।',
+    'faq.kicker': 'जानना उपयोगी', 'faq.title': 'अक्सर पूछे जाने वाले प्रश्न', 'faq.sub': 'वह सब जो आप सोच सकते हैं।',
+    'faq.q1': 'क्या मेरी फ़ाइलें कहीं अपलोड होती हैं?', 'faq.a1': 'नहीं। हर रूपांतरण JavaScript से आपके ब्राउज़र के अंदर होता है। फ़ाइलें कभी सर्वर पर नहीं जातीं।',
+    'faq.q2': 'क्या यह ऑफ़लाइन काम करता है?', 'faq.a2': 'एक बार पेज और लाइब्रेरी लोड हो जाने पर, हाँ — सभी प्रोसेसिंग स्थानीय है। विश्वसनीयता के लिए लाइब्रेरी की स्थानीय कॉपी भी शामिल है।',
+    'faq.q3': 'क्या फ़ाइल आकार या संख्या की सीमा है?', 'faq.a3': 'अपलोड ही नहीं तो सीमा भी नहीं। बड़ी फ़ाइलें आपके डिवाइस की मेमोरी use करती हैं, इसलिए एक बार 30 इमेज रखी गई हैं।',
+    'faq.q4': 'कौन-कौन से इमेज फ़ॉर्मैट समर्थित हैं?', 'faq.a4': 'इनपुट JPG, PNG, BMP, WebP और GIF को सपोर्ट करता है। आउटपुट WebP, PNG और JPG हैं।',
+    'faq.q5': 'क्या EXIF / GPS मेटाडेटा हटाया जाता है?', 'faq.a5': 'हाँ। रीसाइज़र हर इमेज को कैनवास पर दोबारा खींचता है, जिससे स्थान सहित सभी मेटाडेटा हट जाता है।',
+    'faq.q6': 'क्या यह सच में मुफ़्त है?', 'faq.a6': 'हाँ — पूरी तरह मुफ़्त, बिना साइन-अप और बिना वॉटरमार्क। आप इस पेज को कहीं भी स्टैटिक साइट के रूप में चला सकते हैं।',
+    'footer.privacyLine': 'गोपनीयता के लिए डिज़ाइन। फ़ाइलें डिवाइस से नहीं जातीं।', 'footer.rights': '© 2026 FreeToolsPro। गोपनीयता के लिए बनाया गया।',
+    'error.noFiles': 'पहले कुछ फ़ाइलें जोड़ें।', 'error.unsupported': 'असमर्थित फ़ाइल छोड़ दी गई।',
+    'error.tooMany': 'अधिकतम फ़ाइल सीमा पहुँच गई।', 'error.generic': 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।', 'error.libs': 'कुछ लाइब्रेरी लोड नहीं हुईं। अपना कनेक्शन जाँचें।', 'error.exifrLib': 'मेटाडेटा रीडर उपलब्ध नहीं है।', 'error.qrLib': 'QR लाइब्रेरी उपलब्ध नहीं है।', 'error.ocrLib': 'OCR इंजन उपलब्ध नहीं है।', 'error.encryptLib': 'PDF एन्क्रिप्शन लाइब्रेरी उपलब्ध नहीं है।', 'error.pdfLibs': 'PDF लाइब्रेरी उपलब्ध नहीं हैं।',
+    'error.badRange': 'यह पृष्ठ सीमा मान्य नहीं है।', 'error.noPages': ' इस सीमा में कोई पृष्ठ नहीं मिला।',
+    'toast.done': 'पूर्ण — परिणाम तैयार हैं', 'toast.zipping': 'ZIP बनाया जा रहा है…', 'toast.zipDone': 'ZIP डाउनलोड हो गया', 'fav.title': 'पसंदीदा', 'fav.pin': 'टूल पिन करें / हटाएँ', 'fav.added': 'टूल पिन किया गया', 'fav.removed': 'टूल पिन से हटाया गया', 'find.dev': 'डेवलपर टूल्स', 'find.allSub': 'सभी टूल एक जगह', 'find.imageToolsSub': 'एडिट, डिज़ाइन और ब्रांडिंग', 'find.pdfToolsSub': 'मर्ज, साइन और सुरक्षा', 'find.textCalcSub': 'लेखन, गिनती और गणना', 'find.dailySub': 'रोज़मर्रा के ब्राउज़र टूल्स', 'find.devSub': 'कोड, डेटा और SEO', 'palette.title': 'टूल पर जाएँ', 'palette.placeholder': 'सभी टूल और श्रेणियाँ खोजें...', 'palette.results': 'टूल्स', 'palette.empty': 'कोई टूल नहीं मिला।', 'palette.hint': '↑ ↓ से नेविगेट, Enter से खोलें, Esc से बंद करें', 'palette.close': 'बंद करें', 'grid.kicker': 'टूल लाइब्रेरी', 'grid.title': 'सब कुछ एक टैप की दूरी पर', 'grid.tools': 'टूल्स', 'grid.back': 'सभी टूल्स', 'lib.allTools': 'सभी टूल्स', 'lib.viewAll': 'सभी टूल्स देखें', 'lib.loadMore': 'और टूल्स लोड करें', 'lib.categoriesKicker': 'श्रेणी अनुसार देखें', 'lib.categoriesTitle': 'सही टूल तुरंत खोजें', 'cmp.enable': 'पहले / बाद तुलना', 'cmp.color': 'रेखा का रंग', 'cmp.before': 'पहले', 'cmp.after': 'बाद', 'cmp.hint': 'तुलना के लिए रेखा खींचें',
+  },
+};
+
+let currentLang = 'en';
+const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+
+/* ==========================================================================
+   2. GENERIC HELPERS
+   ========================================================================== */
+
+/** Human-readable byte size. */
+function fmtBytes(b) {
+  if (b === null || b === undefined) return '—';
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+  return (b / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const baseOf = (n) => String(n).replace(/\.[^.]+$/, '');
+const extOf = (n) => (String(n).split('.').pop() || '').toLowerCase();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Trigger a browser download from a Blob (no server involved). */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/** Decode a File into an HTMLImageElement (browser applies EXIF orientation). */
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image decode failed')); };
+    img.src = url;
+  });
+}
+
+/** Canvas -> Blob promise. `type` is a mime string, `quality` is 0..1. */
+function canvasToBlob(canvas, type, quality) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Encoding failed'))), type, quality);
+  });
+}
+
+/** Create a canvas, optionally painting a solid background (needed for JPG). */
+function makeCanvas(w, h, bg) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  if (bg) { const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); }
+  return c;
+}
+
+/** Compute the source rectangle mapping for cover/contain/stretch fitting. */
+function fitRect(sw, sh, dw, dh, mode) {
+  if (mode === 'stretch') return { x: 0, y: 0, w: dw, h: dh };
+  const scale = mode === 'cover' ? Math.max(dw / sw, dh / sh) : Math.min(dw / sw, dh / sh);
+  const w = sw * scale, h = sh * scale;
+  return { x: (dw - w) / 2, y: (dh - h) / 2, w, h };
+}
+
+/** Convert a File into bytes pdf-lib can embed (PNG kept as PNG, others -> JPG). */
+async function imageEmbedInput(file) {
+  if (file.type === 'image/png') {
+    const img = await loadImageFromFile(file);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    return { bytes, type: 'png', width: img.naturalWidth, height: img.naturalHeight };
+  }
+  const img = await loadImageFromFile(file);
+  const c = makeCanvas(img.naturalWidth, img.naturalHeight, '#ffffff');
+  c.getContext('2d').drawImage(img, 0, 0);
+  const blob = await canvasToBlob(c, 'image/jpeg', 0.92);
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), type: 'jpg', width: img.naturalWidth, height: img.naturalHeight };
+}
+
+/** Parse "1-3,5,8-10" into sorted zero-based page indices. Blank = all pages. */
+function parsePageRange(str, total) {
+  if (!str || !str.trim()) return Array.from({ length: total }, (_, i) => i);
+  const out = new Set();
+  str.split(',').map((s) => s.trim()).filter(Boolean).forEach((part) => {
+    if (part.includes('-')) {
+      const [a, b] = part.split('-').map((s) => parseInt(s, 10));
+      if (!isNaN(a) && !isNaN(b)) {
+        const lo = Math.max(1, Math.min(a, b)), hi = Math.min(total, Math.max(a, b));
+        for (let i = lo; i <= hi; i++) out.add(i - 1);
+      }
+    } else {
+      const n = parseInt(part, 10);
+      if (!isNaN(n) && n >= 1 && n <= total) out.add(n - 1);
+    }
+  });
+  return [...out].sort((a, b) => a - b);
+}
+
+/** Lightweight toast notification. */
+function toast(message, kind = 'info') {
+  const root = document.getElementById('toast-root');
+  if (!root) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind === 'ok' ? 'ok' : kind === 'err' ? 'err' : 'info');
+  const icon = kind === 'ok' ? 'circle-check' : kind === 'err' ? 'circle-alert' : 'info';
+  el.innerHTML = '<i data-lucide="' + icon + '"></i><span></span>';
+  el.querySelector('span').textContent = message;
+  root.appendChild(el);
+  if (window.lucide) lucide.createIcons();
+  setTimeout(() => {
+    el.style.transition = 'opacity .25s, transform .25s';
+    el.style.opacity = '0'; el.style.transform = 'translateY(6px)';
+    setTimeout(() => el.remove(), 260);
+  }, 3400);
+}
+
+/** Load a script tag (used only for local library fallback). */
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+/** Ensure all required libraries exist; fall back to bundled local copies. */
+async function ensureLibraries() {
+  const localPdfjs = !window.pdfjsLib;
+  const fallbacks = [
+    ['PDFLib', 'vendor/pdf-lib.min.js'],
+    ['pdfjsLib', 'vendor/pdf.min.js'],
+    ['JSZip', 'vendor/jszip.min.js'],
+    ['lucide', 'vendor/lucide.min.js'],
+  ];
+  for (const [global, path] of fallbacks) {
+    if (!window[global]) {
+      try { await loadScript(path); }
+      catch (e) { console.warn('FreeToolsPro: failed to load fallback', path); }
+    }
+  }
+  if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = localPdfjs
+      ? 'vendor/pdf.worker.min.js'
+      : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  if (!window.PDFLib || !window.pdfjsLib || !window.JSZip) {
+    toast(t('error.libs'), 'err');
+  }
+}
+
+/* ---- Icon rescan throttle: lucide scans the whole document per call, so
+   coalesce repeated requests into one animation frame and skip when idle. */
+let _iconPending = false;
+function refreshIcons() {
+  if (_iconPending || !window.lucide) return;
+  _iconPending = true;
+  const run = () => {
+    _iconPending = false;
+    if (!window.lucide) return;
+    if (document.querySelector('i[data-lucide]')) window.lucide.createIcons();
+  };
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else run();
+}
+
+/* ==========================================================================
+   3. ToolApp FRAMEWORK
+   Handles drag & drop, the file queue, reordering, statuses, progress and
+   rendering results. Each tool supplies its own `process()` function.
+   ========================================================================== */
+class ToolApp {
+  constructor(cfg) {
+    this.cfg = cfg;
+    this.root = document.getElementById('panel-' + cfg.id);
+    this.items = [];
+    this.results = [];
+    this.busy = false;
+    this.zone = this.root.querySelector('[data-dropzone]');
+    this.fileInput = this.zone ? this.zone.querySelector('input[type=file]') : null;
+    this.listEl = this.root.querySelector('[data-filelist]');
+    this.outEl = this.root.querySelector('[data-output]');
+    this.prog = this.root.querySelector('[data-progress]');
+    this.pbar = this.root.querySelector('[data-pbar]');
+    this.ptext = this.root.querySelector('[data-ptext]');
+    this.processBtn = this.root.querySelector('[data-process]');
+    this.zipBtn = this.root.querySelector('[data-zip]');
+    this.clearBtn = this.root.querySelector('[data-clear]');
+    this.custom = this.root.querySelector('[data-custom]');
+    this.bind();
+  }
+
+  /* ---- DOM lookups ---- */
+  opt(name) { return this.root.querySelector('[data-opt="' + name + '"]'); }
+  val(name) { const el = this.opt(name); return el ? (el.type === 'checkbox' ? el.checked : el.value) : ''; }
+  segValue(name) {
+    const seg = this.root.querySelector('[data-seg="' + name + '"]');
+    const b = seg && seg.querySelector('.seg-btn.active');
+    return b ? b.dataset.value : '';
+  }
+
+  /* ---- Event wiring ---- */
+  bind() {
+    const z = this.zone;
+    // No programmatic .click() here: the drop zone is a <label> and its input
+    // is visually hidden but rendered, so taps open the picker natively.
+    if (this.fileInput) {
+      this.fileInput.addEventListener('change', () => {
+        this.addFiles(this.fileInput.files);
+        this.fileInput.value = '';
+      });
+    }
+    if (z) {
+      ['dragenter', 'dragover'].forEach((ev) => z.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation(); z.classList.add('dragover');
+      }));
+      ['dragleave', 'drop'].forEach((ev) => z.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation(); z.classList.remove('dragover');
+      }));
+      z.addEventListener('drop', (e) => this.addFiles(e.dataTransfer.files));
+    }
+
+    this.processBtn.addEventListener('click', () => this.run());
+    this.clearBtn.addEventListener('click', () => this.clear());
+    if (this.zipBtn) this.zipBtn.addEventListener('click', () => this.downloadZip());
+
+    // Segmented buttons: toggle active class, then reveal matching fields.
+    this.root.querySelectorAll('[data-seg]').forEach((seg) => {
+      seg.addEventListener('click', (e) => {
+        const b = e.target.closest('.seg-btn');
+        if (!b) return;
+        seg.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+        this.syncSegments();
+      });
+    });
+
+    // Live slider value labels.
+    this.root.querySelectorAll('input[type=range]').forEach((r) => {
+      const label = this.root.querySelector('[data-val="' + r.dataset.opt + '"]');
+      const plain = ['pwLen', 'mkPad', 'mkRadius', 'mkShadow', 'sigX', 'sigY', 'sigWidth'];
+      const suffix = r.dataset.opt === 'bwRot' ? '°' : (plain.includes(r.dataset.opt) ? '' : '%');
+      const update = () => { if (label) label.textContent = r.value + suffix; };
+      r.addEventListener('input', update); update();
+    });
+
+    // Resizer: keep aspect ratio when width changes and lock is on.
+    if (this.cfg.id === 'resizer') {
+      const w = this.opt('width'), h = this.opt('height'), lock = this.opt('lock');
+      w.addEventListener('input', () => {
+        if (!lock.checked || !this.items.length || !this.items[0].dims) return;
+        const d = this.items[0].dims;
+        h.value = Math.max(1, Math.round(+w.value * (d.h / d.w)));
+      });
+    }
+  }
+
+  /** Reveal/hide fields according to the active segmented button values. */
+  syncSegments() {
+    const active = new Set([...this.root.querySelectorAll('[data-seg] .seg-btn.active')].map((b) => b.dataset.value));
+    this.root.querySelectorAll('[data-show]').forEach((el) => { el.hidden = !active.has(el.dataset.show); });
+    if (this.cfg.id === 'split-pdf' && this.zipBtn) {
+      this.zipBtn.hidden = this.segValue('splitMode') !== 'images';
+    }
+    this.updateButtons();
+  }
+
+  /* ---- File queue ---- */
+  addFiles(fileList) {
+    const files = [...fileList];
+    if (!files.length || this.busy) return;
+
+    if (this.cfg.max === 1) this.items.forEach((it) => this.revokeItem(it));
+    if (this.cfg.max === 1) this.items = [];
+
+    const accepted = files.filter((f) => !this.cfg.accept || this.cfg.accept(f));
+    const rejected = files.length - accepted.length;
+    if (rejected) toast(t('error.unsupported') + ' (' + rejected + ')', 'err');
+
+    const room = this.cfg.max - this.items.length;
+    if (room <= 0) { toast(t('error.tooMany'), 'err'); return; }
+    const take = accepted.slice(0, room);
+    if (accepted.length > room) toast(t('error.tooMany'), 'err');
+
+    take.forEach((f) => {
+      const item = { id: uid(), file: f, status: 'queued', dims: null, thumb: null, error: null };
+      this.items.push(item);
+      // Decode one file at a time: decoding many large images in parallel can
+      // exhaust memory and freeze low-end phones.
+      this._thumbChain = (this._thumbChain || Promise.resolve())
+        .then(() => this.prepareThumb(item)).catch(() => {});
+    });
+    this.renderList();
+  }
+
+  /** Preload image files for dimensions + thumbnail (also warms the decoder). */
+  async prepareThumb(item) {
+    if (this.cfg.thumbType !== 'image') return;
+    try {
+      const img = await loadImageFromFile(item.file);
+      item.dims = { w: img.naturalWidth, h: img.naturalHeight };
+      item.thumb = URL.createObjectURL(item.file);
+    } catch (e) {
+      item.status = 'error'; item.error = t('error.generic');
+    }
+    this.renderList();
+  }
+
+  revokeItem(item) { if (item.thumb) URL.revokeObjectURL(item.thumb); }
+  revokeResults() { this.results.forEach((r) => { if (r._url) URL.revokeObjectURL(r._url); }); }
+
+  remove(id) {
+    if (this.busy) return;
+    const i = this.items.findIndex((x) => x.id === id);
+    if (i < 0) return;
+    this.revokeItem(this.items[i]);
+    this.items.splice(i, 1);
+    this.renderList();
+  }
+
+  move(id, dir) {
+    if (this.busy || !this.cfg.reorder) return;
+    const i = this.items.findIndex((x) => x.id === id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= this.items.length) return;
+    [this.items[i], this.items[j]] = [this.items[j], this.items[i]];
+    this.renderList();
+  }
+
+  clear() {
+    if (this.busy) return;
+    this.items.forEach((it) => this.revokeItem(it));
+    this.items = [];
+    this.revokeResults();
+    this.results = [];
+    this.prog.hidden = true;
+    this.renderList();
+    this.renderOutput();
+  }
+
+  /* ---- Rendering ---- */
+  rowMeta(it) {
+    return (it.dims ? it.dims.w + '×' + it.dims.h + ' · ' : '') + fmtBytes(it.file.size)
+      + (it.error ? ' · <span style="color:var(--danger)">' + esc(it.error) + '</span>' : '');
+  }
+
+  renderList(force) {
+    const list = this.listEl;
+    // Fast path: same rows in the same order -> update status/meta in place
+    // instead of rebuilding the whole list (big win while batch jobs run).
+    const sameShape = !force && list.children.length === this.items.length
+      && this.items.every((it, idx) => list.children[idx].dataset.id === it.id);
+    if (sameShape && this.items.length) {
+      this.items.forEach((it, idx) => {
+        const row = list.children[idx];
+        const st = row.querySelector('.file-status');
+        if (st) {
+          const cls = { queued: 'st-queued', working: 'st-working', done: 'st-done', error: 'st-error' }[it.status] || 'st-queued';
+          st.className = 'file-status ' + cls;
+          st.textContent = t('status.' + it.status);
+        }
+        const meta = row.querySelector('.file-meta');
+        if (meta) meta.innerHTML = this.rowMeta(it);
+      });
+      this.updateButtons();
+      return;
+    }
+    list.innerHTML = '';
+    this.items.forEach((it, idx) => {
+      const row = document.createElement('div');
+      row.className = 'file-row' + (this.cfg.reorder ? ' reorderable' : '');
+      row.dataset.id = it.id;
+      if (this.cfg.reorder) { row.draggable = true; row.dataset.index = String(idx); }
+
+      const thumb = it.thumb
+        ? '<img class="file-thumb" src="' + it.thumb + '" alt="">'
+        : '<span class="file-thumb"><i data-lucide="file-text"></i></span>';
+      const meta = this.rowMeta(it);
+      const stClass = { queued: 'st-queued', working: 'st-working', done: 'st-done', error: 'st-error' }[it.status] || 'st-queued';
+
+      const controls = [];
+      if (this.cfg.reorder) {
+        controls.push('<button class="row-btn" data-move="' + idx + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + ' title="' + t('common.up') + '"><i data-lucide="chevron-up"></i></button>');
+        controls.push('<button class="row-btn" data-move="' + idx + '" data-dir="1" ' + (idx === this.items.length - 1 ? 'disabled' : '') + ' title="' + t('common.down') + '"><i data-lucide="chevron-down"></i></button>');
+      }
+      controls.push('<button class="row-btn danger" data-remove="' + idx + '" title="' + t('common.remove') + '"><i data-lucide="x"></i></button>');
+
+      row.innerHTML = thumb
+        + '<div class="file-info"><div class="file-name" title="' + esc(it.file.name) + '">' + esc(it.file.name) + '</div>'
+        + '<div class="file-meta">' + meta + '</div></div>'
+        + '<span class="file-status ' + stClass + '">' + t('status.' + it.status) + '</span>'
+        + controls.join('');
+      list.appendChild(row);
+    });
+
+    // Row buttons
+    list.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => this.remove(this.items[+b.dataset.remove].id)));
+    list.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', () => this.move(this.items[+b.dataset.move].id, +b.dataset.dir)));
+
+    // Drag-to-reorder (HTML5 DnD, pointer-friendly fallback is the arrow buttons).
+    if (this.cfg.reorder) {
+      let dragging = null;
+      list.querySelectorAll('.file-row').forEach((row) => {
+        row.addEventListener('dragstart', () => { dragging = row; row.classList.add('dragging'); });
+        row.addEventListener('dragend', () => { row.classList.remove('dragging'); dragging = null; });
+        row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('drag-over'); });
+        row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+        row.addEventListener('drop', (e) => {
+          e.preventDefault(); row.classList.remove('drag-over');
+          if (!dragging || dragging === row) return;
+          const from = +dragging.dataset.index, to = +row.dataset.index;
+          const [moved] = this.items.splice(from, 1);
+          this.items.splice(to, 0, moved);
+          this.renderList();
+        });
+      });
+    }
+    refreshIcons();
+    this.updateButtons();
+  }
+
+  renderOutput() {
+    const out = this.outEl;
+    out.innerHTML = '';
+    if (!this.results.length) {
+      out.innerHTML = '<div class="output-empty"><i data-lucide="sparkles" class="h-5 w-5"></i><span>' + t('out.empty') + '</span></div>';
+    } else {
+      const head = document.createElement('div');
+      head.className = 'output-head';
+      head.innerHTML = '<h3>' + t('out.title') + ' (' + this.results.length + ')</h3>';
+      const grid = document.createElement('div');
+      grid.className = 'result-grid';
+      this.results.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        const thumb = r.image
+          ? (r._url ? '<img class="result-thumb" src="' + r._url + '" alt="">' : '<span class="result-thumb"><i data-lucide="image"></i></span>')
+          : '<span class="result-thumb"><i data-lucide="file-text"></i></span>';
+        card.innerHTML = thumb
+          + '<div class="result-body"><div class="result-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>'
+          + '<div class="result-meta">' + r.meta + '</div></div>'
+          + '<button class="result-dl" title="' + t('common.download') + '"><i data-lucide="download"></i></button>';
+        card.querySelector('.result-dl').addEventListener('click', () => downloadBlob(r.blob, r.name));
+        grid.appendChild(card);
+      });
+      out.append(head, grid);
+    }
+    if (window.lucide) lucide.createIcons();
+    this.updateButtons();
+  }
+
+  setProgress(done, total) {
+    this.prog.hidden = false;
+    this.pbar.style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    this.ptext.textContent = done + ' / ' + total;
+  }
+
+  updateButtons() {
+    this.processBtn.disabled = this.busy;
+    this.clearBtn.disabled = this.busy;
+    if (this.zipBtn) this.zipBtn.disabled = this.busy || !this.results.length;
+  }
+
+  /* ---- Run / download ---- */
+  async run() {
+    if (this.busy) return;
+    if (!this.items.length) { toast(t('error.noFiles'), 'err'); return; }
+    this.busy = true;
+    this.results = [];
+    this.revokeResults();
+    this.renderOutput();
+    this.updateButtons();
+    this.setProgress(0, this.items.length);
+    try {
+      const results = await this.cfg.process(this, this.items);
+      this.results = (results || []).filter(Boolean);
+      this.results.forEach((r) => { if (r.image && r.blob) r._url = URL.createObjectURL(r.blob); });
+      this.renderOutput();
+      toast(t('toast.done') + ' (' + this.results.length + ')', 'ok');
+    } catch (e) {
+      console.error('[FreeToolsPro]', e);
+      toast(t('error.generic') + ': ' + (e && e.message ? e.message : ''), 'err');
+    } finally {
+      this.busy = false;
+      this.prog.hidden = true;
+      this.renderList();
+      this.updateButtons();
+    }
+  }
+
+  async downloadZip() {
+    if (!window.JSZip || !this.results.length) return;
+    toast(t('toast.zipping'), 'info');
+    try {
+      const zip = new JSZip();
+      const used = new Set();
+      this.results.forEach((r) => {
+        let name = r.name, i = 1;
+        while (used.has(name)) { name = baseOf(r.name) + '-' + (i++) + '.' + extOf(r.name); }
+        used.add(name);
+        zip.file(name, r.blob);
+      });
+      const blob = await zip.generateAsync({ type: 'blob' });
+      downloadBlob(blob, this.cfg.id + '-results.zip');
+      toast(t('toast.zipDone'), 'ok');
+    } catch (e) {
+      console.error('[FreeToolsPro zip]', e);
+      toast(t('error.generic'), 'err');
+    }
+  }
+}
+
+/* ==========================================================================
+   4. THE SIX PROCESS FUNCTIONS
+   Each returns an array of result objects: { blob, name, meta, image }.
+   `meta` is trusted HTML generated from numbers, not user file names.
+   ========================================================================== */
+
+const isImage = (f) => /^image\//.test(f.type) || /\.(jpe?g|png|bmp|webp|gif)$/i.test(f.name);
+const isPdf = (f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name);
+
+/** 1 — Image format converter (WebP / PNG / JPG) with quality slider. */
+async function procConverter(tool, items) {
+  const fmt = tool.val('format');
+  const q = +tool.val('quality') / 100;
+  const mime = { webp: 'image/webp', png: 'image/png', jpeg: 'image/jpeg' }[fmt];
+  const ext = { webp: 'webp', png: 'png', jpeg: 'jpg' }[fmt];
+  const out = [];
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      it.status = 'working'; tool.renderList(); tool.setProgress(i, items.length);
+      const img = await loadImageFromFile(it.file);
+      const c = makeCanvas(img.naturalWidth, img.naturalHeight, fmt === 'jpeg' ? '#ffffff' : null);
+      c.getContext('2d').drawImage(img, 0, 0);
+      const blob = await canvasToBlob(c, mime, q);
+      const pct = it.file.size > 0 ? Math.round((1 - blob.size / it.file.size) * 100) : 0;
+      const save = pct > 0 ? ' · <span class="save">' + pct + '% ' + t('out.saved') + '</span>' : '';
+      out.push({ blob, name: baseOf(it.file.name) + '.' + ext, image: true,
+        meta: fmtBytes(it.file.size) + ' → ' + fmtBytes(blob.size) + save });
+      it.status = 'done';
+    } catch (e) { it.status = 'error'; it.error = e.message || t('error.generic'); }
+    tool.renderList();
+  }
+  tool.setProgress(items.length, items.length);
+  return out;
+}
+
+/** 2 — Smart compressor: by quality, or iterative tuning toward a KB target. */
+async function procCompressor(tool, items) {
+  const mode = tool.segValue('mode');
+  const quality = +tool.val('cquality') / 100;
+  const targetKB = +tool.val('target') || 200;
+  const maxW = +tool.val('maxWidth') || 0;
+  const out = [];
+
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      it.status = 'working'; tool.renderList(); tool.setProgress(i, items.length);
+      const img = await loadImageFromFile(it.file);
+      let W = img.naturalWidth, H = img.naturalHeight;
+      if (maxW > 0 && W > maxW) { H = Math.max(1, Math.round(H * maxW / W)); W = maxW; }
+
+      let blob = null;
+      if (mode === 'quality') {
+        const c = makeCanvas(W, H, '#ffffff');
+        c.getContext('2d').drawImage(img, 0, 0, W, H);
+        blob = await canvasToBlob(c, 'image/jpeg', quality);
+      } else {
+        // Iteratively reduce quality, then scale, until under the target size.
+        let scale = 1, q = 0.92;
+        for (let iter = 0; iter < 30; iter++) {
+          const w = Math.max(1, Math.round(W * scale)), h = Math.max(1, Math.round(H * scale));
+          const c = makeCanvas(w, h, '#ffffff');
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          blob = await canvasToBlob(c, 'image/jpeg', q);
+          if (blob.size <= targetKB * 1024 || (q <= 0.12 && scale <= 0.34)) break;
+          if (q > 0.12) q = Math.max(0.12, q - 0.08);
+          else scale = Math.max(0.34, scale * 0.86);
+        }
+      }
+      const pct = it.file.size > 0 ? Math.round((1 - blob.size / it.file.size) * 100) : 0;
+      const save = pct > 0 ? ' · <span class="save">' + pct + '% ' + t('out.saved') + '</span>' : '';
+      out.push({ blob, name: baseOf(it.file.name) + '-min.jpg', image: true,
+        meta: fmtBytes(it.file.size) + ' → ' + fmtBytes(blob.size) + save });
+      it.status = 'done';
+    } catch (e) { it.status = 'error'; it.error = e.message || t('error.generic'); }
+    tool.renderList();
+  }
+  tool.setProgress(items.length, items.length);
+  return out;
+}
+
+/** 3 — Resizer + automatic EXIF/GPS stripping via canvas redraw. */
+async function procResizer(tool, items) {
+  const sizeMode = tool.segValue('sizeMode');
+  const fit = tool.val('fit');
+  let dw, dh;
+  if (sizeMode === 'preset') {
+    const parts = tool.val('preset').split('x').map(Number);
+    dw = parts[0]; dh = parts[1];
+  } else {
+    dw = +tool.val('width') || 1280;
+    dh = +tool.val('height') || 720;
+    if (tool.val('lock') && items[0] && items[0].dims) {
+      const d = items[0].dims;
+      dh = Math.max(1, Math.round(dw * (d.h / d.w)));
+    }
+  }
+  const out = [];
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      it.status = 'working'; tool.renderList(); tool.setProgress(i, items.length);
+      const img = await loadImageFromFile(it.file);
+      const original = img.naturalWidth + '×' + img.naturalHeight;
+      const c = makeCanvas(dw, dh, fit === 'contain' ? '#ffffff' : null);
+      const r = fitRect(img.naturalWidth, img.naturalHeight, dw, dh, fit);
+      c.getContext('2d').drawImage(img, r.x, r.y, r.w, r.h);
+      const png = it.file.type === 'image/png';
+      const blob = await canvasToBlob(c, png ? 'image/png' : 'image/jpeg', 0.92);
+      out.push({ blob, name: baseOf(it.file.name) + '-' + dw + 'x' + dh + '.' + (png ? 'png' : 'jpg'), image: true,
+        meta: original + ' → ' + dw + '×' + dh + ' · ' + t('out.stripped') });
+      it.status = 'done';
+    } catch (e) { it.status = 'error'; it.error = e.message || t('error.generic'); }
+    tool.renderList();
+  }
+  tool.setProgress(items.length, items.length);
+  return out;
+}
+
+/** 4 — Images to PDF using pdf-lib (A4 fit or page-per-image). */
+async function procImagesToPdf(tool, items) {
+  if (!window.PDFLib) throw new Error(t('error.pdfLibs'));
+  const doc = await PDFLib.PDFDocument.create();
+  const pageSize = tool.val('pageSize');
+  const margin = (+tool.val('margin') || 0) * 72 / 25.4; // mm -> points
+
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      it.status = 'working'; tool.renderList(); tool.setProgress(i, items.length);
+      const input = await imageEmbedInput(it.file);
+      const image = input.type === 'png' ? await doc.embedPng(input.bytes) : await doc.embedJpg(input.bytes);
+      if (pageSize === 'fit') {
+        const page = doc.addPage([input.width + 2 * margin, input.height + 2 * margin]);
+        page.drawImage(image, { x: margin, y: margin, width: input.width, height: input.height });
+      } else {
+        const PW = 595.28, PH = 841.89; // A4 in points
+        const page = doc.addPage([PW, PH]);
+        const scale = Math.min((PW - 2 * margin) / input.width, (PH - 2 * margin) / input.height);
+        const w = input.width * scale, h = input.height * scale;
+        page.drawImage(image, { x: (PW - w) / 2, y: (PH - h) / 2, width: w, height: h });
+      }
+      it.status = 'done';
+    } catch (e) { it.status = 'error'; it.error = e.message || t('error.generic'); }
+    tool.renderList();
+  }
+  const bytes = await doc.save();
+  tool.setProgress(items.length, items.length);
+  return [{ blob: new Blob([bytes], { type: 'application/pdf' }), name: 'images-to-pdf.pdf', image: false,
+    meta: items.length + ' ' + t('out.pages') + ' · ' + fmtBytes(bytes.length) }];
+}
+
+/** 5 — Merge PDFs with pdf-lib, preserving the reordered list. */
+async function procMergePdf(tool, items) {
+  if (!window.PDFLib) throw new Error(t('error.pdfLibs'));
+  const merged = await PDFLib.PDFDocument.create();
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      it.status = 'working'; tool.renderList(); tool.setProgress(i, items.length);
+      const bytes = new Uint8Array(await it.file.arrayBuffer());
+      const src = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+      const pages = await merged.copyPages(src, src.getPageIndices());
+      pages.forEach((p) => merged.addPage(p));
+      it.status = 'done';
+    } catch (e) { it.status = 'error'; it.error = e.message || t('error.generic'); }
+    tool.renderList();
+  }
+  const bytes = await merged.save();
+  tool.setProgress(items.length, items.length);
+  return [{ blob: new Blob([bytes], { type: 'application/pdf' }), name: 'merged.pdf', image: false,
+    meta: merged.getPageCount() + ' ' + t('out.pages') + ' · ' + fmtBytes(bytes.length) }];
+}
+
+/** 6 — Extract page ranges into a PDF, or render pages to images via pdf.js. */
+async function procSplitPdf(tool, items) {
+  if (!window.PDFLib || !window.pdfjsLib) throw new Error(t('error.pdfLibs'));
+  const file = items[0].file;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mode = tool.segValue('splitMode');
+
+  if (mode === 'extract') {
+    items[0].status = 'working'; tool.renderList(); tool.setProgress(0, 1);
+    const src = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+    const indices = parsePageRange(tool.val('range'), src.getPageCount());
+    if (!indices.length) throw new Error(t('error.badRange'));
+    const out = await PDFLib.PDFDocument.create();
+    for (let i = 0; i < indices.length; i++) {
+      const [page] = await out.copyPages(src, [indices[i]]);
+      out.addPage(page);
+      tool.setProgress(i + 1, indices.length);
+    }
+    const saved = await out.save();
+    items[0].status = 'done'; tool.setProgress(indices.length, indices.length);
+    return [{ blob: new Blob([saved], { type: 'application/pdf' }), name: baseOf(file.name) + '-extracted.pdf', image: false,
+      meta: indices.length + ' ' + t('out.pages') + ' · ' + fmtBytes(saved.length) }];
+  }
+
+  // PDF -> images
+  items[0].status = 'working'; tool.renderList();
+  const pdf = await window.pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+  const total = pdf.numPages;
+  tool.setProgress(0, total);
+  const fmt = tool.val('imgFormat');
+  const mime = fmt === 'webp' ? 'image/webp' : 'image/jpeg';
+  const ext = fmt === 'webp' ? 'webp' : 'jpg';
+  const scale = +tool.val('scale') || 2;
+  const out = [];
+  for (let p = 1; p <= total; p++) {
+    const page = await pdf.getPage(p);
+    const viewport = page.getViewport({ scale });
+    const c = makeCanvas(Math.floor(viewport.width), Math.floor(viewport.height), '#ffffff');
+    await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
+    const blob = await canvasToBlob(c, mime, 0.92);
+    out.push({ blob, name: baseOf(file.name) + '-page-' + p + '.' + ext, image: true,
+      meta: c.width + '×' + c.height + ' · ' + fmtBytes(blob.size) });
+    tool.setProgress(p, total);
+  }
+  items[0].status = 'done';
+  try { if (pdf.destroy) await pdf.destroy(); } catch (e) { /* already destroyed */ }
+  return out;
+}
+
+/* ==========================================================================
+   5. THEME / LANGUAGE / ROUTING / BOOTSTRAP
+   ========================================================================== */
+const ROUTES = [
+  'converter', 'compressor', 'resizer', 'image-to-pdf', 'merge-pdf', 'split-pdf',
+  'compress-kb', 'cropper', 'base64-color', 'exif-viewer',
+  'pdf-compress', 'pdf-organize', 'pdf-watermark', 'pdf-password',
+  'qr-generator', 'ocr',
+  'word-counter', 'case-converter', 'text-diff', 'age-date', 'unit-converter', 'percent-calculator',
+  'password-generator', 'url-encoder', 'voice-recorder', 'screen-recorder', 'time-tools',
+  'device-mockup', 'quote-card', 'batch-watermark', 'palette-extractor',
+  'signature-pad', 'invoice-generator', 'markdown-pdf',
+  'json-tools', 'regex-tester', 'jwt-hash',
+  'filters', 'flip-rotate', 'favicon', 'collage', 'redact',
+  'pdf-meta', 'pdf-reverse', 'pdf-gray', 'table-csv',
+  'fancy-text', 'tts', 'stt', 'lorem', 'num-words', 'bmi', 'tip-split', 'aspect-dpi',
+  'css-gen', 'code-format', 'base64-morse',
+  'pdf-redact', 'pdf-annotate', 'pdf-compare', 'pdf-bates',
+  'bg-remove', 'upscaler', 'passport-sheet', 'vector-trace',
+  'video-compress', 'audio-cut', 'resume', 'bulk-codes', 'schema-gen',
+];
+const tools = [];
+
+/* ---- Lazy libraries: fetched only when their tool tab is first opened ----
+   Local copies are tried first; CDN URLs are the fallback. */
+const LAZY_LIBS = {
+  qrcode: { global: 'QRCode', local: 'vendor/qrcode.min.js', cdn: 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js' },
+  exifr: { global: 'exifr', local: 'vendor/exifr.min.js', cdn: 'https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js' },
+  tesseract: { global: 'Tesseract', local: '', cdn: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js' },
+  encrypt: { global: 'PDFLib', local: 'vendor/pdf-lib-encrypt.min.js', cdn: '' },
+  jsbarcode: { global: 'JsBarcode', local: 'vendor/jsbarcode.min.js', cdn: 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js' },
+  imagetracer: { global: 'ImageTracer', local: '', cdn: 'https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js' },
+  ffmpeg: { global: 'FFmpegWASM', local: '', cdn: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js' },
+  ffutil: { global: 'FFmpegUtil', local: '', cdn: 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js' },
+};
+const lazyState = {};
+
+async function loadLazy(name) {
+  const spec = LAZY_LIBS[name];
+  if (!spec || lazyState[name]) return true;
+  if (spec.global === 'PDFLib') {
+    if (window.PDFLib && window.PDFLib.PDFDocument && window.PDFLib.PDFDocument.prototype.encrypt) { lazyState.encrypt = true; return true; }
+  } else if (window[spec.global]) { lazyState[name] = true; return true; }
+
+  const sources = [spec.local, spec.cdn].filter(Boolean);
+  for (const src of sources) {
+    try { await loadScript(src); lazyState[name] = true; return true; }
+    catch (e) { console.warn('[FreeToolsPro] lazy lib failed:', src); }
+  }
+  toast(t('error.generic'), 'err');
+  return false;
+}
+
+/* ---- Category filter + tool search ---- */
+let activeCategory = 'all';
+
+function toolSearchText(btn) {
+  // Index each tab once per language instead of re-joining 4 dictionaries per keystroke.
+  if (btn._searchText !== undefined) return btn._searchText;
+  const key = btn.querySelector('[data-i18n]') && btn.querySelector('[data-i18n]').dataset.i18n;
+  const translations = Object.values(I18N).map((dict) => (key && dict[key]) || '').join(' ');
+  btn._searchText = ((btn.dataset.search || '') + ' ' + btn.textContent + ' ' + translations).toLowerCase();
+  return btn._searchText;
+}
+
+function applyFilters() {
+  pageLimit = 8;
+  const input = document.getElementById('tool-search');
+  const empty = document.getElementById('finder-empty');
+  const q = (input ? input.value : '').trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.tab-btn').forEach((b) => {
+    const catOk = activeCategory === 'all' || b.dataset.category === activeCategory;
+    const searchOk = !q || toolSearchText(b).includes(q);
+    const visible = catOk && searchOk;
+    b.classList.toggle('filtered-out', !visible);
+    if (visible) shown++;
+  });
+  if (empty) empty.hidden = shown > 0;
+  syncToolGrid();
+  if (typeof updatePageLimit === 'function') updatePageLimit();
+}
+
+/* ======================= VISIBLE TOOL CARD GRID ============================ */
+const TOOL_SUB_KEYS = {
+  converter: 'conv.desc', compressor: 'comp.desc', resizer: 'res.desc',
+  'image-to-pdf': 'i2p.desc', 'merge-pdf': 'merge.desc', 'split-pdf': 'split.desc',
+  'compress-kb': 'kb.desc', cropper: 'crop.desc', 'base64-color': 'b64.desc', 'exif-viewer': 'exif.desc',
+  'pdf-compress': 'pc.desc', 'pdf-organize': 'po.desc', 'pdf-watermark': 'pw.desc', 'pdf-password': 'pp.desc',
+  'qr-generator': 'qr.desc', ocr: 'ocr.desc',
+  'word-counter': 'wc.desc', 'case-converter': 'cc.desc', 'text-diff': 'diff.desc',
+  'age-date': 'age.desc', 'unit-converter': 'unit.desc', 'percent-calculator': 'calc.desc',
+  'password-generator': 'pwgen.desc', 'url-encoder': 'url.desc', 'voice-recorder': 'rec.desc',
+  'screen-recorder': 'scr.desc', 'time-tools': 'time.desc',
+  'device-mockup': 'mk.desc', 'quote-card': 'quote.desc', 'batch-watermark': 'bw.desc', 'palette-extractor': 'pal.desc',
+  'signature-pad': 'sig.desc', 'invoice-generator': 'inv.desc', 'markdown-pdf': 'md.desc',
+  'json-tools': 'js.desc', 'regex-tester': 'rx.desc', 'jwt-hash': 'jwt.desc',
+  filters: 'flt.desc', 'flip-rotate': 'fr.desc', favicon: 'fic.desc', collage: 'col.desc', redact: 'rd.desc',
+  'pdf-meta': 'pm.desc', 'pdf-reverse': 'pr.desc', 'pdf-gray': 'pg.desc', 'table-csv': 'tc.desc',
+  'fancy-text': 'ft.desc', tts: 'tts.desc', stt: 'stt.desc', lorem: 'lm.desc', 'num-words': 'nw.desc',
+  bmi: 'bm.desc', 'tip-split': 'ts.desc', 'aspect-dpi': 'ad.desc', 'css-gen': 'cg.desc',
+  'code-format': 'cf.desc', 'base64-morse': 'bcm.desc',
+  'pdf-redact': 'pdr.desc', 'pdf-annotate': 'pda.desc', 'pdf-compare': 'pdc.desc', 'pdf-bates': 'pdb.desc',
+  'bg-remove': 'bgr.desc', upscaler: 'ups.desc', 'passport-sheet': 'ps.desc', 'vector-trace': 'vt.desc',
+  'video-compress': 'vc.desc', 'audio-cut': 'ac.desc', resume: 'rs.desc', 'bulk-codes': 'bc.desc', 'schema-gen': 'sg.desc',
+};
+const CARD_TONES = { image: 0, pdf: 1, text: 2, daily: 3, dev: 4 };
+
+function buildToolGrid() {
+  const grid = document.getElementById('tool-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  document.querySelectorAll('.tab-btn').forEach((tab) => {
+    const slug = tab.dataset.route;
+    const labelEl = tab.querySelector('[data-i18n]');
+    const key = labelEl ? labelEl.dataset.i18n : '';
+    const iconEl = tab.querySelector('i[data-lucide], svg[data-lucide]');
+    const icon = (iconEl && (iconEl.dataset.lucide || (iconEl.getAttribute('class') || '').replace(/^lucide-/, ''))) || 'wrench';
+    const subKey = TOOL_SUB_KEYS[slug] || key;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'tool-card';
+    card.dataset.card = slug;
+    card.dataset.icon = icon;
+    card.innerHTML = '<span class="tool-card-icon tone-' + (CARD_TONES[tab.dataset.category] || 0) + '"><i data-lucide="' + icon + '"></i></span>'
+      + '<span class="tool-card-text"><span class="tool-card-title"' + (key ? ' data-i18n="' + key + '"' : '') + '></span>'
+      + '<span class="tool-card-sub" data-i18n="' + subKey + '"></span></span>'
+      + '<span class="tool-card-star" data-fav="' + slug + '" role="button" tabindex="0" title="' + t('fav.pin') + '"><i data-lucide="star"></i></span>';
+    card.querySelector('.tool-card-title').textContent = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || slug;
+    card.querySelector('.tool-card-sub').textContent = (I18N[currentLang] && I18N[currentLang][subKey]) || I18N.en[subKey] || '';
+    card.addEventListener('click', () => {
+      openToolBySlug(slug, true);
+      setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+    });
+    card.querySelector('.tool-card-star').addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(slug); });
+    card.querySelector('.tool-card-star').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleFavorite(slug); }
+    });
+    card._tab = tab; // cached to avoid 70 querySelector calls per sync
+    grid.appendChild(card);
+  });
+  syncToolGrid();
+}
+
+function updateWorkspaceBar() {
+  const active = document.querySelector('.tab-btn.active');
+  const title = document.getElementById('workspace-title');
+  if (title && active) {
+    const el = active.querySelector('[data-i18n]');
+    title.textContent = (el && el.textContent) || active.dataset.route;
+  }
+  const visible = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out'));
+  const idx = visible.indexOf(active);
+  const prev = document.getElementById('ws-prev'), next = document.getElementById('ws-next');
+  if (prev) prev.disabled = idx <= 0;
+  if (next) next.disabled = idx < 0 || idx >= visible.length - 1;
+  return visible;
+}
+
+function syncToolGrid() {
+  document.querySelectorAll('.tool-card').forEach((card) => {
+    const tab = card._tab || document.querySelector('.tab-btn[data-route="' + card.dataset.card + '"]');
+    if (!tab) return;
+    card.classList.toggle('filtered-out', tab.classList.contains('filtered-out'));
+    card.classList.toggle('active', tab.classList.contains('active'));
+    const star = card.querySelector('.tool-card-star');
+    if (star) star.classList.toggle('is-fav', !!tab.querySelector('.fav-star.is-fav'));
+  });
+  const shown = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out')).length;
+  const count = document.getElementById('grid-count');
+  if (count) count.textContent = shown + ' ' + t('grid.tools');
+  updateWorkspaceBar();
+}
+
+function addDropzoneBadges() {
+  document.querySelectorAll('[data-dropzone]').forEach((z) => {
+    if (z.querySelector('.dz-badge')) return;
+    const input = z.querySelector('input[type=file]');
+    const accept = (input && input.accept) || '';
+    const label = /pdf/i.test(accept) ? 'PDF' : /image/i.test(accept) ? 'JPG · PNG · WEBP' : 'ANY FILE';
+    const badge = document.createElement('span');
+    badge.className = 'dz-badge';
+    badge.textContent = label;
+    z.appendChild(badge);
+  });
+}
+
+function bindWorkspaceBar() {
+  document.getElementById('workspace-back')?.addEventListener('click', () => { window.location.hash = '#library'; });
+  const step = (dir) => {
+    const visible = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out'));
+    const active = document.querySelector('.tab-btn.active');
+    const i = visible.indexOf(active);
+    const target = visible[i + dir];
+    if (target) openToolBySlug(target.dataset.route, true);
+  };
+  document.getElementById('ws-prev')?.addEventListener('click', () => step(-1));
+  document.getElementById('ws-next')?.addEventListener('click', () => step(1));
+}
+
+/** Open the first tool of the current category/search result immediately. */
+function activateFirstVisibleTool() {
+  const first = [...document.querySelectorAll('.tab-btn')].find((b) => !b.classList.contains('filtered-out'));
+  if (!first) return;
+  const target = first.dataset.route;
+  if (window.location.hash !== '#' + target) window.location.hash = target;
+  route(); // also covers the case where the hash was already correct
+}
+
+function renderCategoryCounts() {
+  document.querySelectorAll('#category-pills .cat-pill').forEach((pill) => {
+    const cat = pill.dataset.cat;
+    const n = cat === 'all'
+      ? document.querySelectorAll('.tab-btn').length
+      : [...document.querySelectorAll('.tab-btn')].filter((b) => b.dataset.category === cat).length;
+    const el = pill.querySelector('[data-cat-count]');
+    if (el) el.textContent = n + ' ' + t('grid.tools');
+  });
+}
+
+function bindFinder() {
+  renderCategoryCounts();
+  const input = document.getElementById('tool-search');
+  const clear = document.getElementById('search-clear');
+  if (input) input.addEventListener('input', () => { if (!handoffSearch(input.value)) applyFilters(); });
+  if (clear) clear.addEventListener('click', () => {
+    if (input) { input.value = ''; input.focus(); }
+    applyFilters();
+  });
+  document.querySelectorAll('#category-pills .cat-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.cat;
+      window.location.hash = cat === 'all' ? '#library' : '#category/' + cat;
+    });
+  });
+}
+
+/* ======================= BEFORE / AFTER COMPARISON ========================= */
+function setupCompare(tool) {
+  const host = tool.root.querySelector('[data-ba-host]');
+  if (!host) return null;
+  host.innerHTML = '<div class="ba-wrap" hidden>'
+    + '<div class="ba-layer ba-before"><img data-ba-before alt="Before"></div>'
+    + '<div class="ba-layer ba-after"><img data-ba-after alt="After"></div>'
+    + '<div class="ba-divider" data-ba-divider><span class="ba-handle"><i data-lucide="move-horizontal"></i></span></div>'
+    + '<span class="ba-label before" data-ba-label-before></span><span class="ba-label after" data-ba-label-after></span>'
+    + '<span class="ba-hint" data-ba-hint></span></div>';
+  const wrap = host.querySelector('.ba-wrap');
+  const beforeImg = host.querySelector('[data-ba-before]');
+  const afterImg = host.querySelector('[data-ba-after]');
+  const divider = host.querySelector('[data-ba-divider]');
+  const color = tool.opt('cmpColor'), toggle = tool.opt('cmpOn');
+  host.querySelector('[data-ba-label-before]').setAttribute('data-i18n', 'cmp.before');
+  host.querySelector('[data-ba-label-after]').setAttribute('data-i18n', 'cmp.after');
+  host.querySelector('[data-ba-hint]').setAttribute('data-i18n', 'cmp.hint');
+  let pos = 50, last = null;
+  const apply = () => {
+    const c = (color && color.value) || '#ffffff';
+    afterImg.style.clipPath = 'inset(0 0 0 ' + pos + '%)';
+    divider.style.left = pos + '%';
+    divider.style.background = c;
+  };
+  const move = (e) => {
+    const rect = wrap.getBoundingClientRect();
+    if (!rect.width) return;
+    pos = Math.max(0, Math.min(100, (e.clientX - rect.left) / rect.width * 100));
+    apply();
+  };
+  wrap.addEventListener('pointerdown', (e) => { e.preventDefault(); if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId); move(e); });
+  wrap.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') move(e); });
+  if (color) color.addEventListener('input', apply);
+  if (toggle) toggle.addEventListener('change', () => { wrap.hidden = !toggle.checked; });
+  beforeImg.addEventListener('load', () => {
+    if (beforeImg.naturalWidth && beforeImg.naturalHeight) wrap.style.aspectRatio = beforeImg.naturalWidth + ' / ' + beforeImg.naturalHeight;
+  });
+  const revokeAfter = (nextUrl) => {
+    // Blob URLs for the edited image are recreated on every slider move.
+    if (last && last.afterUrl && String(last.afterUrl).startsWith('blob:') && last.afterUrl !== nextUrl) {
+      try { URL.revokeObjectURL(last.afterUrl); } catch (e) { /* already gone */ }
+    }
+  };
+  tool.compare = {
+    show(beforeUrl, afterUrl) {
+      revokeAfter(afterUrl);
+      last = { beforeUrl, afterUrl };
+      beforeImg.src = beforeUrl; afterImg.src = afterUrl;
+      wrap.hidden = !!(toggle && !toggle.checked);
+      apply();
+    },
+    update(url) { revokeAfter(url); if (last) last.afterUrl = url; afterImg.src = url; },
+    hide() { wrap.hidden = true; },
+    setColor(c) { if (color) { color.value = c; apply(); } },
+    get url() { return last && last.afterUrl; },
+  };
+  apply();
+  return tool.compare;
+}
+
+/* ======================= FAVORITES (pinned tools) ========================== */
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem('pf-favs') || '[]')); } catch (e) { favorites = new Set(); }
+
+function saveFavorites() {
+  try { localStorage.setItem('pf-favs', JSON.stringify([...favorites])); } catch (e) { /* storage blocked */ }
+}
+
+function openToolBySlug(slug, keepFilter) {
+  if (!keepFilter) {
+    activeCategory = 'all';
+    const input = document.getElementById('tool-search');
+    if (input) input.value = '';
+    document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
+    applyFilters();
+  }
+  const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
+  if (tab) tab.classList.remove('filtered-out');
+  if (window.location.hash !== '#' + slug) window.location.hash = slug;
+  route();
+  syncToolGrid();
+}
+
+function renderFavoritesBar() {
+  const bar = document.getElementById('favorites-bar');
+  if (!bar) return;
+  const row = bar.querySelector('.fav-row');
+  if (!row) return;
+  row.innerHTML = '';
+  if (!favorites.size) { bar.hidden = true; return; }
+  bar.hidden = false;
+  favorites.forEach((slug) => {
+    const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
+    if (!tab) return;
+    const labelEl = tab.querySelector('[data-i18n]');
+    const label = (labelEl && labelEl.textContent) || slug;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'fav-chip';
+    chip.innerHTML = '<i data-lucide="star" class="fav-chip-star"></i><span></span>';
+    chip.querySelector('span').textContent = label;
+    chip.addEventListener('click', () => openToolBySlug(slug));
+    row.appendChild(chip);
+  });
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleFavorite(slug) {
+  if (favorites.has(slug)) favorites.delete(slug); else favorites.add(slug);
+  saveFavorites();
+  document.querySelectorAll('[data-fav="' + slug + '"]').forEach((s) => s.classList.toggle('is-fav', favorites.has(slug)));
+  renderFavoritesBar();
+  syncToolGrid();
+  toast(favorites.has(slug) ? t('fav.added') : t('fav.removed'), 'ok');
+}
+
+function initFavorites() {
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    if (btn.querySelector('.fav-star')) return;
+    const slug = btn.dataset.route;
+    const star = document.createElement('span');
+    star.className = 'fav-star' + (favorites.has(slug) ? ' is-fav' : '');
+    star.dataset.fav = slug;
+    star.setAttribute('role', 'button');
+    star.setAttribute('tabindex', '0');
+    star.title = t('fav.pin');
+    star.innerHTML = '<i data-lucide="star"></i>';
+    star.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(slug); });
+    star.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleFavorite(slug); }
+    });
+    btn.appendChild(star);
+  });
+  renderFavoritesBar();
+  syncToolGrid();
+}
+
+/* ========================= COMMAND PALETTE ================================= */
+function initPalette() {
+  const modal = document.getElementById('command-palette');
+  if (!modal) return;
+  const input = modal.querySelector('[data-palette-input]');
+  const list = modal.querySelector('[data-palette-list]');
+  const count = modal.querySelector('[data-palette-count]');
+  let selected = -1;
+
+  const render = () => {
+    const q = (input.value || '').trim().toLowerCase();
+    const matches = [...document.querySelectorAll('.tab-btn')].filter((b) => !q || toolSearchText(b).includes(q));
+    list.innerHTML = '';
+    matches.slice(0, 80).forEach((btn) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'palette-item';
+      item.dataset.slug = btn.dataset.route;
+      const labelEl = btn.querySelector('[data-i18n]');
+      const cat = btn.dataset.category || 'all';
+      item.innerHTML = '<span class="palette-ico"><i data-lucide="corner-down-right"></i></span>'
+        + '<span class="palette-label"></span><span class="palette-cat"></span>';
+      item.querySelector('.palette-label').textContent = (labelEl && labelEl.textContent) || btn.dataset.route;
+      item.querySelector('.palette-cat').textContent = t('find.' + (cat === 'dev' ? 'dev' : cat === 'text' ? 'textCalc' : cat === 'daily' ? 'daily' : cat === 'image' ? 'imageTools' : cat === 'pdf' ? 'pdfTools' : 'all'));
+      item.addEventListener('click', () => { close(); openToolBySlug(btn.dataset.route); });
+      list.appendChild(item);
+    });
+    selected = -1;
+    if (count) count.textContent = matches.length + ' ' + t('palette.results');
+    if (!matches.length) list.innerHTML = '<div class="palette-empty">' + esc(t('palette.empty')) + '</div>';
+    if (window.lucide) lucide.createIcons();
+  };
+  const open = () => { modal.hidden = false; input.value = ''; render(); setTimeout(() => input.focus(), 30); };
+  const close = () => { modal.hidden = true; };
+  const move = (dir) => {
+    const items = [...list.querySelectorAll('.palette-item')];
+    if (!items.length) return;
+    selected = (selected + dir + items.length) % items.length;
+    items.forEach((it, i) => it.classList.toggle('selected', i === selected));
+    items[selected].scrollIntoView({ block: 'nearest' });
+  };
+
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); const items = list.querySelectorAll('.palette-item'); (items[selected] || items[0])?.click(); }
+  });
+  modal.addEventListener('mousedown', (e) => { if (e.target === modal || e.target.closest('[data-palette-close]')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
+    else if (e.key === 'Escape' && !modal.hidden) close();
+  });
+  document.querySelectorAll('[data-palette-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); open(); }));
+  const search = document.getElementById('tool-search');
+  if (search) search.addEventListener('click', (e) => { e.preventDefault(); open(); });
+}
+
+/* ============================== PWA ======================================= */
+function registerPWA() {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol === 'file:' || location.protocol === 'data:') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline support optional */ });
+  });
+}
+
+function setTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  localStorage.setItem('pf-theme', dark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (meta) meta.setAttribute('content', dark ? '#0b1020' : '#4f46e5');
+}
+
+/** Pick the visitor's language: saved choice first, then browser/device language.
+    Only the four fully-translated languages are offered; others fall back to English. */
+function detectLang() {
+  let saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch (e) { saved = null; }
+  if (saved && I18N[saved]) return saved;
+  const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  for (const code of list) {
+    const base = String(code || '').toLowerCase().split('-')[0];
+    if (I18N[base]) return base;
+    // Common regional languages that readers usually prefer in a supported script:
+    if (base === 'ps' || base === 'sd') return 'ur';   // Pashto / Sindhi (Arabic script)
+    if (base === 'fa') return 'ur';                    // Persian shares Nastaliq reading
+    if (base === 'bn' || base === 'ne' || base === 'mr' || base === 'gu') return 'hi'; // Indic fallback reading
+  }
+  return 'en';
+}
+
+function setLang(lang, persist) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
+  // Only an explicit user choice is persisted; auto-detection re-runs next visit.
+  if (persist !== false) { try { localStorage.setItem('pf-lang', lang); } catch (e) { /* storage blocked */ } }
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const value = I18N[lang][el.dataset.i18n];
+    if (value === undefined) return;
+    // Inputs/textarea expose their visible text through placeholder, not textContent.
+    if (el.matches('input, textarea')) el.placeholder = value;
+    else el.textContent = value;
+  });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('.tab-btn').forEach((b) => { b._searchText = undefined; });
+  tools.forEach((tool) => {
+    if (tool.items && tool.items.length) tool.renderList(true);
+    if (tool.results && tool.results.length) tool.renderOutput();
+  });
+  if (typeof renderFavoritesBar === 'function') renderFavoritesBar();
+  if (typeof renderCategoryCounts === 'function') renderCategoryCounts();
+  if (typeof renderHomeCategories === 'function') renderHomeCategories();
+  if (typeof renderCategoryTitle === 'function') renderCategoryTitle();
+  if (typeof syncToolGrid === 'function') syncToolGrid();
+  if (typeof sortGridCards === 'function') sortGridCards();
+  if (window.lucide) lucide.createIcons();
+}
+
+
+/* ======================= VIEW SHELL + LIBRARY VIEWS ========================= */
+let pageLimit = 8;
+let searchHandoff = null;
+const CATEGORY_DEFS = [
+  { key: 'image', i18n: 'find.imageTools', sub: 'find.imageToolsSub', icon: 'image' },
+  { key: 'pdf', i18n: 'find.pdfTools', sub: 'find.pdfToolsSub', icon: 'file-text' },
+  { key: 'text', i18n: 'find.textCalc', sub: 'find.textCalcSub', icon: 'type' },
+  { key: 'daily', i18n: 'find.daily', sub: 'find.dailySub', icon: 'wrench' },
+  { key: 'dev', i18n: 'find.dev', sub: 'find.devSub', icon: 'code' },
+];
+
+function setView(mode) {
+  const on = (id, visible) => { const el = document.getElementById(id); if (el) el.hidden = !visible; };
+  on('home-categories', mode === 'home');
+  on('featured-section', mode === 'home');
+  on('popular-section', mode === 'home');
+  on('library-bar', mode === 'category' || mode === 'all');
+  on('tool-grid-section', mode === 'category' || mode === 'all');
+  on('workspace', mode === 'tool');
+  const rec = document.getElementById('recent-section');
+  if (rec && mode !== 'home') rec.hidden = true;
+  document.body.dataset.view = mode;
+  if (mode === 'home' && typeof recordRecent === 'function') recordRecent();
+}
+
+function renderHomeCategories() {
+  const grid = document.getElementById('home-cat-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const total = document.querySelectorAll('.tab-btn').length;
+  const items = [{ key: 'all', i18n: 'find.all', sub: 'find.allSub', icon: 'layout-grid' }].concat(CATEGORY_DEFS);
+  items.forEach((it) => {
+    const n = it.key === 'all' ? total : [...document.querySelectorAll('.tab-btn')].filter((b) => b.dataset.category === it.key).length;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'home-cat-card' + (it.key === activeCategory ? ' active' : '');
+    card.innerHTML = '<span class="home-cat-ico"><i data-lucide="' + it.icon + '"></i></span>'
+      + '<span class="home-cat-body"><strong data-i18n="' + it.i18n + '"></strong><small data-i18n="' + it.sub + '"></small></span>'
+      + '<span class="home-cat-count"></span>';
+    card.querySelector('strong').textContent = t(it.i18n);
+    card.querySelector('small').textContent = t(it.sub);
+    card.querySelector('.home-cat-count').textContent = n + ' ' + t('grid.tools');
+    card.addEventListener('click', () => { window.location.hash = it.key === 'all' ? '#library' : '#category/' + it.key; });
+    grid.appendChild(card);
+  });
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderCategoryTitle() {
+  const el = document.getElementById('library-title');
+  if (!el) return;
+  if (document.body.dataset.view === 'all') { el.textContent = t('lib.allTools') || t('grid.title'); return; }
+  const def = CATEGORY_DEFS.find((c) => c.key === activeCategory);
+  el.textContent = def ? t(def.i18n) : (t('lib.allTools') || t('grid.title'));
+}
+
+function renderLibrary() {
+  activeCategory = 'all'; pageLimit = 8;
+  const input = document.getElementById('tool-search');
+  if (input) input.value = searchHandoff || '';
+  searchHandoff = null;
+  document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
+  applyFilters(); renderCategoryTitle(); renderCategoryCounts();
+  const title = document.getElementById('library-title'); if (title) title.textContent = t('lib.allTools') || t('grid.title');
+  if (input && input.value) input.focus();
+}
+
+/** Typing on the homepage should immediately reveal the filtered library. */
+function handoffSearch(value) {
+  if (document.body.dataset.view !== 'home') return false;
+  if (!String(value || '').trim()) return false;
+  searchHandoff = value;
+  window.location.hash = '#library';
+  return true;
+}
+
+function renderCategoryPage(cat) {
+  const key = CATEGORY_DEFS.some((c) => c.key === cat) ? cat : (cat === 'all' ? 'all' : CATEGORY_DEFS[0].key);
+  if (key === 'all') return renderLibrary();
+  activeCategory = key; pageLimit = 8;
+  const input = document.getElementById('tool-search'); if (input) input.value = '';
+  document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === key));
+  applyFilters(); renderCategoryTitle(); renderCategoryCounts();
+}
+
+function applyLibraryView(raw) {
+  const parts = String(raw || '').split('/');
+  const kind = parts[0]; const cat = parts[1] || 'all';
+  if (kind === 'home' || kind === '') { setView('home'); renderHomeCategories(); return; }
+  if (kind === 'category') { setView('category'); renderCategoryPage(cat); return; }
+  setView('all'); renderLibrary();
+}
+
+function updatePageLimit() {
+  const grid = document.getElementById('tool-grid');
+  const section = document.getElementById('tool-grid-section');
+  // No pagination work while the grid is not on screen (e.g. typing on home).
+  if (!grid || !section || section.hidden) return;
+  const matching = [...grid.querySelectorAll('.tool-card')].filter((c) => !c.classList.contains('filtered-out'));
+  let shown = 0;
+  matching.forEach((c, i) => { const on = i < pageLimit; c.classList.toggle('page-hidden', !on); if (on) shown++; });
+  [...grid.querySelectorAll('.tool-card')].forEach((c) => { if (c.classList.contains('filtered-out')) c.classList.add('page-hidden'); });
+  const btn = document.getElementById('load-more');
+  if (btn) btn.hidden = shown >= matching.length;
+  const count = document.getElementById('load-count');
+  if (count) count.textContent = shown + ' / ' + matching.length;
+}
+
+function initToolLibrary() {
+  renderHomeCategories();
+  document.getElementById('library-back')?.addEventListener('click', () => { window.location.hash = '#home'; });
+  document.getElementById('load-more')?.addEventListener('click', () => { pageLimit += 8; updatePageLimit(); });
+  document.querySelectorAll('[data-i18n="lib.viewAll"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); window.location.hash = '#library'; }));
+}
+
+let currentToolId = null;
+function showTool(id) {
+  const targetTab = document.querySelector('.tab-btn[data-route="' + id + '"]');
+  if (targetTab && targetTab.classList.contains('filtered-out')) {
+    activeCategory = 'all';
+    const input = document.getElementById('tool-search'); if (input) input.value = '';
+    document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
+    applyFilters();
+  }
+  // Only the outgoing panel/tab need updating instead of all 70.
+  if (currentToolId && currentToolId !== id) {
+    const prev = document.getElementById('panel-' + currentToolId); if (prev) prev.hidden = true;
+  }
+  const panel = document.getElementById('panel-' + id); if (panel) panel.hidden = false;
+  const activeBefore = document.querySelector('.tab-btn.active');
+  if (activeBefore && activeBefore !== targetTab) activeBefore.classList.remove('active');
+  if (targetTab) targetTab.classList.add('active');
+  currentToolId = id;
+  setView('tool');
+  syncToolGrid();
+  // Let tool-specific widgets refresh instantly when their panel appears.
+  document.dispatchEvent(new CustomEvent('pf:toolshown', { detail: { id } }));
+}
+
+function route() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '');
+  const id = raw.split('/')[0];
+  const hideAll = () => {
+    document.querySelectorAll('.tool-panel').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    currentToolId = null;
+  };
+  if (id === 'home' || id === '') { hideAll(); applyLibraryView('home'); return; }
+  if (id === 'library' || id === 'view-all' || id === 'all') { hideAll(); applyLibraryView('library'); return; }
+  if (id === 'category') { hideAll(); applyLibraryView(raw); return; }
+  if (ROUTES.includes(id)) { showTool(id); return; }
+  hideAll(); applyLibraryView('home');
+}
+
+const TOOL_CONFIGS = [
+  { id: 'converter', accept: isImage, max: 30, thumbType: 'image', reorder: false, process: procConverter },
+  { id: 'compressor', accept: isImage, max: 30, thumbType: 'image', reorder: false, process: procCompressor },
+  { id: 'resizer', accept: isImage, max: 30, thumbType: 'image', reorder: false, process: procResizer },
+  { id: 'image-to-pdf', accept: isImage, max: 30, thumbType: 'image', reorder: true, process: procImagesToPdf },
+  { id: 'merge-pdf', accept: isPdf, max: 30, thumbType: 'pdf', reorder: true, process: procMergePdf },
+  { id: 'split-pdf', accept: isPdf, max: 1, thumbType: 'pdf', reorder: false, process: procSplitPdf },
+];
+
+async function init() {
+  // Theme: saved choice, else OS preference.
+  const savedTheme = localStorage.getItem('pf-theme');
+  setTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    setTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  // Language switcher.
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // Libraries (CDN first, local fallback handled inside).
+  await ensureLibraries();
+
+  // Build core tools, then the added tools from tools-extra.js.
+  TOOL_CONFIGS.forEach((cfg) => {
+    const app = new ToolApp(cfg);
+    tools.push(app);
+    app.syncSegments();
+    app.renderList();
+    app.renderOutput();
+  });
+  if (typeof initExtraTools === 'function') initExtraTools();
+  if (typeof initDailyTools === 'function') initDailyTools();
+  if (typeof initProTools === 'function') initProTools();
+  if (typeof initMoreTools === 'function') initMoreTools();
+  if (typeof initWasmTools === 'function') initWasmTools();
+  if (typeof initPremiumUI === 'function') initPremiumUI();
+  if (typeof initToolLibrary === 'function') initToolLibrary();
+
+  initFavorites();
+  addDropzoneBadges();
+  buildToolGrid();
+  bindWorkspaceBar();
+  initPalette();
+  registerPWA();
+  bindFinder();
+  applyFilters();
+
+  // Apply saved language, or auto-detect the visitor's language on first visit.
+  setLang(detectLang(), false);
+
+  // Clipboard fallback: if the native file picker is unavailable (some
+  // embedded webviews), pasting an image adds it to the active tool.
+  document.addEventListener('paste', (e) => {
+    const clip = e.clipboardData || window.clipboardData;
+    const files = clip && clip.files ? [...clip.files].filter((f) => f && (f.size > 0 || f.name)) : [];
+    if (!files.length) return;
+    const active = tools.find((x) => !x.root.hidden);
+    if (!active) return;
+    e.preventDefault();
+    active.addFiles(files);
+    toast(t('toast.done') + ' (' + files.length + ')', 'ok');
+  });
+
+  // Hash routing.
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { window.location.hash = b.dataset.route; }));
+  window.addEventListener('hashchange', route);
+  if (!window.location.hash) window.location.replace('#home');
+  route();
+}
+
+document.addEventListener('DOMContentLoaded', init);
