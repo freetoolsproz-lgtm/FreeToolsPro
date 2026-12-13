@@ -1306,6 +1306,48 @@ body[data-view="home"] #category-pills { display: none !important; }
 /* Tool grid: roomier on large screens */
 @media (min-width: 1024px) { #tool-grid { gap: 14px; } }
 
+/* ============================================================================
+   RESPONSIVE POLISH — mobile + tablet + desktop hardening
+   ============================================================================ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { overflow-x: clip; }
+.segmented { max-width: 100%; flex-wrap: wrap; }
+.seg-btn { min-height: 34px; }
+.input, .select, textarea.input, .search-input, .color-input { max-width: 100%; }
+.output, .table-wrap { overflow-x: auto; }
+.output table, .table-wrap table { max-width: 100%; }
+.panel-actions { row-gap: 8px; }
+@media (pointer: coarse) {
+  .seg-btn, .lang-btn, .icon-btn, .hero-tool, .row-btn { min-height: 40px; }
+  .tab-btn, .cat-pill { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .options { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+  .panel-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .workspace-bar { flex-wrap: wrap; }
+  .workspace-title { order: -1; width: 100%; }
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  .input, .select, textarea.input, .search-input, .lib-search input, #category-search { font-size: 16px; }
+  .code-area { font-size: 12px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cta2-banner { padding: 20px; }
+  .toast { max-width: calc(100vw - 24px); }
+  .palette-card { width: calc(100vw - 24px); }
+  .dropzone { padding: 22px 14px; }
+}
+@media (max-width: 400px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-title-v2 { font-size: 29px !important; }
+  .hero-pills { gap: 6px; }
+  .feature-pill { font-size: 10.5px; padding: 5px 9px; }
+}
+@media (min-width: 1280px) {
+  .hero-layout { gap: 56px; }
+}
+@media (min-width: 1536px) {
+  .mx-auto.max-w-7xl { max-width: 84rem; }
+}
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
