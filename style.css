@@ -1289,3 +1289,6 @@ body { overflow-x: clip; }
 body[data-view="all"] .hero,
 body[data-view="all"] #home-categories { display: none !important; }
 body[data-view="all"] #library-bar { margin-top: 16px; }
+
+/* All-tools view: header par sirf back/title/search rakho (duplicate category cards na dikhein) */
+body[data-view="all"] #category-pills { display: none !important; }
