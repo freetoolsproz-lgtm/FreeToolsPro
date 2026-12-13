@@ -1049,21 +1049,6 @@ html[dir="rtl"] .hero-arrow { transform: scaleX(-1); }
 .chip-spark { top: 16%; inset-inline-start: 0; animation-delay: -2s; }
 @keyframes chipFloat { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(8px) rotate(3deg); } }
 
-/* Most Used panel */
-#popular-section { padding-top: 22px; }
-#popular-section .mini-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 14px; border-radius: 22px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow); }
-@media (min-width: 900px) { #popular-section .mini-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-#popular-section .mini-card { position: relative; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 148px; padding: 18px; border-radius: 18px; gap: 12px; overflow: hidden; }
-#popular-section .mini-card::after { content: '→'; position: absolute; bottom: 14px; inset-inline-end: 16px; color: var(--primary); font-weight: 900; font-size: 16px; opacity: .55; transition: .2s; }
-html[dir="rtl"] #popular-section .mini-card::after { content: '←'; }
-#popular-section .mini-card:hover::after { opacity: 1; transform: translateX(3px); }
-html[dir="rtl"] #popular-section .mini-card:hover::after { transform: translateX(-3px); }
-#popular-section .mini-ico { width: 52px; height: 52px; border-radius: 16px; }
-#popular-section .mini-ico svg { width: 24px; height: 24px; }
-#popular-section .mini-card:nth-child(4n+2) .mini-ico { background: linear-gradient(135deg, #2563eb, #06b6d4); }
-#popular-section .mini-card:nth-child(4n+3) .mini-ico { background: linear-gradient(135deg, #7c3aed, #ec4899); }
-#popular-section .mini-label { font-size: 15px; font-weight: 800; padding-inline-end: 18px; }
-
 /* Category cards (home) */
 .home-cat-card { min-height: 150px; padding: 18px; border-radius: 20px; }
 .home-cat-ico { width: 46px; height: 46px; border-radius: 14px; }
@@ -8222,7 +8207,6 @@ const PREMIUM_I18N = {
 Object.keys(PREMIUM_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], PREMIUM_I18N[l]); });
 
 const FEATURED = ['converter', 'compressor', 'image-to-pdf', 'merge-pdf', 'qr-generator', 'ocr', 'invoice-generator', 'pdf-redact'];
-const POPULAR = ['pdf-compress', 'cropper', 'image-to-pdf', 'merge-pdf', 'password-generator', 'text-diff', 'json-tools', 'upscaler'];
 
 function premiumMiniCard(slug) {
   const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
@@ -8329,7 +8313,6 @@ function initHeroActions() {
 function initPremiumUI() {
   initHeroActions();
   fillMiniGrid('featured-grid', FEATURED);
-  fillMiniGrid('popular-grid', POPULAR);
   recordRecent();
   window.addEventListener('hashchange', recordRecent);
 
@@ -8483,11 +8466,6 @@ function initPremiumUI() {
             </div>
         </div>
       </div>
-    </section>
-
-<section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="popular-section">
-      <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.popularKicker">Most used</span><h2 data-i18n="premium.popularTitle">Popular right now</h2></div></div>
-      <div class="mini-grid" id="popular-grid"></div>
     </section>
 
     <!-- ==================== SEARCH + CATEGORY FILTER ================== -->

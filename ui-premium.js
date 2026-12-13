@@ -122,7 +122,6 @@ const PREMIUM_I18N = {
 Object.keys(PREMIUM_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], PREMIUM_I18N[l]); });
 
 const FEATURED = ['converter', 'compressor', 'image-to-pdf', 'merge-pdf', 'qr-generator', 'ocr', 'invoice-generator', 'pdf-redact'];
-const POPULAR = ['pdf-compress', 'cropper', 'image-to-pdf', 'merge-pdf', 'password-generator', 'text-diff', 'json-tools', 'upscaler'];
 
 function premiumMiniCard(slug) {
   const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
@@ -229,7 +228,6 @@ function initHeroActions() {
 function initPremiumUI() {
   initHeroActions();
   fillMiniGrid('featured-grid', FEATURED);
-  fillMiniGrid('popular-grid', POPULAR);
   recordRecent();
   window.addEventListener('hashchange', recordRecent);
 
