@@ -1137,10 +1137,8 @@ function buildToolGrid() {
       + '<span class="tool-card-star" data-fav="' + slug + '" role="button" tabindex="0" title="' + t('fav.pin') + '"><i data-lucide="star"></i></span>';
     card.querySelector('.tool-card-title').textContent = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || slug;
     card.querySelector('.tool-card-sub').textContent = (I18N[currentLang] && I18N[currentLang][subKey]) || I18N.en[subKey] || '';
-    card.addEventListener('click', () => {
-      openToolPage(slug);
-      setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
-    });
+    // Cards are real links to /tools/<slug>/: no JS interception, so a tap
+    // navigates straight to the dedicated page with no in-page tool flash.
     card.querySelector('.tool-card-star').addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(slug); });
     card.querySelector('.tool-card-star').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleFavorite(slug); }

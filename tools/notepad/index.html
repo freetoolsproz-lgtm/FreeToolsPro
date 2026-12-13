@@ -245,7 +245,7 @@
     </div>
 
     <!-- ==================== HOME CATEGORY CARDS ==================== -->
-    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories" hidden>
       <div class="home-cat-head our-tools-head">
         <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
         <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
@@ -403,7 +403,7 @@
     </div>
 
     <!-- ========================= TRUST STRIP ======================== -->
-    <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">
+    <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip" hidden>
       <div class="trust-strip">
         <span class="trust-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
         <div class="trust-item"><span class="trust-ico green"><i data-lucide="shield-check"></i></span><span><strong data-i18n="trust.privateT">100% Private</strong><small data-i18n="trust.privateD">On your device</small></span></div>
@@ -414,7 +414,7 @@
     </section>
 
     <!-- ======================= TOOL CARD GRID ====================== -->
-    <section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section">
+    <section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section" hidden>
       <div class="grid-heading">
         <div><span class="grid-kicker" data-i18n="grid.kicker">Tool library</span><h2 data-i18n="grid.title">Everything you need, one tap away</h2></div>
         <div class="grid-tools"><span class="grid-count" id="grid-count"></span>
@@ -431,7 +431,7 @@
     </section>
 
     <!-- ================= FEATURED / POPULAR / RECENT ================ -->
-    <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="featured-section">
+    <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="featured-section" hidden>
       <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.featuredKicker">Editor's picks</span><h2 data-i18n="premium.featuredTitle">Featured tools</h2></div>
         <a class="view-all" href="#library"><span data-i18n="lib.viewAll">View all tools</span><i data-lucide="arrow-right"></i></a></div>
       <div class="mini-grid" id="featured-grid"></div>
@@ -565,7 +565,7 @@
 
       <!-- ---------- 37. JWT DECODER & CRYPTO HASH ---------- -->
       
-<section class="tool-panel" id="panel-converter" data-tool="converter">
+<section class="tool-panel" id="panel-converter" data-tool="converter" hidden>
         <div class="panel-head">
           <div class="panel-icon"><i data-lucide="image" class="h-5 w-5"></i></div>
           <div>
@@ -2391,7 +2391,7 @@ HELLO again</textarea></label>
         <div class="tt-sentence" data-tt-sentence dir="ltr"></div>
         <label class="field"><span class="field-label" data-i18n="tt.yourTyping">Your typing</span><textarea class="input code-area" data-opt="ttInput" rows="4" dir="ltr" spellcheck="false"></textarea></label>
         <div class="panel-actions"><button class="btn btn-primary" data-tt-new><i data-lucide="refresh-cw" class="btn-ico"></i><span data-i18n="tt.newSentence">New Sentence</span></button></div>
-      </section><section class="tool-panel" id="panel-notepad" data-tool="notepad" hidden>
+      </section><section class="tool-panel" id="panel-notepad" data-tool="notepad">
         <div class="panel-head"><div class="panel-icon"><i data-lucide="sticky-note" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="np.title">Auto-Save Notepad</h2><p class="panel-desc" data-i18n="np.desc">Notes save automatically in your browser — nothing leaves your device.</p><span class="page-count" data-np-saved></span></div></div>
         <label class="field"><textarea class="input code-area" data-opt="npText" rows="11" dir="auto" data-i18n-placeholder="np.placeholder" placeholder="Start typing… your note saves automatically."></textarea></label>
         <div class="stat-grid">

@@ -172,6 +172,20 @@ function buildPage(t) {
   html = html.replace('<body class="min-h-screen antialiased selection:bg-indigo-500/30">',
     '<body data-tool-page="' + t.slug + '" data-view="tool" class="min-h-screen antialiased selection:bg-indigo-500/30">');
 
+  // ---- pre-paint state: never flash the default tool or the home sections ----
+  // The workspace is the point of this page, so show it from the first paint.
+  html = html.replace(' id="workspace" hidden>', ' id="workspace">');
+  // Exactly one panel is visible in the raw HTML: this page's own tool.
+  html = html.replace(/<section class="tool-panel" id="panel-([^"]+)"([^>]*)>/g, (m, slug, attrs) => {
+    const clean = attrs.replace(/\s+hidden(?=\s|$)/g, '');
+    return '<section class="tool-panel" id="panel-' + slug + '"' + clean + (slug === t.slug ? '' : ' hidden') + '>';
+  });
+  // Home-only sections start hidden, matching what setView('tool') leaves.
+  ['home-categories', 'featured-section', 'trust-strip', 'tool-grid-section'].forEach((id) => {
+    const re = new RegExp('(<[a-z]+[^>]*\\bid="' + id + '"[^>]*)(>)');
+    html = html.replace(re, (m, head, end) => (/\shidden(\s|$)/.test(head) ? m : head + ' hidden' + end));
+  });
+
   // single H1: demote the marketing hero heading
   if ((html.match(/<h1[\s>]/g) || []).length === 1) {
     const i = html.search(/<h1[\s>]/);
