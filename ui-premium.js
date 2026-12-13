@@ -223,6 +223,7 @@ function initHeroActions() {
     setTimeout(() => document.getElementById('tool-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   });
   document.getElementById('to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.querySelectorAll('[data-hero-tool]').forEach((b) => b.addEventListener('click', () => openToolBySlug(b.dataset.heroTool)));
 }
 
 function initPremiumUI() {
