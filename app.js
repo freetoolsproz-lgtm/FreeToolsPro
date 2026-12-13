@@ -1488,6 +1488,26 @@ function clearGoogleLang() {
   const combo = document.querySelector('.goog-te-combo');
   if (combo) { combo.value = 'en'; combo.dispatchEvent(new Event('change')); }
 }
+function hideGtChrome() {
+  document.querySelectorAll('iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame').forEach((el) => {
+    el.style.setProperty('display', 'none', 'important');
+    el.style.setProperty('height', '0', 'important');
+  });
+  const b = document.body.style;
+  if (b.top) b.setProperty('top', '0', 'important');
+  if (b.marginTop) b.setProperty('margin-top', '0', 'important');
+  if (b.position === 'relative' || b.position === 'absolute') b.setProperty('position', 'static', 'important');
+}
+function watchGtChrome() {
+  hideGtChrome();
+  [400, 1200, 3000, 6000].forEach((ms) => setTimeout(hideGtChrome, ms));
+  if (!window.__gtWatch) {
+    window.__gtWatch = true;
+    try {
+      new MutationObserver(hideGtChrome).observe(document.body, { childList: true, attributes: true, attributeFilter: ['style'] });
+    } catch (e) { /* no observer */ }
+  }
+}
 function ensureGoogleTranslate() {
   if (!document.getElementById('google_translate_element')) return;
   if (document.getElementById('gt-script')) return;
@@ -1498,6 +1518,7 @@ function ensureGoogleTranslate() {
     setTimeout(function () {
       const combo = document.querySelector('.goog-te-combo');
       if (combo && gtLang && gtLang !== 'en') { combo.value = gtLang; combo.dispatchEvent(new Event('change')); }
+      watchGtChrome();
     }, 500);
   };
   const sc = document.createElement('script');
@@ -1518,6 +1539,7 @@ function applyGlobalLang(code, persist) {
   ensureGoogleTranslate();
   const combo = document.querySelector('.goog-te-combo');
   if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
+  watchGtChrome();
 }
 /** Manual pick from the switcher: English is native, every other language goes through the widget. */
 function chooseLang(code) {

@@ -1349,3 +1349,33 @@ html[dir="rtl"] .panel-title, html[dir="rtl"] .panel-desc, html[dir="rtl"] .fiel
 html[dir="rtl"] .stat-card, html[dir="rtl"] .tool-card-text { text-align: right; }
 html[dir="rtl"] .search-input, html[dir="rtl"] .input:not([dir="ltr"]), html[dir="rtl"] textarea:not([dir="ltr"]) { text-align: right; }
 html[dir="rtl"] .input[dir="ltr"], html[dir="rtl"] .search-input[dir="ltr"] { text-align: left; }
+
+/* ===== Google Translate: kill every banner/popup variant (old + new) ===== */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate,
+body > .skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: none !important;
+}
+html, body {
+  top: 0px !important;
+  margin-top: 0px !important;
+  position: static !important;
+}
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
