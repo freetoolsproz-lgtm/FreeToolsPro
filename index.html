@@ -81,6 +81,7 @@
   <script src="tools-wasm.js?v=20261213u" defer></script>
   <script src="tools-new.js?v=20261213u" defer></script>
   <script src="tools-form.js?v=20261213u" defer></script>
+  <script src="tools-45.js?v=20261213u" defer></script>
   <script src="ui-premium.js?v=20261213u" defer></script>
 </head>
 
@@ -344,7 +345,52 @@
         <button class="tab-btn" data-route="gold-calc" data-category="text" data-search="gold price making charge gst tola carat"><i data-lucide="gem" class="tab-ico"></i><span data-i18n="gc.title">gold-calc</span></button>
         <button class="tab-btn" data-route="reels-safe-zone" data-category="image" data-search="reels shorts safe zone instagram youtube overlay"><i data-lucide="smartphone" class="tab-ico"></i><span data-i18n="rz.title">reels-safe-zone</span></button>
         <button class="tab-btn" data-route="calendar-converter" data-category="text" data-search="bikram sambat bs hijri islamic nepali date converter"><i data-lucide="calendar-days" class="tab-ico"></i><span data-i18n="cv.title">calendar-converter</span></button>
-      </div>
+      <button class="tab-btn" data-route="cgpa-to-percent" data-category="text" data-search="cgpa percentage convert score"><i data-lucide="graduation-cap" class="tab-ico"></i><span data-i18n="nav.cgpa-to-percent">CGPA to Percentage</span></button>
+        <button class="tab-btn" data-route="attendance-calculator" data-category="text" data-search="attendance calculator percent missing classes"><i data-lucide="calendar-check" class="tab-ico"></i><span data-i18n="nav.attendance-calculator">Attendance Calculator</span></button>
+        <button class="tab-btn" data-route="marks-percentage" data-category="text" data-search="marks percentage calculator"><i data-lucide="sigma" class="tab-ico"></i><span data-i18n="nav.marks-percentage">Marks Percentage</span></button>
+        <button class="tab-btn" data-route="gpa-calculator" data-category="text" data-search="gpa calculator percentage grade"><i data-lucide="award" class="tab-ico"></i><span data-i18n="nav.gpa-calculator">GPA Calculator</span></button>
+        <button class="tab-btn" data-route="exam-grade-calculator" data-category="text" data-search="exam grade calculator letter grade"><i data-lucide="graduation-cap" class="tab-ico"></i><span data-i18n="nav.exam-grade-calculator">Exam Grade Calculator</span></button>
+        <button class="tab-btn" data-route="study-hours-calculator" data-category="text" data-search="study hours calculator days weeks"><i data-lucide="clock" class="tab-ico"></i><span data-i18n="nav.study-hours-calculator">Study Hours Calculator</span></button>
+        <button class="tab-btn" data-route="final-exam-marks" data-category="text" data-search="final exam marks bonus percentage"><i data-lucide="clipboard-check" class="tab-ico"></i><span data-i18n="nav.final-exam-marks">Final Exam Marks Calculator</span></button>
+        <button class="tab-btn" data-route="class-rank-calculator" data-category="text" data-search="class rank percentage calculator"><i data-lucide="list-ordered" class="tab-ico"></i><span data-i18n="nav.class-rank-calculator">Class Rank Calculator</span></button>
+        <button class="tab-btn" data-route="profit-margin" data-category="text" data-search="profit margin calculator"><i data-lucide="trending-up" class="tab-ico"></i><span data-i18n="nav.profit-margin">Profit Margin</span></button>
+        <button class="tab-btn" data-route="break-even" data-category="text" data-search="break even calculator units"><i data-lucide="equal" class="tab-ico"></i><span data-i18n="nav.break-even">Break Even</span></button>
+        <button class="tab-btn" data-route="salary" data-category="text" data-search="salary calculator yearly"><i data-lucide="banknote" class="tab-ico"></i><span data-i18n="nav.salary">Salary</span></button>
+        <button class="tab-btn" data-route="overtime-pay" data-category="text" data-search="overtime pay calculator"><i data-lucide="clock" class="tab-ico"></i><span data-i18n="nav.overtime-pay">Overtime Pay</span></button>
+        <button class="tab-btn" data-route="electricity-bill" data-category="text" data-search="electricity bill calculator units rate"><i data-lucide="plug" class="tab-ico"></i><span data-i18n="nav.electricity-bill">Electricity Bill</span></button>
+        <button class="tab-btn" data-route="compound-interest" data-category="text" data-search="compound interest calculator"><i data-lucide="layers" class="tab-ico"></i><span data-i18n="nav.compound-interest">Compound Interest</span></button>
+        <button class="tab-btn" data-route="loan-payoff" data-category="text" data-search="loan payoff calculator"><i data-lucide="hand-coins" class="tab-ico"></i><span data-i18n="nav.loan-payoff">Loan Payoff</span></button>
+        <button class="tab-btn" data-route="discount" data-category="text" data-search="discount calculator"><i data-lucide="tag" class="tab-ico"></i><span data-i18n="nav.discount">Discount</span></button>
+        <button class="tab-btn" data-route="markup" data-category="text" data-search="markup calculator"><i data-lucide="arrow-up-right" class="tab-ico"></i><span data-i18n="nav.markup">Markup</span></button>
+        <button class="tab-btn" data-route="freelance-hourly-rate" data-category="text" data-search="freelance hourly rate calculator"><i data-lucide="timer" class="tab-ico"></i><span data-i18n="nav.freelance-hourly-rate">Freelance Hourly Rate</span></button>
+        <button class="tab-btn" data-route="svg-to-png" data-category="image" data-search="svg to png converter"><i data-lucide="image" class="tab-ico"></i><span data-i18n="nav.svg-to-png">SVG to PNG</span></button>
+        <button class="tab-btn" data-route="webp-to-png" data-category="image" data-search="webp to png converter"><i data-lucide="image" class="tab-ico"></i><span data-i18n="nav.webp-to-png">WebP to PNG</span></button>
+        <button class="tab-btn" data-route="image-color-replacement" data-category="image" data-search="image color replacement"><i data-lucide="palette" class="tab-ico"></i><span data-i18n="nav.image-color-replacement">Image Color Replacement</span></button>
+        <button class="tab-btn" data-route="image-dpi-changer" data-category="image" data-search="image dpi changer"><i data-lucide="scan" class="tab-ico"></i><span data-i18n="nav.image-dpi-changer">Image DPI Changer</span></button>
+        <button class="tab-btn" data-route="heic-to-jpg" data-category="pdf" data-search="heic to jpg converter"><i data-lucide="file-image" class="tab-ico"></i><span data-i18n="nav.heic-to-jpg">HEIC to JPG</span></button>
+        <button class="tab-btn" data-route="pdf-to-grayscale" data-category="pdf" data-search="pdf to grayscale converter"><i data-lucide="file" class="tab-ico"></i><span data-i18n="nav.pdf-to-grayscale">PDF to Grayscale</span></button>
+        <button class="tab-btn" data-route="image-to-excel" data-category="image" data-search="image to excel csv converter"><i data-lucide="table" class="tab-ico"></i><span data-i18n="nav.image-to-excel">Image to Excel</span></button>
+        <button class="tab-btn" data-route="image-metadata-editor" data-category="image" data-search="image metadata editor"><i data-lucide="settings" class="tab-ico"></i><span data-i18n="nav.image-metadata-editor">Image Metadata Editor</span></button>
+        <button class="tab-btn" data-route="cron-generator" data-category="dev" data-search="cron expression generator"><i data-lucide="timer" class="tab-ico"></i><span data-i18n="nav.cron-generator">Cron Expression Generator</span></button>
+        <button class="tab-btn" data-route="unix-timestamp" data-category="dev" data-search="unix timestamp converter date"><i data-lucide="clock" class="tab-ico"></i><span data-i18n="nav.unix-timestamp">Unix Timestamp Converter</span></button>
+        <button class="tab-btn" data-route="dns-lookup" data-category="dev" data-search="dns lookup ip address"><i data-lucide="globe" class="tab-ico"></i><span data-i18n="nav.dns-lookup">DNS Lookup</span></button>
+        <button class="tab-btn" data-route="ip-lookup" data-category="dev" data-search="ip lookup ip address"><i data-lucide="network" class="tab-ico"></i><span data-i18n="nav.ip-lookup">IP Lookup</span></button>
+        <button class="tab-btn" data-route="user-agent-parser" data-category="dev" data-search="user agent parser ua"><i data-lucide="bot" class="tab-ico"></i><span data-i18n="nav.user-agent-parser">User Agent Parser</span></button>
+        <button class="tab-btn" data-route="robots-txt-generator" data-category="dev" data-search="robots txt generator"><i data-lucide="bot" class="tab-ico"></i><span data-i18n="nav.robots-txt-generator">Robots.txt Generator</span></button>
+        <button class="tab-btn" data-route="htaccess-generator" data-category="dev" data-search="htaccess generator rules"><i data-lucide="server" class="tab-ico"></i><span data-i18n="nav.htaccess-generator">.htaccess Generator</span></button>
+        <button class="tab-btn" data-route="html-entity-encoder" data-category="dev" data-search="html entity encoder"><i data-lucide="code" class="tab-ico"></i><span data-i18n="nav.html-entity-encoder">HTML Entity Encoder</span></button>
+        <button class="tab-btn" data-route="xml-formatter" data-category="dev" data-search="xml formatter beautify"><i data-lucide="file-code" class="tab-ico"></i><span data-i18n="nav.xml-formatter">XML Formatter</span></button>
+        <button class="tab-btn" data-route="sql-formatter" data-category="dev" data-search="sql formatter beautify"><i data-lucide="database" class="tab-ico"></i><span data-i18n="nav.sql-formatter">SQL Formatter</span></button>
+        <button class="tab-btn" data-route="youtube-thumbnail-resizer" data-category="daily" data-search="youtube thumbnail resizer"><i data-lucide="clapperboard" class="tab-ico"></i><span data-i18n="nav.youtube-thumbnail-resizer">YouTube Thumbnail Resizer</span></button>
+        <button class="tab-btn" data-route="social-media-image-size-checker" data-category="daily" data-search="social media image size checker"><i data-lucide="layout" class="tab-ico"></i><span data-i18n="nav.social-media-image-size-checker">Social Media Image Size Checker</span></button>
+        <button class="tab-btn" data-route="instagram-caption-formatter" data-category="daily" data-search="instagram caption formatter"><i data-lucide="at-sign" class="tab-ico"></i><span data-i18n="nav.instagram-caption-formatter">Instagram Caption Formatter</span></button>
+        <button class="tab-btn" data-route="hashtag-counter" data-category="daily" data-search="hashtag counter"><i data-lucide="hash" class="tab-ico"></i><span data-i18n="nav.hashtag-counter">Hashtag Counter</span></button>
+        <button class="tab-btn" data-route="duplicate-text-finder" data-category="daily" data-search="duplicate text finder"><i data-lucide="copy" class="tab-ico"></i><span data-i18n="nav.duplicate-text-finder">Duplicate Text Finder</span></button>
+        <button class="tab-btn" data-route="line-break-remover" data-category="daily" data-search="line break remover"><i data-lucide="minus" class="tab-ico"></i><span data-i18n="nav.line-break-remover">Line Break Remover</span></button>
+        <button class="tab-btn" data-route="reading-time-calculator" data-category="daily" data-search="reading time calculator"><i data-lucide="book-open" class="tab-ico"></i><span data-i18n="nav.reading-time-calculator">Reading Time Calculator</span></button>
+        <button class="tab-btn" data-route="word-frequency-counter" data-category="daily" data-search="word frequency counter"><i data-lucide="bar-chart" class="tab-ico"></i><span data-i18n="nav.word-frequency-counter">Word Frequency Counter</span></button>
+        <button class="tab-btn" data-route="time-zone-meeting-planner" data-category="daily" data-search="time zone meeting planner"><i data-lucide="globe-2" class="tab-ico"></i><span data-i18n="nav.time-zone-meeting-planner">Time Zone Meeting Planner</span></button>
+        </div>
     </nav>
 
     <!-- ======================= LIBRARY BAR ========================== -->
@@ -2819,6 +2865,410 @@ HELLO again</textarea></label>
         </div>
       </div>
     </section>
+      <!-- CGPA-TO-PERCENT - CGPA to Percentage -->
+      <section class="tool-panel" id="panel-cgpa-to-percent" data-tool="cgpa-to-percent" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="graduation-cap" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="cgpa-to-percent.title">CGPA to Percentage</h2><p class="panel-desc" data-i18n="cgpa-to-percent.desc">Convert a CGPA score into a percentage (CGPA x 10).</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">CGPA</span><input type="number" class="input" data-opt="cgpa" value="3.5" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="cgpa-to-percent.out">Percentage</span><strong data-cgpa-to-percent-out>—</strong></div>
+      </section>
+      <!-- ATTENDANCE-CALCULATOR - Attendance Calculator -->
+      <section class="tool-panel" id="panel-attendance-calculator" data-tool="attendance-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="calendar-check" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="attendance-calculator.title">Attendance Calculator</h2><p class="panel-desc" data-i18n="attendance-calculator.desc">Calculate attendance percent and missing classes from total and attended counts.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Total classes</span><input type="number" class="input" data-opt="attTotal" value="20" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Attended classes</span><input type="number" class="input" data-opt="attDone" value="15" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="attendance-calculator.out">Result</span><strong data-attendance-calculator-out>—</strong></div>
+      </section>
+      <!-- MARKS-PERCENTAGE - Marks Percentage -->
+      <section class="tool-panel" id="panel-marks-percentage" data-tool="marks-percentage" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="sigma" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="marks-percentage.title">Marks Percentage</h2><p class="panel-desc" data-i18n="marks-percentage.desc">Compute the percentage from obtained and total marks.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Marks obtained</span><input type="number" class="input" data-opt="mGet" value="75" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Total marks</span><input type="number" class="input" data-opt="mTot" value="100" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="marks-percentage.out">Percentage</span><strong data-marks-percentage-out>—</strong></div>
+      </section>
+      <!-- GPA-CALCULATOR - GPA Calculator -->
+      <section class="tool-panel" id="panel-gpa-calculator" data-tool="gpa-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="award" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="gpa-calculator.title">GPA Calculator</h2><p class="panel-desc" data-i18n="gpa-calculator.desc">Convert a GPA into a percentage and show the equivalent grade.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">GPA</span><input type="number" class="input" data-opt="gpa" value="3.5" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="gpa-calculator.out">Percentage</span><strong data-gpa-calculator-out>—</strong></div>
+      </section>
+      <!-- EXAM-GRADE-CALCULATOR - Exam Grade Calculator -->
+      <section class="tool-panel" id="panel-exam-grade-calculator" data-tool="exam-grade-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="graduation-cap" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="exam-grade-calculator.title">Exam Grade Calculator</h2><p class="panel-desc" data-i18n="exam-grade-calculator.desc">Get a letter grade from a percentage.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Percentage</span><input type="number" class="input" data-opt="eg" value="85" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="exam-grade-calculator.out">Grade</span><strong data-exam-grade-calculator-out>—</strong></div>
+      </section>
+      <!-- STUDY-HOURS-CALCULATOR - Study Hours Calculator -->
+      <section class="tool-panel" id="panel-study-hours-calculator" data-tool="study-hours-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="clock" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="study-hours-calculator.title">Study Hours Calculator</h2><p class="panel-desc" data-i18n="study-hours-calculator.desc">Work out how many study days or weeks are needed for a target.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Target hours</span><input type="number" class="input" data-opt="shTarget" value="20" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Hours per day</span><input type="number" class="input" data-opt="shPerDay" value="2" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="study-hours-calculator.out">Days needed</span><strong data-study-hours-calculator-out>—</strong></div>
+      </section>
+      <!-- FINAL-EXAM-MARKS - Final Exam Marks Calculator -->
+      <section class="tool-panel" id="panel-final-exam-marks" data-tool="final-exam-marks" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="clipboard-check" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="final-exam-marks.title">Final Exam Marks Calculator</h2><p class="panel-desc" data-i18n="final-exam-marks.desc">Add bonus to exam marks and get the final percentage.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Maximum marks</span><input type="number" class="input" data-opt="fmMax" value="100" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Marks obtained</span><input type="number" class="input" data-opt="fmGet" value="75" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Bonus marks</span><input type="number" class="input" data-opt="fmBonus" value="0" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="final-exam-marks.out">Final marks &amp; %</span><strong data-final-exam-marks-out>—</strong></div>
+      </section>
+      <!-- CLASS-RANK-CALCULATOR - Class Rank Calculator -->
+      <section class="tool-panel" id="panel-class-rank-calculator" data-tool="class-rank-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="list-ordered" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="class-rank-calculator.title">Class Rank Calculator</h2><p class="panel-desc" data-i18n="class-rank-calculator.desc">Show your rank as a percentage of the class.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Rank</span><input type="number" class="input" data-opt="crRank" value="5" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Total students</span><input type="number" class="input" data-opt="crTotal" value="20" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="class-rank-calculator.out">Rank %</span><strong data-class-rank-calculator-out>—</strong></div>
+      </section>
+      <!-- PROFIT-MARGIN - Profit Margin -->
+      <section class="tool-panel" id="panel-profit-margin" data-tool="profit-margin" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="trending-up" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="profit-margin.title">Profit Margin</h2><p class="panel-desc" data-i18n="profit-margin.desc">Calculate the profit margin percent from cost and revenue.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Cost</span><input type="number" class="input" data-opt="pmCost" value="50" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Revenue</span><input type="number" class="input" data-opt="pmRev" value="100" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="profit-margin.out">Margin %</span><strong data-profit-margin-out>—</strong></div>
+      </section>
+      <!-- BREAK-EVEN - Break Even -->
+      <section class="tool-panel" id="panel-break-even" data-tool="break-even" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="equal" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="break-even.title">Break Even</h2><p class="panel-desc" data-i18n="break-even.desc">Find the number of units needed to break even.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Fixed cost</span><input type="number" class="input" data-opt="beFixed" value="1000" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Variable cost / unit</span><input type="number" class="input" data-opt="beVar" value="10" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Selling price per unit</span><input type="number" class="input" data-opt="bePrice" value="25" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="break-even.out">Units to break even</span><strong data-break-even-out>—</strong></div>
+      </section>
+      <!-- SALARY - Salary -->
+      <section class="tool-panel" id="panel-salary" data-tool="salary" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="banknote" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="salary.title">Salary</h2><p class="panel-desc" data-i18n="salary.desc">Convert a monthly salary to yearly and per-day figures.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Monthly salary</span><input type="number" class="input" data-opt="salMonthly" value="5000" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="salary.out">Yearly</span><strong data-salary-out>—</strong></div>
+      </section>
+      <!-- OVERTIME-PAY - Overtime Pay -->
+      <section class="tool-panel" id="panel-overtime-pay" data-tool="overtime-pay" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="clock" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="overtime-pay.title">Overtime Pay</h2><p class="panel-desc" data-i18n="overtime-pay.desc">Add overtime pay to a base salary.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Base salary</span><input type="number" class="input" data-opt="otBase" value="1000" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Overtime hours</span><input type="number" class="input" data-opt="otHours" value="2" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Overtime rate</span><input type="number" class="input" data-opt="otRate" value="50" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="overtime-pay.out">Total pay</span><strong data-overtime-pay-out>—</strong></div>
+      </section>
+      <!-- ELECTRICITY-BILL - Electricity Bill -->
+      <section class="tool-panel" id="panel-electricity-bill" data-tool="electricity-bill" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="plug" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="electricity-bill.title">Electricity Bill</h2><p class="panel-desc" data-i18n="electricity-bill.desc">Calculate a bill from consumed units and a per-unit rate.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Units consumed</span><input type="number" class="input" data-opt="ebUnits" value="100" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Rate per unit</span><input type="number" class="input" data-opt="ebRate" value="0.5" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="electricity-bill.out">Total bill</span><strong data-electricity-bill-out>—</strong></div>
+      </section>
+      <!-- COMPOUND-INTEREST - Compound Interest -->
+      <section class="tool-panel" id="panel-compound-interest" data-tool="compound-interest" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="layers" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="compound-interest.title">Compound Interest</h2><p class="panel-desc" data-i18n="compound-interest.desc">Future value of a deposit with monthly compounding.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Principal</span><input type="number" class="input" data-opt="ciP" value="1000" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Annual rate (%)</span><input type="number" class="input" data-opt="ciR" value="5" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Years</span><input type="number" class="input" data-opt="ciY" value="10" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="compound-interest.out">Future value</span><strong data-compound-interest-out>—</strong></div>
+      </section>
+      <!-- LOAN-PAYOFF - Loan Payoff -->
+      <section class="tool-panel" id="panel-loan-payoff" data-tool="loan-payoff" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="hand-coins" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="loan-payoff.title">Loan Payoff</h2><p class="panel-desc" data-i18n="loan-payoff.desc">Months, total paid and total interest to fully repay a loan.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Loan amount</span><input type="number" class="input" data-opt="lpLoan" value="1000" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Monthly payment</span><input type="number" class="input" data-opt="lpPay" value="50" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Annual rate (%)</span><input type="number" class="input" data-opt="lpRate" value="5" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="loan-payoff.out">Months &amp; interest</span><strong data-loan-payoff-out>—</strong></div>
+      </section>
+      <!-- DISCOUNT - Discount -->
+      <section class="tool-panel" id="panel-discount" data-tool="discount" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="tag" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="discount.title">Discount</h2><p class="panel-desc" data-i18n="discount.desc">Apply a percentage discount to a price.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Price</span><input type="number" class="input" data-opt="dcPrice" value="100" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Discount (%)</span><input type="number" class="input" data-opt="dcDisc" value="10" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="discount.out">Final price</span><strong data-discount-out>—</strong></div>
+      </section>
+      <!-- MARKUP - Markup -->
+      <section class="tool-panel" id="panel-markup" data-tool="markup" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="arrow-up-right" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="markup.title">Markup</h2><p class="panel-desc" data-i18n="markup.desc">Add a percentage markup to a cost.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Cost</span><input type="number" class="input" data-opt="mkCost" value="100" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Markup (%)</span><input type="number" class="input" data-opt="mkMark" value="20" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="markup.out">Selling price</span><strong data-markup-out>—</strong></div>
+      </section>
+      <!-- FREELANCE-HOURLY-RATE - Freelance Hourly Rate -->
+      <section class="tool-panel" id="panel-freelance-hourly-rate" data-tool="freelance-hourly-rate" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="timer" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="freelance-hourly-rate.title">Freelance Hourly Rate</h2><p class="panel-desc" data-i18n="freelance-hourly-rate.desc">Hourly rate needed to reach a target monthly income.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Monthly income</span><input type="number" class="input" data-opt="frIncome" value="2400" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Hours per month</span><input type="number" class="input" data-opt="frHours" value="20" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="freelance-hourly-rate.out">Hourly rate</span><strong data-freelance-hourly-rate-out>—</strong></div>
+      </section>
+      <!-- SVG-TO-PNG - SVG to PNG -->
+      <section class="tool-panel" id="panel-svg-to-png" data-tool="svg-to-png" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="image" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="svg-to-png.title">SVG to PNG</h2><p class="panel-desc" data-i18n="svg-to-png.desc">Convert an SVG file to a PNG image in your browser.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">File (SVG)</span><input type="file" class="input" data-opt="svgFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="svg-to-png.out">PNG download</span><strong data-svg-to-png-out>—</strong></div>
+      </section>
+      <!-- WEBP-TO-PNG - WebP to PNG -->
+      <section class="tool-panel" id="panel-webp-to-png" data-tool="webp-to-png" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="image" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="webp-to-png.title">WebP to PNG</h2><p class="panel-desc" data-i18n="webp-to-png.desc">Convert a WebP file to a PNG image in your browser.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">File (WebP)</span><input type="file" class="input" data-opt="webpFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="webp-to-png.out">PNG download</span><strong data-webp-to-png-out>—</strong></div>
+      </section>
+      <!-- IMAGE-COLOR-REPLACEMENT - Image Color Replacement -->
+      <section class="tool-panel" id="panel-image-color-replacement" data-tool="image-color-replacement" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="palette" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="image-color-replacement.title">Image Color Replacement</h2><p class="panel-desc" data-i18n="image-color-replacement.desc">Replace every pixel close to a color with another color.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Image</span><input type="file" class="input" data-opt="icFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        <label class="field"><span class="field-label">From color</span><input type="text" class="input" data-opt="icFrom" value="#ff0000"/></label>
+        <label class="field"><span class="field-label">To color</span><input type="text" class="input" data-opt="icTo" value="#00ff00"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="image-color-replacement.out">Replaced image</span><strong data-image-color-replacement-out>—</strong></div>
+      </section>
+      <!-- IMAGE-DPI-CHANGER - Image DPI Changer -->
+      <section class="tool-panel" id="panel-image-dpi-changer" data-tool="image-dpi-changer" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="scan" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="image-dpi-changer.title">Image DPI Changer</h2><p class="panel-desc" data-i18n="image-dpi-changer.desc">Change the DPI of an image by scaling its pixel size.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Image</span><input type="file" class="input" data-opt="idFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        <label class="field"><span class="field-label">Current DPI</span><input type="number" class="input" data-opt="idCur" value="72" dir="ltr"/></label>
+        <label class="field"><span class="field-label">New DPI</span><input type="number" class="input" data-opt="idNew" value="150" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="image-dpi-changer.out">New image size</span><strong data-image-dpi-changer-out>—</strong></div>
+      </section>
+      <!-- HEIC-TO-JPG - HEIC to JPG -->
+      <section class="tool-panel" id="panel-heic-to-jpg" data-tool="heic-to-jpg" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file-image" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="heic-to-jpg.title">HEIC to JPG</h2><p class="panel-desc" data-i18n="heic-to-jpg.desc">Convert a HEIC image to a JPG using the heic2any library.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">File (HEIC)</span><input type="file" class="input" data-opt="heicFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="heic-to-jpg.out">JPG download</span><strong data-heic-to-jpg-out>—</strong></div>
+      </section>
+      <!-- PDF-TO-GRAYSCALE - PDF to Grayscale -->
+      <section class="tool-panel" id="panel-pdf-to-grayscale" data-tool="pdf-to-grayscale" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="pdf-to-grayscale.title">PDF to Grayscale</h2><p class="panel-desc" data-i18n="pdf-to-grayscale.desc">Convert every page of a PDF to a grayscale image.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">File (PDF)</span><input type="file" class="input" data-opt="gFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="pdf-to-grayscale.out">Grayscale images</span><strong data-pdf-to-grayscale-out>—</strong></div>
+      </section>
+      <!-- IMAGE-TO-EXCEL - Image to Excel -->
+      <section class="tool-panel" id="panel-image-to-excel" data-tool="image-to-excel" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="table" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="image-to-excel.title">Image to Excel</h2><p class="panel-desc" data-i18n="image-to-excel.desc">Read an image and export its size as CSV.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Image</span><input type="file" class="input" data-opt="i2eFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="image-to-excel.out">CSV download</span><strong data-image-to-excel-out>—</strong></div>
+      </section>
+      <!-- IMAGE-METADATA-EDITOR - Image Metadata Editor -->
+      <section class="tool-panel" id="panel-image-metadata-editor" data-tool="image-metadata-editor" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="settings" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="image-metadata-editor.title">Image Metadata Editor</h2><p class="panel-desc" data-i18n="image-metadata-editor.desc">Edit the title and description of an uploaded image.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Image</span><input type="file" class="input" data-opt="imeFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        <label class="field"><span class="field-label">Title</span><input type="text" class="input" data-opt="imeTitle" value=""/></label>
+        <label class="field"><span class="field-label">Description</span><input type="text" class="input" data-opt="imeDesc" value=""/></label>
+        </div>
+        <div class="result-big"><span data-i18n="image-metadata-editor.out">Edited image</span><strong data-image-metadata-editor-out>—</strong></div>
+      </section>
+      <!-- CRON-GENERATOR - Cron Expression Generator -->
+      <section class="tool-panel" id="panel-cron-generator" data-tool="cron-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="timer" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="cron-generator.title">Cron Expression Generator</h2><p class="panel-desc" data-i18n="cron-generator.desc">Build a cron expression from minute, hour and other fields.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Minute</span><select class="select" data-opt="cronMin"><option value="*" selected>*</option><option value="0">0</option><option value="5">5</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select></label>
+        <label class="field"><span class="field-label">Hour</span><select class="select" data-opt="cronHour"><option value="*" selected>*</option><option value="0">0</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="23">23</option></select></label>
+        <label class="field"><span class="field-label">Day of month</span><select class="select" data-opt="cronDom"><option value="*" selected>*</option><option value="1">1</option><option value="15">15</option></select></label>
+        <label class="field"><span class="field-label">Month</span><select class="select" data-opt="cronMon"><option value="*" selected>*</option><option value="*/2">*/2</option><option value="*/3">*/3</option><option value="*/6">*/6</option></select></label>
+        <label class="field"><span class="field-label">Day of week</span><select class="select" data-opt="cronDow"><option value="*" selected>*</option><option value="0">0</option><option value="1">1</option><option value="6">6</option></select></label>
+        </div>
+        <div class="result-big"><span data-i18n="cron-generator.out">Cron expression</span><strong data-cron-generator-out>—</strong></div>
+      </section>
+      <!-- UNIX-TIMESTAMP - Unix Timestamp Converter -->
+      <section class="tool-panel" id="panel-unix-timestamp" data-tool="unix-timestamp" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="clock" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="unix-timestamp.title">Unix Timestamp Converter</h2><p class="panel-desc" data-i18n="unix-timestamp.desc">Convert between Unix timestamps and dates.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">utMode</span><select class="select" data-opt="utMode"><option value="ts" selected>ts</option><option value="date">date</option></select></label>
+        <label class="field"><span class="field-label">Value</span><input type="text" class="input" data-opt="utVal" value="1700000000"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="unix-timestamp.out">Result</span><strong data-unix-timestamp-out>—</strong></div>
+      </section>
+      <!-- DNS-LOOKUP - DNS Lookup -->
+      <section class="tool-panel" id="panel-dns-lookup" data-tool="dns-lookup" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="globe" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="dns-lookup.title">DNS Lookup</h2><p class="panel-desc" data-i18n="dns-lookup.desc">Look up a hostname and list its IP addresses.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Hostname</span><input type="text" class="input" data-opt="dnsHost" value=""/></label>
+        </div>
+        <div class="result-big"><span data-i18n="dns-lookup.out">IP addresses</span><strong data-dns-lookup-out>—</strong></div>
+      </section>
+      <!-- IP-LOOKUP - IP Lookup -->
+      <section class="tool-panel" id="panel-ip-lookup" data-tool="ip-lookup" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="network" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ip-lookup.title">IP Lookup</h2><p class="panel-desc" data-i18n="ip-lookup.desc">Find the IP address of a host or your own IP.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">IP (optional)</span><input type="text" class="input" data-opt="ipInput" value=""/></label>
+        </div>
+        <div class="result-big"><span data-i18n="ip-lookup.out">IP address</span><strong data-ip-lookup-out>—</strong></div>
+      </section>
+      <!-- USER-AGENT-PARSER - User Agent Parser -->
+      <section class="tool-panel" id="panel-user-agent-parser" data-tool="user-agent-parser" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="bot" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="user-agent-parser.title">User Agent Parser</h2><p class="panel-desc" data-i18n="user-agent-parser.desc">Extract browser, OS and device from a user agent string.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">User agent string</span><input type="text" class="input" data-opt="uaInput" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64)"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="user-agent-parser.out">Parsed info</span><strong data-user-agent-parser-out>—</strong></div>
+      </section>
+      <!-- ROBOTS-TXT-GENERATOR - Robots.txt Generator -->
+      <section class="tool-panel" id="panel-robots-txt-generator" data-tool="robots-txt-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="bot" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="robots-txt-generator.title">Robots.txt Generator</h2><p class="panel-desc" data-i18n="robots-txt-generator.desc">Generate a robots.txt with your rules.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Rules</span><textarea class="input" rows="4" data-opt="rtRules">User-agent: *
+Allow: /</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="robots-txt-generator.out">robots.txt</span><strong data-robots-txt-generator-out>—</strong></div>
+      </section>
+      <!-- HTACCESS-GENERATOR - .htaccess Generator -->
+      <section class="tool-panel" id="panel-htaccess-generator" data-tool="htaccess-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="server" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="htaccess-generator.title">.htaccess Generator</h2><p class="panel-desc" data-i18n="htaccess-generator.desc">Generate common Apache access rules.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Rules</span><textarea class="input" rows="4" data-opt="htRules"># Deny access to admin
+&lt;Directory /admin&gt;
+  Require all denied
+&lt;/Directory&gt;</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="htaccess-generator.out">.htaccess</span><strong data-htaccess-generator-out>—</strong></div>
+      </section>
+      <!-- HTML-ENTITY-ENCODER - HTML Entity Encoder -->
+      <section class="tool-panel" id="panel-html-entity-encoder" data-tool="html-entity-encoder" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="code" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="html-entity-encoder.title">HTML Entity Encoder</h2><p class="panel-desc" data-i18n="html-entity-encoder.desc">Encode text as HTML entities or decode entities.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="entText">Hello &lt;World&gt; &amp; &quot;Friends&quot;</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="html-entity-encoder.out">Encoded text</span><strong data-html-entity-encoder-out>—</strong></div>
+      </section>
+      <!-- XML-FORMATTER - XML Formatter -->
+      <section class="tool-panel" id="panel-xml-formatter" data-tool="xml-formatter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file-code" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="xml-formatter.title">XML Formatter</h2><p class="panel-desc" data-i18n="xml-formatter.desc">Format XML for readability.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">XML</span><textarea class="input" rows="4" data-opt="xmlInput">&lt;b&gt;&lt;i&gt;Hi&lt;/i&gt;&lt;/b&gt;</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="xml-formatter.out">Formatted XML</span><strong data-xml-formatter-out>—</strong></div>
+      </section>
+      <!-- SQL-FORMATTER - SQL Formatter -->
+      <section class="tool-panel" id="panel-sql-formatter" data-tool="sql-formatter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="database" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="sql-formatter.title">SQL Formatter</h2><p class="panel-desc" data-i18n="sql-formatter.desc">Beautify SQL queries.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">SQL</span><textarea class="input" rows="4" data-opt="sqlInput">SELECT a FROM t WHERE b=1</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="sql-formatter.out">Formatted SQL</span><strong data-sql-formatter-out>—</strong></div>
+      </section>
+      <!-- YOUTUBE-THUMBNAIL-RESIZER - YouTube Thumbnail Resizer -->
+      <section class="tool-panel" id="panel-youtube-thumbnail-resizer" data-tool="youtube-thumbnail-resizer" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="clapperboard" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="youtube-thumbnail-resizer.title">YouTube Thumbnail Resizer</h2><p class="panel-desc" data-i18n="youtube-thumbnail-resizer.desc">Resize a thumbnail to a custom size.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Width</span><input type="number" class="input" data-opt="ytW" value="1280" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Height</span><input type="number" class="input" data-opt="ytH" value="720" dir="ltr"/></label>
+        <label class="field"><span class="field-label">ytFile</span><input type="file" class="input" data-opt="ytFile" accept=".png,.jpg,.jpeg,.webp,.svg,.heic,.pdf"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="youtube-thumbnail-resizer.out">Resized image</span><strong data-youtube-thumbnail-resizer-out>—</strong></div>
+      </section>
+      <!-- SOCIAL-MEDIA-IMAGE-SIZE-CHECKER - Social Media Image Size Checker -->
+      <section class="tool-panel" id="panel-social-media-image-size-checker" data-tool="social-media-image-size-checker" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="layout" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="social-media-image-size-checker.title">Social Media Image Size Checker</h2><p class="panel-desc" data-i18n="social-media-image-size-checker.desc">Check an image size against common social media sizes.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Width</span><input type="number" class="input" data-opt="smsW" value="1080" dir="ltr"/></label>
+        <label class="field"><span class="field-label">Height</span><input type="number" class="input" data-opt="smsH" value="1080" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="social-media-image-size-checker.out">Size check</span><strong data-social-media-image-size-checker-out>—</strong></div>
+      </section>
+      <!-- INSTAGRAM-CAPTION-FORMATTER - Instagram Caption Formatter -->
+      <section class="tool-panel" id="panel-instagram-caption-formatter" data-tool="instagram-caption-formatter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="at-sign" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="instagram-caption-formatter.title">Instagram Caption Formatter</h2><p class="panel-desc" data-i18n="instagram-caption-formatter.desc">Format a caption with one capital letter per line.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Caption</span><textarea class="input" rows="4" data-opt="igCaption">hello world
+this is a test</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="instagram-caption-formatter.out">Formatted caption</span><strong data-instagram-caption-formatter-out>—</strong></div>
+      </section>
+      <!-- HASHTAG-COUNTER - Hashtag Counter -->
+      <section class="tool-panel" id="panel-hashtag-counter" data-tool="hashtag-counter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="hash" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="hashtag-counter.title">Hashtag Counter</h2><p class="panel-desc" data-i18n="hashtag-counter.desc">Count hashtags in a text.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="hcText">#hello #world #test</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="hashtag-counter.out">Hashtag count</span><strong data-hashtag-counter-out>—</strong></div>
+      </section>
+      <!-- DUPLICATE-TEXT-FINDER - Duplicate Text Finder -->
+      <section class="tool-panel" id="panel-duplicate-text-finder" data-tool="duplicate-text-finder" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="copy" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="duplicate-text-finder.title">Duplicate Text Finder</h2><p class="panel-desc" data-i18n="duplicate-text-finder.desc">Find duplicate lines and words.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="dtText">one
+two
+one</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="duplicate-text-finder.out">Duplicates found</span><strong data-duplicate-text-finder-out>—</strong></div>
+      </section>
+      <!-- LINE-BREAK-REMOVER - Line Break Remover -->
+      <section class="tool-panel" id="panel-line-break-remover" data-tool="line-break-remover" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="minus" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="line-break-remover.title">Line Break Remover</h2><p class="panel-desc" data-i18n="line-break-remover.desc">Remove all line breaks from text.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="lbrText">line one
+line two</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="line-break-remover.out">Text without line breaks</span><strong data-line-break-remover-out>—</strong></div>
+      </section>
+      <!-- READING-TIME-CALCULATOR - Reading Time Calculator -->
+      <section class="tool-panel" id="panel-reading-time-calculator" data-tool="reading-time-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="book-open" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="reading-time-calculator.title">Reading Time Calculator</h2><p class="panel-desc" data-i18n="reading-time-calculator.desc">Estimate reading time from word count.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="rtcText">This is a sample text with several words.</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="reading-time-calculator.out">Reading time</span><strong data-reading-time-calculator-out>—</strong></div>
+      </section>
+      <!-- WORD-FREQUENCY-COUNTER - Word Frequency Counter -->
+      <section class="tool-panel" id="panel-word-frequency-counter" data-tool="word-frequency-counter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="bar-chart" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="word-frequency-counter.title">Word Frequency Counter</h2><p class="panel-desc" data-i18n="word-frequency-counter.desc">Count how often each word appears.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">Text</span><textarea class="input" rows="4" data-opt="wfcText">the cat sat the dog</textarea></label>
+        </div>
+        <div class="result-big"><span data-i18n="word-frequency-counter.out">Word frequencies</span><strong data-word-frequency-counter-out>—</strong></div>
+      </section>
+      <!-- TIME-ZONE-MEETING-PLANNER - Time Zone Meeting Planner -->
+      <section class="tool-panel" id="panel-time-zone-meeting-planner" data-tool="time-zone-meeting-planner" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="globe-2" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="time-zone-meeting-planner.title">Time Zone Meeting Planner</h2><p class="panel-desc" data-i18n="time-zone-meeting-planner.desc">Plan a meeting across two time zones.</p></div></div>
+        <div class="options">
+        <label class="field"><span class="field-label">tzA</span><select class="select" data-opt="tzA"><option value="Asia/Kolkata" selected>Asia/Kolkata</option><option value="Asia/Dubai">Asia/Dubai</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option></select></label>
+        <label class="field"><span class="field-label">tzB</span><select class="select" data-opt="tzB"><option value="Asia/Kolkata">Asia/Kolkata</option><option value="Asia/Dubai" selected>Asia/Dubai</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option></select></label>
+        <label class="field"><span class="field-label">Start time</span><input type="datetime-local" class="input" data-opt="tzStart" value="2026-01-01T10:00"/></label>
+        <label class="field"><span class="field-label">Duration (minutes)</span><input type="number" class="input" data-opt="tzDur" value="30" dir="ltr"/></label>
+        </div>
+        <div class="result-big"><span data-i18n="time-zone-meeting-planner.out">Meeting times</span><strong data-time-zone-meeting-planner-out>—</strong></div>
+      </section>
   </main>
 
   <!-- =========================== CTA BANNER ========================= -->

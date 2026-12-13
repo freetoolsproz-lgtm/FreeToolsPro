@@ -1090,6 +1090,22 @@ const TOOL_SUB_KEYS = {
   'circle-dp': 'dp.desc', 'meme-generator': 'meme.desc', 'color-picker': 'cp.desc', 'typing-test': 'tt.desc', notepad: 'np.desc', 'list-cleaner': 'lc.desc',
   'exam-photo': 'ep.desc', 'photo-name-date': 'pnd.desc', 'biodata-maker': 'bd.desc', 'agreement-generator': 'ag.desc',
   'land-converter': 'la.desc', 'construction-calc': 'cn.desc', 'gold-calc': 'gc.desc', 'reels-safe-zone': 'rz.desc', 'calendar-converter': 'cv.desc',
+  'cgpa-to-percent': 'cgpa-to-percent.desc', 'attendance-calculator': 'attendance-calculator.desc', 'marks-percentage': 'marks-percentage.desc',
+  'gpa-calculator': 'gpa-calculator.desc', 'exam-grade-calculator': 'exam-grade-calculator.desc', 'study-hours-calculator': 'study-hours-calculator.desc',
+  'final-exam-marks': 'final-exam-marks.desc', 'class-rank-calculator': 'class-rank-calculator.desc',
+  'profit-margin': 'profit-margin.desc', 'break-even': 'break-even.desc', 'salary': 'salary.desc', 'overtime-pay': 'overtime-pay.desc',
+  'electricity-bill': 'electricity-bill.desc', 'compound-interest': 'compound-interest.desc', 'loan-payoff': 'loan-payoff.desc',
+  'discount': 'discount.desc', 'markup': 'markup.desc', 'freelance-hourly-rate': 'freelance-hourly-rate.desc',
+  'svg-to-png': 'svg-to-png.desc', 'webp-to-png': 'webp-to-png.desc', 'image-color-replacement': 'image-color-replacement.desc',
+  'image-dpi-changer': 'image-dpi-changer.desc', 'heic-to-jpg': 'heic-to-jpg.desc', 'pdf-to-grayscale': 'pdf-to-grayscale.desc',
+  'image-to-excel': 'image-to-excel.desc', 'image-metadata-editor': 'image-metadata-editor.desc',
+  'cron-generator': 'cron-generator.desc', 'unix-timestamp': 'unix-timestamp.desc', 'dns-lookup': 'dns-lookup.desc', 'ip-lookup': 'ip-lookup.desc',
+  'user-agent-parser': 'user-agent-parser.desc', 'robots-txt-generator': 'robots-txt-generator.desc', 'htaccess-generator': 'htaccess-generator.desc',
+  'html-entity-encoder': 'html-entity-encoder.desc', 'xml-formatter': 'xml-formatter.desc', 'sql-formatter': 'sql-formatter.desc',
+  'youtube-thumbnail-resizer': 'youtube-thumbnail-resizer.desc', 'social-media-image-size-checker': 'social-media-image-size-checker.desc',
+  'instagram-caption-formatter': 'instagram-caption-formatter.desc', 'hashtag-counter': 'hashtag-counter.desc', 'duplicate-text-finder': 'duplicate-text-finder.desc',
+  'line-break-remover': 'line-break-remover.desc', 'reading-time-calculator': 'reading-time-calculator.desc', 'word-frequency-counter': 'word-frequency-counter.desc',
+  'time-zone-meeting-planner': 'time-zone-meeting-planner.desc',
 };
 const CARD_TONES = { image: 0, pdf: 1, text: 2, daily: 3, dev: 4 };
 
