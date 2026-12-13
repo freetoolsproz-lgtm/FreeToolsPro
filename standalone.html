@@ -1348,6 +1348,11 @@ body { overflow-x: clip; }
   .mx-auto.max-w-7xl { max-width: 84rem; }
 }
 
+/* All-tools (library) view: a dedicated page as well */
+body[data-view="all"] .hero,
+body[data-view="all"] #home-categories { display: none !important; }
+body[data-view="all"] #library-bar { margin-top: 16px; }
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
@@ -3030,7 +3035,11 @@ function route() {
   const toolRoute = (kind === 'tool' && ROUTES.includes(arg)) || (kind !== 'tool' && ROUTES.includes(kind));
   if (!toolRoute) returnHash = current;
   if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
-  if (kind === 'library' || kind === 'view-all' || kind === 'all') { hideAll(); applyLibraryView('library'); return; }
+  if (kind === 'library' || kind === 'view-all' || kind === 'all') {
+    hideAll(); applyLibraryView('library');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no scrollTo */ }
+    return;
+  }
   if (kind === 'category') {
     hideAll(); applyLibraryView('category/' + arg);
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no scrollTo */ }

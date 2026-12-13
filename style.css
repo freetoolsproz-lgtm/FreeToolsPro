@@ -1284,3 +1284,8 @@ body { overflow-x: clip; }
 @media (min-width: 1536px) {
   .mx-auto.max-w-7xl { max-width: 84rem; }
 }
+
+/* All-tools (library) view: a dedicated page as well */
+body[data-view="all"] .hero,
+body[data-view="all"] #home-categories { display: none !important; }
+body[data-view="all"] #library-bar { margin-top: 16px; }

@@ -1667,7 +1667,11 @@ function route() {
   const toolRoute = (kind === 'tool' && ROUTES.includes(arg)) || (kind !== 'tool' && ROUTES.includes(kind));
   if (!toolRoute) returnHash = current;
   if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
-  if (kind === 'library' || kind === 'view-all' || kind === 'all') { hideAll(); applyLibraryView('library'); return; }
+  if (kind === 'library' || kind === 'view-all' || kind === 'all') {
+    hideAll(); applyLibraryView('library');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no scrollTo */ }
+    return;
+  }
   if (kind === 'category') {
     hideAll(); applyLibraryView('category/' + arg);
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no scrollTo */ }
