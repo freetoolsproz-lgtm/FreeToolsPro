@@ -562,7 +562,7 @@ function hijriToAd(y, m, d) {
 let BS_YEAR_DAYS = null;
 async function loadBsData() {
   if (BS_YEAR_DAYS) return;
-  try { BS_YEAR_DAYS = await (await fetch('bs-data.json')).json(); } catch (e) { BS_YEAR_DAYS = null; }
+  try { BS_YEAR_DAYS = await (await fetch((window.PF_ROOT || '') + 'bs-data.json')).json(); } catch (e) { BS_YEAR_DAYS = null; }
 }
 function setupCalendar(o) {
   const show = () => {

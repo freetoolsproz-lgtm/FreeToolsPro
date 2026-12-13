@@ -243,6 +243,9 @@ const I18N = {
 };
 
 let currentLang = 'en';
+/* Nested tool pages live at /tools/<slug>/ : shared assets are two levels up. */
+const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.dataset.toolPage) || '';
+window.PF_ROOT = PF_TOOL_SLUG ? '../../' : '';
 const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
 
 /* ==========================================================================
@@ -1101,8 +1104,8 @@ function buildToolGrid() {
     const iconEl = tab.querySelector('i[data-lucide], svg[data-lucide]');
     const icon = (iconEl && (iconEl.dataset.lucide || (iconEl.getAttribute('class') || '').replace(/^lucide-/, ''))) || 'wrench';
     const subKey = TOOL_SUB_KEYS[slug] || key;
-    const card = document.createElement('button');
-    card.type = 'button';
+    const card = document.createElement('a');
+    card.href = (window.PF_ROOT || '') + 'tools/' + slug + '/';
     card.className = 'tool-card';
     card.dataset.card = slug;
     card.dataset.icon = icon;
@@ -1172,6 +1175,7 @@ function addDropzoneBadges() {
 function bindWorkspaceBar() {
   document.getElementById('workspace-back')?.addEventListener('click', () => {
     if (location.pathname.endsWith('tool.html')) { location.href = 'index.html'; return; }
+    if (PF_TOOL_SLUG) { location.href = (window.PF_ROOT || '') + '#/library'; return; }
     window.location.hash = returnHash || '#/';
   });
   const step = (dir) => {
@@ -1436,7 +1440,7 @@ function registerPWA() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol === 'file:' || location.protocol === 'data:') return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline support optional */ });
+    navigator.serviceWorker.register((window.PF_ROOT || '') + 'sw.js').catch(() => { /* offline support optional */ });
   });
 }
 
@@ -1898,6 +1902,12 @@ async function init() {
   if (typeof initNewTools === 'function') initNewTools();
   if (typeof initFormTools === 'function') initFormTools();
   // Deep link: tool.html?t=<slug> opens that tool immediately.
+  if (PF_TOOL_SLUG && ROUTES.includes(PF_TOOL_SLUG)) {
+    const tab = document.querySelector('.tab-btn[data-route="' + PF_TOOL_SLUG + '"]');
+    if (tab) tab.classList.remove('filtered-out');
+    const target = '#/tool/' + PF_TOOL_SLUG;
+    if (window.location.hash !== target) window.location.hash = target;
+  }
   try {
     const toolParam = new URLSearchParams(location.search).get('t');
     if (toolParam && ROUTES.includes(toolParam)) {

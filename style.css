@@ -1179,7 +1179,7 @@ html.dark .cta2-banner { background: linear-gradient(120deg, #1e1b4b, #172554); 
 .footer-socials svg { width: 17px; height: 17px; }
 
 /* Dedicated tool page view: when a tool is open it behaves like its own page */
-body[data-view="tool"] main > *:not(#workspace) { display: none !important; }
+body[data-view="tool"] main > *:not(#workspace):not(.tool-seo) { display: none !important; }
 body[data-view="tool"] #site-footer { display: none !important; }
 body[data-view="tool"] #workspace { padding-top: 14px; }
 body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20; background: var(--glass); backdrop-filter: blur(12px); }
@@ -1379,3 +1379,17 @@ html, body {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* Dedicated tool pages: anchor cards + static SEO section */
+a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+.tool-seo { margin-top: 10px; }
+.tool-seo-inner { max-width: 960px; margin: 0 auto; padding: 22px 18px 40px; }
+.tool-seo h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 900; letter-spacing: -.02em; margin: 8px 0 10px; }
+.tool-seo h2 { font-size: 19px; font-weight: 850; margin: 22px 0 8px; }
+.tool-seo p, .tool-seo li { font-size: 14px; line-height: 1.75; color: var(--muted); }
+.tool-seo ol { padding-inline-start: 20px; }
+.tool-seo details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin: 8px 0; background: var(--surface); }
+.tool-seo summary { cursor: pointer; font-weight: 750; font-size: 14px; }
+.tool-seo-back { display: inline-flex; gap: 6px; margin-top: 18px; font-weight: 800; color: var(--primary); text-decoration: none; }
+.tool-seo .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.tool-seo .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 700; }
