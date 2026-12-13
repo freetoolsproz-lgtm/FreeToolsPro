@@ -1,4 +1,4 @@
-# FreeToolsPro — Private Client-Side Toolkit (89 tools + PWA)
+# FreeToolsPro — Private Client-Side Toolkit (100+ tools + PWA)
 
 A flagship, 100% client-side toolkit. **Nothing is uploaded** — no backend, no paid APIs. Installable as a PWA and usable offline.
 
