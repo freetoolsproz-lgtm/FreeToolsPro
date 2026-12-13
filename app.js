@@ -1002,6 +1002,12 @@ const ROUTES = [
   'exam-photo', 'photo-name-date', 'biodata-maker', 'agreement-generator', 'land-converter',
   'construction-calc', 'gold-calc', 'reels-safe-zone', 'calendar-converter',
 ];
+// Keep the route list in sync with the tabs actually rendered. Tools added via
+// tools-*.js or new markup must never become unreachable because this
+// hand-maintained list was not updated.
+document.querySelectorAll('.tab-btn[data-route]').forEach((b) => {
+  if (!ROUTES.includes(b.dataset.route)) ROUTES.push(b.dataset.route);
+});
 const tools = [];
 
 /* ---- Lazy libraries: fetched only when their tool tab is first opened ----
@@ -1808,10 +1814,10 @@ function showTool(id) {
     document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
     applyFilters();
   }
-  // Only the outgoing panel/tab need updating instead of all 70.
-  if (currentToolId && currentToolId !== id) {
-    const prev = document.getElementById('panel-' + currentToolId); if (prev) prev.hidden = true;
-  }
+  // Hide every other panel, not just the previous one: on a direct URL load,
+  // refresh or back/forward jump currentToolId can be stale/null while another
+  // panel (the default-visible converter) is still on screen.
+  document.querySelectorAll('.tool-panel').forEach((p) => { p.hidden = p.id !== 'panel-' + id; });
   const panel = document.getElementById('panel-' + id); if (panel) panel.hidden = false;
   const activeBefore = document.querySelector('.tab-btn.active');
   if (activeBefore && activeBefore !== targetTab) activeBefore.classList.remove('active');
@@ -1917,12 +1923,16 @@ async function init() {
   if (typeof initWasmTools === 'function') initWasmTools();
   if (typeof initNewTools === 'function') initNewTools();
   if (typeof initFormTools === 'function') initFormTools();
-  // Deep link: tool.html?t=<slug> opens that tool immediately.
+  // Deep link: a /tools/<slug>/ page opens its tool. Respect an existing
+  // valid tool hash (refresh after in-page navigation, back/forward) instead
+  // of overwriting it with the page slug.
   if (PF_TOOL_SLUG && ROUTES.includes(PF_TOOL_SLUG)) {
     const tab = document.querySelector('.tab-btn[data-route="' + PF_TOOL_SLUG + '"]');
     if (tab) tab.classList.remove('filtered-out');
     const target = '#/tool/' + PF_TOOL_SLUG;
-    if (window.location.hash !== target) window.location.hash = target;
+    const m = /^#\/?(?:tool\/)?([^/?#]+)/.exec(window.location.hash || '');
+    const hashTool = m && ROUTES.includes(m[1]) ? m[1] : null;
+    if (!hashTool) window.location.hash = target;
   }
   try {
     const toolParam = new URLSearchParams(location.search).get('t');

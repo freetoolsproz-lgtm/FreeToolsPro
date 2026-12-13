@@ -1,10 +1,12 @@
 /* FreeToolsPro service worker — caches the app shell and libraries for offline use. */
-const CACHE = 'freetoolspro-live-v20';
+const CACHE = 'freetoolspro-live-v21';
 
 const LOCAL = [
-  './', './index.html', './standalone.html', './style.css',
+  './', './index.html', './standalone.html', './tool.html', './style.css',
   './supabase-config.js', './analytics.js',
   './app.js', './tools-extra.js', './tools-daily.js', './tools-pro.js',
+  './tools-more.js', './tools-new.js', './tools-wasm.js', './tools-form.js',
+  './tools-45.js', './ui-premium.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './vendor/pdf-lib.min.js', './vendor/pdf-lib-encrypt.min.js',
   './vendor/pdf.min.js', './vendor/pdf.worker.min.js',
@@ -24,6 +26,15 @@ const REMOTE = [
   'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
 ];
 
+const OFFLINE_HTML = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+  + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+  + '<title>Offline — FreeToolsPro</title></head>'
+  + '<body style="font-family:system-ui,sans-serif;padding:2rem;text-align:center">'
+  + '<h1>You are offline</h1>'
+  + '<p>This page has not been saved for offline use yet.</p>'
+  + '<p><a href="./">Open the FreeToolsPro home page</a></p>'
+  + '</body></html>';
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
@@ -40,12 +51,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/** Exact page first, then trailing-slash / index.html variants. */
+async function matchNavigation(request) {
+  const cache = await caches.open(CACHE);
+  const url = new URL(request.url);
+  const candidates = [
+    request,
+    url.href,
+    url.href.replace(/\/$/, '/index.html'),
+    url.href.replace(/index\.html$/, ''),
+  ];
+  for (const candidate of candidates) {
+    const hit = await cache.match(candidate, { ignoreSearch: true });
+    if (hit) return hit;
+  }
+  return null;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const sameOrigin = new URL(req.url).origin === self.location.origin;
-  // App shell + local files: network first so every edit shows on reload.
+
   if (sameOrigin || req.mode === 'navigate') {
+    // Network first so every edit shows on reload; cache only as a fallback.
     event.respondWith(
       fetch(req)
         .then((response) => {
@@ -55,7 +84,27 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
+        .catch(async () => {
+          const cached = await matchNavigation(req);
+          if (cached) return cached;
+          if (req.mode === 'navigate') {
+            const path = new URL(req.url).pathname;
+            const scope = new URL(self.registration.scope).pathname; // e.g. /FreeToolsPro/
+            const isRoot = path === scope || path === scope + 'index.html'
+              || path.endsWith('/tool.html') || path.endsWith('/standalone.html');
+            // Only the app root may fall back to the home shell. Never replace
+            // a tool page with the homepage.
+            if (isRoot) {
+              const shell = (await caches.match('./index.html')) || (await caches.match('./'));
+              if (shell) return shell;
+            }
+            return new Response(OFFLINE_HTML, {
+              status: 200,
+              headers: { 'Content-Type': 'text/html; charset=utf-8' },
+            });
+          }
+          return Response.error();
+        })
     );
   } else {
     // Third-party CDN libraries: cache first for speed/offline.

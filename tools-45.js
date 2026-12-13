@@ -143,8 +143,10 @@ function setupSmCheck(o){
     const match = sizes.filter(function (s) { return s[1] === w && s[2] === h; });
     return (match.length ? 'Matches ' : 'Does not match ') + match.map(function (s) { return s[0]; }).join(', ');
   };
-  ['smsW', 'smsH'].forEach(function (n) { const el = o.opt(n); if (el) el.addEventListener('input', calc); });
-  calc();
+  const out = o.root.querySelector('[data-social-media-image-size-checker-out]');
+  const run = function () { if (out) out.textContent = calc(); };
+  ['smsW', 'smsH'].forEach(function (n) { const el = o.opt(n); if (el) { el.addEventListener('input', run); el.addEventListener('change', run); } });
+  run();
 }
 function setupIgCaption(o){
   o.opt('igCaption').addEventListener('input', function () {
@@ -233,7 +235,25 @@ function setupSvgToPng(o){
     img.src = url;
   });
 }
-function setupWebpToPng(o){ setupSvgToPng(o); }
+function setupWebpToPng(o){
+  o.opt('webpFile').addEventListener('change', function () {
+    const f = readFile(o, 'webpFile'); if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = function () {
+      const c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+      const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'image.png'; a.click();
+      const el = o.root.querySelector('[data-webp-to-png-out]'); if (el) el.textContent = 'PNG ready';
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () {
+      const el = o.root.querySelector('[data-webp-to-png-out]'); if (el) el.textContent = 'Could not read this image';
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+}
 function setupImgColorReplace(o){
   o.opt('icFile').addEventListener('change', function () {
     const f = readFile(o, 'icFile'); if (!f) return;
@@ -284,7 +304,8 @@ function setupHeicToJpg(o){
     const f = readFile(o, 'heicFile'); if (!f) return;
     loadLib().then(function (lib) {
       return lib({ files: [f] }).then(function (out) {
-        const url = URL.createObjectURL(out[0].blob);
+        const blob = Array.isArray(out) ? out[0] : out;
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = 'image.jpg'; a.click();
         URL.revokeObjectURL(url);
         const el = o.root.querySelector('[data-heic-to-jpg-out]'); if (el) el.textContent = 'JPG ready';
@@ -347,12 +368,62 @@ function setupYtThumbnail(o){
     }).catch(function (e) { console.error(e); });
   });
 }
-regFile('svg-to-png', ['svgFile'], function (o) { setupSvgToPng(o); });
-regFile('webp-to-png', ['webpFile'], function (o) { setupWebpToPng(o); });
-regFile('image-color-replacement', ['icFile'], function (o) { setupImgColorReplace(o); });
-regFile('image-dpi-changer', ['idFile'], function (o) { setupImageDpi(o); });
-regFile('heic-to-jpg', ['heicFile'], function (o) { setupHeicToJpg(o); });
-regFile('pdf-to-grayscale', ['gFile'], function (o) { setupPdfToGray(o); });
-regFile('image-to-excel', ['i2eFile'], function (o) { setupImageToExcel(o); });
-regFile('image-metadata-editor', ['imeFile'], function (o) { setupImageMeta(o); });
-regFile('youtube-thumbnail-resizer', ['ytFile'], function (o) { setupYtThumbnail(o); });
+try { setupSvgToPng(proTool('svg-to-png')); } catch (e) { console.error('setup svg-to-png failed:', e); }
+try { setupWebpToPng(proTool('webp-to-png')); } catch (e) { console.error('setup webp-to-png failed:', e); }
+try { setupImgColorReplace(proTool('image-color-replacement')); } catch (e) { console.error('setup image-color-replacement failed:', e); }
+try { setupImageDpi(proTool('image-dpi-changer')); } catch (e) { console.error('setup image-dpi-changer failed:', e); }
+try { setupHeicToJpg(proTool('heic-to-jpg')); } catch (e) { console.error('setup heic-to-jpg failed:', e); }
+try { setupPdfToGray(proTool('pdf-to-grayscale')); } catch (e) { console.error('setup pdf-to-grayscale failed:', e); }
+try { setupImageToExcel(proTool('image-to-excel')); } catch (e) { console.error('setup image-to-excel failed:', e); }
+try { setupImageMeta(proTool('image-metadata-editor')); } catch (e) { console.error('setup image-metadata-editor failed:', e); }
+try { setupYtThumbnail(proTool('youtube-thumbnail-resizer')); } catch (e) { console.error('setup youtube-thumbnail-resizer failed:', e); }
+
+/* ---------------- DNS / IP lookup (network tools) ---------------- */
+function dohQuery(name, type){
+  const url = 'https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + (type || 'A');
+  return fetch(url, { headers: { accept: 'application/dns-json' } })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((j) => (j.Answer || []).filter((a) => a.type === 1 || a.type === 28).map((a) => a.data));
+}
+function setupDnsLookup(o){
+  const el = o.opt('dnsHost'), out = o.root.querySelector('[data-dns-lookup-out]');
+  if (!el || !out) return;
+  el.placeholder = 'example.com';
+  let seq = 0;
+  const run = () => {
+    const host = el.value.trim();
+    if (!host) { out.textContent = '—'; return; }
+    if (typeof fetch !== 'function') { out.textContent = 'Network lookup is not supported here'; return; }
+    const my = ++seq;
+    out.textContent = 'Looking up…';
+    Promise.all([dohQuery(host, 'A'), dohQuery(host, 'AAAA')]).then(([a, aaaa]) => {
+      if (my !== seq) return;
+      const all = [...new Set(a.concat(aaaa))];
+      out.textContent = all.length ? all.join(', ') : 'No IP address found';
+    }).catch(() => { if (my === seq) out.textContent = 'Lookup failed (check the hostname and your connection)'; });
+  };
+  el.addEventListener('change', run);
+  el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(run, 500); });
+}
+function setupIpLookup(o){
+  const el = o.opt('ipInput'), out = o.root.querySelector('[data-ip-lookup-out]');
+  if (!el || !out) return;
+  el.placeholder = 'example.com (leave empty for your IP)';
+  let seq = 0;
+  const run = () => {
+    const host = el.value.trim();
+    if (typeof fetch !== 'function') { out.textContent = 'Network lookup is not supported here'; return; }
+    const my = ++seq;
+    out.textContent = 'Looking up…';
+    const p = host
+      ? dohQuery(host, 'A').then((ips) => ips.length ? ips.join(', ') : 'No IP address found')
+      : fetch('https://api.ipify.org?format=json').then((r) => r.json()).then((j) => j.ip);
+    p.then((txt) => { if (my === seq) out.textContent = txt; })
+     .catch(() => { if (my === seq) out.textContent = 'Lookup failed (check your connection)'; });
+  };
+  el.addEventListener('change', run);
+  el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(run, 500); });
+  run();
+}
+try { setupDnsLookup(proTool('dns-lookup')); } catch (e) { console.error('dns setup failed:', e); }
+try { setupIpLookup(proTool('ip-lookup')); } catch (e) { console.error('ip setup failed:', e); }
