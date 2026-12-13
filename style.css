@@ -1203,3 +1203,6 @@ body[data-view="category"] .hero,
 body[data-view="category"] #home-categories,
 body[data-view="category"] .tool-finder { display: none !important; }
 body[data-view="category"] #library-bar { margin-top: 16px; }
+
+/* Home page: hide the duplicate category pill grid (Our Tools panel is the directory) */
+body[data-view="home"] #category-pills { display: none !important; }
