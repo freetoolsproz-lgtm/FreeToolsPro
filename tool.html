@@ -59,8 +59,8 @@
 
   <!-- ===================== App styles ===================== -->
   <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
-  <script src="supabase-config.js?v=20261213o"></script>
-  <link rel="stylesheet" href="style.css?v=20261213o" />
+  <script src="supabase-config.js?v=20261213p"></script>
+  <link rel="stylesheet" href="style.css?v=20261213p" />
 
   <!-- ===================== Client-side libraries =====================
        Loaded from CDN as requested. app.js contains a local fallback from
@@ -71,17 +71,17 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
-  <script src="analytics.js?v=20261213o" defer></script>
-  <script src="app.js?v=20261213o" defer></script>
+  <script src="analytics.js?v=20261213p" defer></script>
+  <script src="app.js?v=20261213p" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
-  <script src="tools-extra.js?v=20261213o" defer></script>
-  <script src="tools-daily.js?v=20261213o" defer></script>
-  <script src="tools-pro.js?v=20261213o" defer></script>
-  <script src="tools-more.js?v=20261213o" defer></script>
-  <script src="tools-wasm.js?v=20261213o" defer></script>
-  <script src="tools-new.js?v=20261213o" defer></script>
-  <script src="tools-form.js?v=20261213o" defer></script>
-  <script src="ui-premium.js?v=20261213o" defer></script>
+  <script src="tools-extra.js?v=20261213p" defer></script>
+  <script src="tools-daily.js?v=20261213p" defer></script>
+  <script src="tools-pro.js?v=20261213p" defer></script>
+  <script src="tools-more.js?v=20261213p" defer></script>
+  <script src="tools-wasm.js?v=20261213p" defer></script>
+  <script src="tools-new.js?v=20261213p" defer></script>
+  <script src="tools-form.js?v=20261213p" defer></script>
+  <script src="ui-premium.js?v=20261213p" defer></script>
 </head>
 
 <body class="min-h-screen antialiased selection:bg-indigo-500/30" data-view="tool">
@@ -124,6 +124,10 @@
         <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
         <button class="lang-btn" data-lang="hi" title="हिन्दी">HI</button>
       </div>
+      <label class="lang-more" title="More languages">
+        <i data-lucide="globe"></i>
+        <select id="lang-more" aria-label="More languages"></select>
+      </label>
 
       <!-- Theme toggle -->
       <button id="theme-toggle" class="icon-btn grid h-9 w-9 place-items-center rounded-xl" aria-label="Toggle dark mode" title="Toggle theme">
@@ -2877,6 +2881,9 @@ HELLO again</textarea></label>
 
   <!-- Toast notifications -->
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Google Translate mount (hidden; used only for non-native languages) -->
+  <div id="google_translate_element" class="gt-hidden" aria-hidden="true"></div>
 
   <!-- JSON-LD structured data for SEO -->
   <script type="application/ld+json">

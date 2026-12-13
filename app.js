@@ -1447,22 +1447,86 @@ function setTheme(dark) {
   if (meta) meta.setAttribute('content', dark ? '#0b1020' : '#4f46e5');
 }
 
-/** Pick the visitor's language: saved choice first, then browser/device language.
-    Only the four fully-translated languages are offered; others fall back to English. */
+/* ---- Global language support: native EN/UR/AR/HI + Google Translate ---- */
+const RTL_LANGS = ['ur','ar','fa','he','ps','sd','ug','yi','dv','ku','ckb','ks','bal'];
+const LANG_NAMES = {
+  en:'English', ur:'اردو', ar:'العربية', hi:'हिन्दी', es:'Español', fr:'Français', de:'Deutsch', it:'Italiano',
+  pt:'Português', ru:'Русский', zh:'中文 (简体)', 'zh-TW':'中文 (繁體)', ja:'日本語', ko:'한국어', tr:'Türkçe',
+  id:'Bahasa Indonesia', ms:'Bahasa Melayu', bn:'বাংলা', ne:'नेपाली', fa:'فارسی', ps:'پښتو', sd:'سنڌي',
+  gu:'ગુજરાતી', mr:'मराठी', ta:'தமிழ்', te:'తెలుగు', kn:'ಕನ್ನಡ', ml:'മലയാളം', pa:'ਪੰਜਾਬੀ',
+  th:'ไทย', vi:'Tiếng Việt', nl:'Nederlands', pl:'Polski', uk:'Українська', el:'Ελληνικά',
+  sv:'Svenska', da:'Dansk', no:'Norsk', cs:'Čeština', ro:'Română', hu:'Magyar', fi:'Suomi',
+  sw:'Kiswahili', am:'አማርኛ', km:'ខ្មែរ', my:'မြန်မာ', si:'සිංහල', kk:'Қазақша', uz:'Oʻzbekcha', az:'Azərbaycan', ckb:'کوردی'
+};
+
+/** Saved choice first, then the browser/device language list. */
 function detectLang() {
   let saved = null;
   try { saved = localStorage.getItem('pf-lang'); } catch (e) { saved = null; }
-  if (saved && I18N[saved]) return saved;
+  if (saved) return saved;
   const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
   for (const code of list) {
     const base = String(code || '').toLowerCase().split('-')[0];
-    if (I18N[base]) return base;
-    // Common regional languages that readers usually prefer in a supported script:
-    if (base === 'ps' || base === 'sd') return 'ur';   // Pashto / Sindhi (Arabic script)
-    if (base === 'fa') return 'ur';                    // Persian shares Nastaliq reading
-    if (base === 'bn' || base === 'ne' || base === 'mr' || base === 'gu') return 'hi'; // Indic fallback reading
+    if (base) return base;
   }
   return 'en';
+}
+
+function gtCode(code) {
+  code = String(code || 'en').toLowerCase();
+  return code === 'zh' ? 'zh-CN' : code;
+}
+function applyDirFor(code) {
+  document.documentElement.dir = RTL_LANGS.includes(code) ? 'rtl' : 'ltr';
+}
+let gtLang = 'en';
+function clearGoogleLang() {
+  try {
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+  } catch (e) { /* cookies blocked */ }
+  const combo = document.querySelector('.goog-te-combo');
+  if (combo) { combo.value = 'en'; combo.dispatchEvent(new Event('change')); }
+}
+function ensureGoogleTranslate() {
+  if (!document.getElementById('google_translate_element')) return;
+  if (document.getElementById('gt-script')) return;
+  window.googleTranslateElementInit = function () {
+    try {
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    } catch (e) { return; }
+    setTimeout(function () {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && gtLang && gtLang !== 'en') { combo.value = gtLang; combo.dispatchEvent(new Event('change')); }
+    }, 500);
+  };
+  const sc = document.createElement('script');
+  sc.id = 'gt-script';
+  sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  document.body.appendChild(sc);
+}
+function applyGlobalLang(code, persist) {
+  code = gtCode(code);
+  setLang('en', false); // UI strings stay English; the widget translates the page
+  gtLang = code;
+  applyDirFor(code);
+  if (persist !== false) { try { localStorage.setItem('pf-lang', code); } catch (e) { /* storage blocked */ } }
+  const sel = document.getElementById('lang-more'); if (sel) sel.value = code;
+  if (code === 'en') { clearGoogleLang(); return; }
+  try { document.cookie = 'googtrans=/en/' + code + '; path=/'; } catch (e) { /* cookies blocked */ }
+  ensureGoogleTranslate();
+  const combo = document.querySelector('.goog-te-combo');
+  if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
+}
+/** Manual pick from the switcher: native languages use built-in translations, others Google Translate. */
+function chooseLang(code) {
+  if (I18N[code]) { clearGoogleLang(); setLang(code); return; }
+  applyGlobalLang(code, true);
+}
+function bootLang() {
+  const code = detectLang();
+  if (I18N[code]) { setLang(code, false); return; }
+  applyGlobalLang(code, false);
 }
 
 function setLang(lang, persist) {
@@ -1702,8 +1766,18 @@ async function init() {
     setTheme(!document.documentElement.classList.contains('dark'));
   });
 
-  // Language switcher.
-  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  // Language switcher (native buttons + global dropdown).
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => chooseLang(b.dataset.lang)));
+  const moreSel = document.getElementById('lang-more');
+  if (moreSel) {
+    Object.keys(LANG_NAMES).forEach((code) => {
+      const op = document.createElement('option');
+      op.value = code; op.textContent = LANG_NAMES[code];
+      moreSel.appendChild(op);
+    });
+    moreSel.addEventListener('change', () => chooseLang(moreSel.value));
+    moreSel.value = currentLang;
+  }
 
   // Libraries (CDN first, local fallback handled inside).
   await ensureLibraries();
@@ -1741,7 +1815,7 @@ async function init() {
   applyFilters();
 
   // Apply saved language, or auto-detect the visitor's language on first visit.
-  setLang(detectLang(), false);
+  bootLang();
 
   // Clipboard fallback: if the native file picker is unavailable (some
   // embedded webviews), pasting an image adds it to the active tool.
