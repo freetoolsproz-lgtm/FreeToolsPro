@@ -1261,6 +1261,12 @@ body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20
   .lib-search input { width: 100%; }
 }
 
+/* Category page: a dedicated page view (only the category header + its tools) */
+body[data-view="category"] .hero,
+body[data-view="category"] #home-categories,
+body[data-view="category"] .tool-finder { display: none !important; }
+body[data-view="category"] #library-bar { margin-top: 16px; }
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
