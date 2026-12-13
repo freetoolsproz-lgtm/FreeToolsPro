@@ -1113,7 +1113,7 @@ function buildToolGrid() {
     card.querySelector('.tool-card-title').textContent = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || slug;
     card.querySelector('.tool-card-sub').textContent = (I18N[currentLang] && I18N[currentLang][subKey]) || I18N.en[subKey] || '';
     card.addEventListener('click', () => {
-      openToolBySlug(slug, true);
+      openToolPage(slug);
       setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
     });
     card.querySelector('.tool-card-star').addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(slug); });
@@ -1170,7 +1170,10 @@ function addDropzoneBadges() {
 }
 
 function bindWorkspaceBar() {
-  document.getElementById('workspace-back')?.addEventListener('click', () => { window.location.hash = '#library'; });
+  document.getElementById('workspace-back')?.addEventListener('click', () => {
+    if (location.pathname.endsWith('tool.html')) { location.href = 'index.html'; return; }
+    window.location.hash = '#library';
+  });
   const step = (dir) => {
     const visible = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out'));
     const active = document.querySelector('.tab-btn.active');
@@ -1288,6 +1291,14 @@ function saveFavorites() {
   try { localStorage.setItem('pf-favs', JSON.stringify([...favorites])); } catch (e) { /* storage blocked */ }
 }
 
+function openToolPage(slug) {
+  openToolBySlug(slug, true);
+  try {
+    const p = location.pathname;
+    const onAppPage = p.endsWith('/') || p.endsWith('/index.html');
+    if (onAppPage) location.href = 'tool.html?t=' + encodeURIComponent(slug);
+  } catch (e) { /* navigation blocked */ }
+}
 function openToolBySlug(slug, keepFilter) {
   if (!keepFilter) {
     activeCategory = 'all';
@@ -1673,6 +1684,11 @@ async function init() {
   if (typeof initWasmTools === 'function') initWasmTools();
   if (typeof initNewTools === 'function') initNewTools();
   if (typeof initFormTools === 'function') initFormTools();
+  // Deep link: tool.html?t=<slug> opens that tool immediately.
+  try {
+    const toolParam = new URLSearchParams(location.search).get('t');
+    if (toolParam && ROUTES.includes(toolParam)) openToolBySlug(toolParam);
+  } catch (e) { /* no URLSearchParams */ }
   if (typeof initPremiumUI === 'function') initPremiumUI();
   if (typeof initToolLibrary === 'function') initToolLibrary();
 
