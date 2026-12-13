@@ -1044,7 +1044,7 @@ function toolSearchText(btn) {
 }
 
 function applyFilters() {
-  pageLimit = 8;
+  pageLimit = Infinity;
   const input = document.getElementById('tool-search');
   const empty = document.getElementById('finder-empty');
   const q = (input ? input.value : '').trim().toLowerCase();
@@ -1497,7 +1497,7 @@ function setLang(lang, persist) {
 
 
 /* ======================= VIEW SHELL + LIBRARY VIEWS ========================= */
-let pageLimit = 8;
+let pageLimit = Infinity;
 let searchHandoff = null;
 const CATEGORY_DEFS = [
   { key: 'image', i18n: 'find.imageTools', sub: 'find.imageToolsSub', icon: 'image' },
@@ -1556,7 +1556,7 @@ function renderCategoryTitle() {
 }
 
 function renderLibrary() {
-  activeCategory = 'all'; pageLimit = 8;
+  activeCategory = 'all'; pageLimit = Infinity;
   const input = document.getElementById('tool-search');
   if (input) input.value = searchHandoff || '';
   searchHandoff = null;
@@ -1578,7 +1578,7 @@ function handoffSearch(value) {
 function renderCategoryPage(cat) {
   const key = normalizeCat(cat);
   if (key === 'all') return renderLibrary();
-  activeCategory = key; pageLimit = 8;
+  activeCategory = key; pageLimit = Infinity;
   const input = document.getElementById('tool-search'); if (input) input.value = '';
   const catSearch = document.getElementById('category-search'); if (catSearch) catSearch.value = '';
   document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === key));

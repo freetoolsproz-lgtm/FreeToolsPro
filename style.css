@@ -1292,3 +1292,6 @@ body[data-view="all"] #library-bar { margin-top: 16px; }
 
 /* All-tools view: header par sirf back/title/search rakho (duplicate category cards na dikhein) */
 body[data-view="all"] #category-pills { display: none !important; }
+
+/* All-tools view: single search bar only (the category search in the header) */
+body[data-view="all"] .tool-finder { display: none !important; }
