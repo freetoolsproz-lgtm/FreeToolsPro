@@ -1974,6 +1974,21 @@ async function init() {
     toast(t('toast.done') + ' (' + files.length + ')', 'ok');
   });
 
+  // A reload of the app root must land on Home, not on a tool hash left over
+  // from an earlier in-page navigation. Dedicated /tools/<slug>/ pages are the
+  // supported way to deep-link a tool and are not affected (PF_TOOL_SLUG).
+  if (!PF_TOOL_SLUG) {
+    let navType = '';
+    try {
+      navType = (performance.getEntriesByType('navigation')[0] || {}).type || '';
+      if (!navType && performance.navigation) navType = performance.navigation.type === 1 ? 'reload' : '';
+    } catch (e) { /* performance API unavailable */ }
+    const m = /^#\/?(?:tool\/)?([^/?#]+)/.exec(window.location.hash || '');
+    if (navType === 'reload' && m && ROUTES.includes(m[1])) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* history blocked */ }
+    }
+  }
+
   // Hash routing.
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { window.location.hash = b.dataset.route; }));
   window.addEventListener('hashchange', route);
