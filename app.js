@@ -1507,7 +1507,8 @@ function ensureGoogleTranslate() {
 }
 function applyGlobalLang(code, persist) {
   code = gtCode(code);
-  setLang('en', false); // UI strings stay English; the widget translates the page
+  setLang('en', false); // base DOM in English; the widget translates every string
+  document.documentElement.lang = code;
   gtLang = code;
   applyDirFor(code);
   if (persist !== false) { try { localStorage.setItem('pf-lang', code); } catch (e) { /* storage blocked */ } }
@@ -1518,14 +1519,14 @@ function applyGlobalLang(code, persist) {
   const combo = document.querySelector('.goog-te-combo');
   if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
 }
-/** Manual pick from the switcher: native languages use built-in translations, others Google Translate. */
+/** Manual pick from the switcher: English is native, every other language goes through the widget. */
 function chooseLang(code) {
-  if (I18N[code]) { clearGoogleLang(); setLang(code); return; }
+  if (code === 'en') { clearGoogleLang(); setLang('en'); return; }
   applyGlobalLang(code, true);
 }
 function bootLang() {
   const code = detectLang();
-  if (I18N[code]) { setLang(code, false); return; }
+  if (code === 'en') { setLang('en', false); return; }
   applyGlobalLang(code, false);
 }
 
@@ -1545,6 +1546,8 @@ function setLang(lang, persist) {
     else el.textContent = value;
   });
   document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  const moreSel = document.getElementById('lang-more');
+  if (moreSel && I18N[lang]) moreSel.value = lang;
   document.querySelectorAll('.tab-btn').forEach((b) => { b._searchText = undefined; });
   tools.forEach((tool) => {
     if (tool.items && tool.items.length) tool.renderList(true);

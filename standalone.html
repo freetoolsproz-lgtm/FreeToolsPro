@@ -1379,6 +1379,40 @@ body { top: 0 !important; }
 iframe.goog-te-banner-frame { display: none !important; height: 0 !important; }
 .goog-text-highlight { background: transparent !important; }
 
+/* ===== Header: single-row compact layout on phones (full brand + globe + theme) ===== */
+@media (max-width: 540px) {
+  .top-strip { display: none; }
+  .app-header > div { padding: 6px 10px !important; gap: 6px !important; }
+  .brand { gap: 6px; min-width: 0; }
+  .brand-mark { width: 30px !important; height: 30px !important; border-radius: 9px !important; }
+  .brand-mark i, .brand-mark svg { width: 15px; height: 15px; }
+  .brand-name { font-size: 12.5px !important; max-width: none !important; overflow: visible; text-overflow: clip; }
+  .brand-sub { display: block !important; font-size: 7.5px !important; letter-spacing: .05em !important; line-height: 1.25; }
+  .lang-more { padding: 2px 5px !important; gap: 2px; }
+  .lang-more svg { width: 13px; height: 13px; }
+  .lang-more select { max-width: 64px !important; font-size: 10.5px !important; }
+  .app-header .icon-btn { width: 32px !important; height: 32px !important; }
+  .hero-tools { padding: 12px; }
+}
+@media (max-width: 380px) {
+  .brand-sub { font-size: 7px !important; }
+  .brand-name { font-size: 11.5px !important; }
+  .lang-more select { max-width: 54px !important; }
+}
+
+/* ===== RTL: typography + mirrored icons/alignment ===== */
+html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", Inter, sans-serif; }
+html[lang="ur"] .hero-title-v2, html[lang="ur"] .panel-title, html[lang="ur"] .view-title { line-height: 1.6; }
+html[lang="ar"] body { font-family: Amiri, Inter, sans-serif; }
+html[dir="rtl"] #library-back svg, html[dir="rtl"] #workspace-back svg { transform: scaleX(-1); }
+html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
+html[dir="rtl"] .hero-tool-arrow { transform: scaleX(-1); }
+html[dir="rtl"] .breadcrumb .sep, html[dir="rtl"] .lib-crumb .sep { transform: scaleX(-1); }
+html[dir="rtl"] .panel-title, html[dir="rtl"] .panel-desc, html[dir="rtl"] .field-label,
+html[dir="rtl"] .stat-card, html[dir="rtl"] .tool-card-text { text-align: right; }
+html[dir="rtl"] .search-input, html[dir="rtl"] .input:not([dir="ltr"]), html[dir="rtl"] textarea:not([dir="ltr"]) { text-align: right; }
+html[dir="rtl"] .input[dir="ltr"], html[dir="rtl"] .search-input[dir="ltr"] { text-align: left; }
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
@@ -2901,7 +2935,8 @@ function ensureGoogleTranslate() {
 }
 function applyGlobalLang(code, persist) {
   code = gtCode(code);
-  setLang('en', false); // UI strings stay English; the widget translates the page
+  setLang('en', false); // base DOM in English; the widget translates every string
+  document.documentElement.lang = code;
   gtLang = code;
   applyDirFor(code);
   if (persist !== false) { try { localStorage.setItem('pf-lang', code); } catch (e) { /* storage blocked */ } }
@@ -2912,14 +2947,14 @@ function applyGlobalLang(code, persist) {
   const combo = document.querySelector('.goog-te-combo');
   if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
 }
-/** Manual pick from the switcher: native languages use built-in translations, others Google Translate. */
+/** Manual pick from the switcher: English is native, every other language goes through the widget. */
 function chooseLang(code) {
-  if (I18N[code]) { clearGoogleLang(); setLang(code); return; }
+  if (code === 'en') { clearGoogleLang(); setLang('en'); return; }
   applyGlobalLang(code, true);
 }
 function bootLang() {
   const code = detectLang();
-  if (I18N[code]) { setLang(code, false); return; }
+  if (code === 'en') { setLang('en', false); return; }
   applyGlobalLang(code, false);
 }
 
@@ -2939,6 +2974,8 @@ function setLang(lang, persist) {
     else el.textContent = value;
   });
   document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  const moreSel = document.getElementById('lang-more');
+  if (moreSel && I18N[lang]) moreSel.value = lang;
   document.querySelectorAll('.tab-btn').forEach((b) => { b._searchText = undefined; });
   tools.forEach((tool) => {
     if (tool.items && tool.items.length) tool.renderList(true);
@@ -8642,16 +8679,10 @@ function initPremiumUI() {
       </nav>
       <div class="flex-1"></div>
 
-      <!-- Language switcher -->
-      <div class="lang-switch flex items-center rounded-xl p-0.5" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="en" title="English">EN</button>
-        <button class="lang-btn" data-lang="ur" title="اردو">UR</button>
-        <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
-        <button class="lang-btn" data-lang="hi" title="हिन्दी">HI</button>
-      </div>
-      <label class="lang-more" title="More languages">
+      <!-- Language switcher: one clean globe dropdown -->
+      <label class="lang-more" title="Language">
         <i data-lucide="globe"></i>
-        <select id="lang-more" aria-label="More languages"></select>
+        <select id="lang-more" aria-label="Language"></select>
       </label>
 
       <!-- Theme toggle -->

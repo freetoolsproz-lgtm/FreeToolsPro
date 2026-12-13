@@ -1315,3 +1315,37 @@ body[data-view="all"] .tool-finder { display: none !important; }
 body { top: 0 !important; }
 iframe.goog-te-banner-frame { display: none !important; height: 0 !important; }
 .goog-text-highlight { background: transparent !important; }
+
+/* ===== Header: single-row compact layout on phones (full brand + globe + theme) ===== */
+@media (max-width: 540px) {
+  .top-strip { display: none; }
+  .app-header > div { padding: 6px 10px !important; gap: 6px !important; }
+  .brand { gap: 6px; min-width: 0; }
+  .brand-mark { width: 30px !important; height: 30px !important; border-radius: 9px !important; }
+  .brand-mark i, .brand-mark svg { width: 15px; height: 15px; }
+  .brand-name { font-size: 12.5px !important; max-width: none !important; overflow: visible; text-overflow: clip; }
+  .brand-sub { display: block !important; font-size: 7.5px !important; letter-spacing: .05em !important; line-height: 1.25; }
+  .lang-more { padding: 2px 5px !important; gap: 2px; }
+  .lang-more svg { width: 13px; height: 13px; }
+  .lang-more select { max-width: 64px !important; font-size: 10.5px !important; }
+  .app-header .icon-btn { width: 32px !important; height: 32px !important; }
+  .hero-tools { padding: 12px; }
+}
+@media (max-width: 380px) {
+  .brand-sub { font-size: 7px !important; }
+  .brand-name { font-size: 11.5px !important; }
+  .lang-more select { max-width: 54px !important; }
+}
+
+/* ===== RTL: typography + mirrored icons/alignment ===== */
+html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", Inter, sans-serif; }
+html[lang="ur"] .hero-title-v2, html[lang="ur"] .panel-title, html[lang="ur"] .view-title { line-height: 1.6; }
+html[lang="ar"] body { font-family: Amiri, Inter, sans-serif; }
+html[dir="rtl"] #library-back svg, html[dir="rtl"] #workspace-back svg { transform: scaleX(-1); }
+html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
+html[dir="rtl"] .hero-tool-arrow { transform: scaleX(-1); }
+html[dir="rtl"] .breadcrumb .sep, html[dir="rtl"] .lib-crumb .sep { transform: scaleX(-1); }
+html[dir="rtl"] .panel-title, html[dir="rtl"] .panel-desc, html[dir="rtl"] .field-label,
+html[dir="rtl"] .stat-card, html[dir="rtl"] .tool-card-text { text-align: right; }
+html[dir="rtl"] .search-input, html[dir="rtl"] .input:not([dir="ltr"]), html[dir="rtl"] textarea:not([dir="ltr"]) { text-align: right; }
+html[dir="rtl"] .input[dir="ltr"], html[dir="rtl"] .search-input[dir="ltr"] { text-align: left; }

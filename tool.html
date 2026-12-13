@@ -59,8 +59,8 @@
 
   <!-- ===================== App styles ===================== -->
   <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
-  <script src="supabase-config.js?v=20261213p"></script>
-  <link rel="stylesheet" href="style.css?v=20261213p" />
+  <script src="supabase-config.js?v=20261213q"></script>
+  <link rel="stylesheet" href="style.css?v=20261213q" />
 
   <!-- ===================== Client-side libraries =====================
        Loaded from CDN as requested. app.js contains a local fallback from
@@ -71,17 +71,17 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
-  <script src="analytics.js?v=20261213p" defer></script>
-  <script src="app.js?v=20261213p" defer></script>
+  <script src="analytics.js?v=20261213q" defer></script>
+  <script src="app.js?v=20261213q" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
-  <script src="tools-extra.js?v=20261213p" defer></script>
-  <script src="tools-daily.js?v=20261213p" defer></script>
-  <script src="tools-pro.js?v=20261213p" defer></script>
-  <script src="tools-more.js?v=20261213p" defer></script>
-  <script src="tools-wasm.js?v=20261213p" defer></script>
-  <script src="tools-new.js?v=20261213p" defer></script>
-  <script src="tools-form.js?v=20261213p" defer></script>
-  <script src="ui-premium.js?v=20261213p" defer></script>
+  <script src="tools-extra.js?v=20261213q" defer></script>
+  <script src="tools-daily.js?v=20261213q" defer></script>
+  <script src="tools-pro.js?v=20261213q" defer></script>
+  <script src="tools-more.js?v=20261213q" defer></script>
+  <script src="tools-wasm.js?v=20261213q" defer></script>
+  <script src="tools-new.js?v=20261213q" defer></script>
+  <script src="tools-form.js?v=20261213q" defer></script>
+  <script src="ui-premium.js?v=20261213q" defer></script>
 </head>
 
 <body class="min-h-screen antialiased selection:bg-indigo-500/30" data-view="tool">
@@ -117,16 +117,10 @@
       </nav>
       <div class="flex-1"></div>
 
-      <!-- Language switcher -->
-      <div class="lang-switch flex items-center rounded-xl p-0.5" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="en" title="English">EN</button>
-        <button class="lang-btn" data-lang="ur" title="اردو">UR</button>
-        <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
-        <button class="lang-btn" data-lang="hi" title="हिन्दी">HI</button>
-      </div>
-      <label class="lang-more" title="More languages">
+      <!-- Language switcher: one clean globe dropdown -->
+      <label class="lang-more" title="Language">
         <i data-lucide="globe"></i>
-        <select id="lang-more" aria-label="More languages"></select>
+        <select id="lang-more" aria-label="Language"></select>
       </label>
 
       <!-- Theme toggle -->
