@@ -1177,3 +1177,9 @@ html.dark .cta2-banner { background: linear-gradient(120deg, #1e1b4b, #172554); 
 .footer-socials a, .footer-socials button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #e0e7ff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); transition: .18s; }
 .footer-socials a:hover, .footer-socials button:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
 .footer-socials svg { width: 17px; height: 17px; }
+
+/* Dedicated tool page view: when a tool is open it behaves like its own page */
+body[data-view="tool"] main > *:not(#workspace) { display: none !important; }
+body[data-view="tool"] #site-footer { display: none !important; }
+body[data-view="tool"] #workspace { padding-top: 14px; }
+body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20; background: var(--glass); backdrop-filter: blur(12px); }
