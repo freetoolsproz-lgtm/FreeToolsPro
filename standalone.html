@@ -3358,7 +3358,17 @@ async function init() {
   // Deep link: tool.html?t=<slug> opens that tool immediately.
   try {
     const toolParam = new URLSearchParams(location.search).get('t');
-    if (toolParam && ROUTES.includes(toolParam)) openToolBySlug(toolParam);
+    if (toolParam && ROUTES.includes(toolParam)) {
+      openToolBySlug(toolParam);
+      // Per-tool <title>/description so the page is not a generic duplicate.
+      const tabLabel = document.querySelector('.tab-btn[data-route="' + toolParam + '"] span');
+      const niceName = tabLabel && tabLabel.textContent ? tabLabel.textContent : toolParam;
+      document.title = niceName + ' \u2014 FreeToolsPro';
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', niceName + ' \u2014 free, private, browser-based tool on FreeToolsPro. No upload, works on mobile and desktop.');
+      const canon = document.querySelector('link[rel="canonical"]');
+      if (canon) canon.setAttribute('href', 'https://freetoolsproz-lgtm.github.io/FreeToolsPro/tool.html?t=' + encodeURIComponent(toolParam));
+    }
   } catch (e) { /* no URLSearchParams */ }
   if (typeof initPremiumUI === 'function') initPremiumUI();
   if (typeof initToolLibrary === 'function') initToolLibrary();

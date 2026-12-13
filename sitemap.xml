@@ -3,14 +3,17 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/about/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/age-date/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/agreement-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/aspect-dpi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/audio-cut/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/base64-color/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/base64-morse/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/batch-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/bg-remove/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/biodata-maker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/bmi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/bulk-codes/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/calendar-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/case-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/circle-dp/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/code-format/</loc></url>
@@ -18,6 +21,7 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/color-picker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/compress-kb/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/compressor/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/construction-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/cropper/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/css-gen/</loc></url>
@@ -25,17 +29,20 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/dev/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/device-mockup/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/emi-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/exam-photo/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/exif-viewer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/fancy-text/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/favicon/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/filters/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/flip-rotate/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/gold-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/gst-calculator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/image-to-pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/image/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/invoice-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/json-tools/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/jwt-hash/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/land-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/list-cleaner/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/lorem/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/markdown-pdf/</loc></url>
@@ -60,9 +67,11 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/percent-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/photo-name-date/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/qr-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/quote-card/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/redact/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/reels-safe-zone/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/regex-tester/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/resizer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/resume/</loc></url>
@@ -89,14 +98,17 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/word-counter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/contact/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/age-date/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/agreement-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/aspect-dpi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/audio-cut/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/base64-color/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/base64-morse/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/batch-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/bg-remove/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/biodata-maker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/bmi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/bulk-codes/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/calendar-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/case-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/circle-dp/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/code-format/</loc></url>
@@ -104,6 +116,7 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/color-picker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/compress-kb/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/compressor/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/construction-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/cropper/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/css-gen/</loc></url>
@@ -111,17 +124,20 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/dev/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/device-mockup/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/emi-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/exam-photo/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/exif-viewer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/fancy-text/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/favicon/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/filters/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/flip-rotate/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/gold-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/gst-calculator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/image-to-pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/image/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/invoice-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/json-tools/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/jwt-hash/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/land-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/list-cleaner/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/lorem/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/markdown-pdf/</loc></url>
@@ -146,9 +162,11 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/percent-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/photo-name-date/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/qr-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/quote-card/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/redact/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/reels-safe-zone/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/regex-tester/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/resizer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/resume/</loc></url>
@@ -174,14 +192,17 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/whatsapp-direct/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/word-counter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/age-date/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/agreement-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/aspect-dpi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/audio-cut/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/base64-color/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/base64-morse/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/batch-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/bg-remove/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/biodata-maker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/bmi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/bulk-codes/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/calendar-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/case-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/circle-dp/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/code-format/</loc></url>
@@ -189,6 +210,7 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/color-picker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/compress-kb/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/compressor/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/construction-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/cropper/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/css-gen/</loc></url>
@@ -196,17 +218,20 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/dev/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/device-mockup/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/emi-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/exam-photo/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/exif-viewer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/fancy-text/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/favicon/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/filters/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/flip-rotate/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/gold-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/gst-calculator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/image-to-pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/image/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/invoice-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/json-tools/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/jwt-hash/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/land-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/list-cleaner/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/lorem/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/markdown-pdf/</loc></url>
@@ -231,9 +256,11 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/percent-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/photo-name-date/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/qr-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/quote-card/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/redact/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/reels-safe-zone/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/regex-tester/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/resizer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/resume/</loc></url>
@@ -261,14 +288,17 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/privacy/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/terms/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/age-date/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/agreement-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/aspect-dpi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/audio-cut/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/base64-color/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/base64-morse/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/batch-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/bg-remove/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/biodata-maker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/bmi/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/bulk-codes/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/calendar-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/case-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/circle-dp/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/code-format/</loc></url>
@@ -276,6 +306,7 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/color-picker/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/compress-kb/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/compressor/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/construction-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/cropper/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/css-gen/</loc></url>
@@ -283,17 +314,20 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/dev/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/device-mockup/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/emi-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/exam-photo/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/exif-viewer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/fancy-text/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/favicon/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/filters/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/flip-rotate/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/gold-calc/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/gst-calculator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/image-to-pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/image/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/invoice-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/json-tools/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/jwt-hash/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/land-converter/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/list-cleaner/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/lorem/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/markdown-pdf/</loc></url>
@@ -318,9 +352,11 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf-watermark/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/percent-calculator/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/photo-name-date/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/qr-generator/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/quote-card/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/redact/</loc></url>
+  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/reels-safe-zone/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/regex-tester/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/resizer/</loc></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/resume/</loc></url>
