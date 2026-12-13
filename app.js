@@ -1172,7 +1172,7 @@ function addDropzoneBadges() {
 function bindWorkspaceBar() {
   document.getElementById('workspace-back')?.addEventListener('click', () => {
     if (location.pathname.endsWith('tool.html')) { location.href = 'index.html'; return; }
-    window.location.hash = '#library';
+    window.location.hash = returnHash || '#/';
   });
   const step = (dir) => {
     const visible = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out'));
@@ -1203,6 +1203,12 @@ function renderCategoryCounts() {
     const el = pill.querySelector('[data-cat-count]');
     if (el) el.textContent = n + ' ' + t('grid.tools');
   });
+  const lc = document.getElementById('library-count');
+  if (lc) {
+    const total = document.querySelectorAll('.tab-btn').length;
+    const n = activeCategory === 'all' ? total : [...document.querySelectorAll('.tab-btn')].filter((b) => b.dataset.category === activeCategory).length;
+    lc.textContent = n + ' ' + t('grid.tools');
+  }
 }
 
 function bindFinder() {
@@ -1210,6 +1216,9 @@ function bindFinder() {
   const input = document.getElementById('tool-search');
   const clear = document.getElementById('search-clear');
   if (input) input.addEventListener('input', () => { if (!handoffSearch(input.value)) applyFilters(); });
+  const catSearch = document.getElementById('category-search');
+  if (catSearch) catSearch.addEventListener('input', () => { if (input) input.value = catSearch.value; applyFilters(); });
+  if (input && catSearch) input.addEventListener('input', () => { catSearch.value = input.value; });
   if (clear) clear.addEventListener('click', () => {
     if (input) { input.value = ''; input.focus(); }
     applyFilters();
@@ -1217,7 +1226,7 @@ function bindFinder() {
   document.querySelectorAll('#category-pills .cat-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       const cat = pill.dataset.cat;
-      window.location.hash = cat === 'all' ? '#library' : '#category/' + cat;
+      window.location.hash = cat === 'all' ? '#/library' : '#/category/' + cat + '-tools';
     });
   });
 }
@@ -1293,11 +1302,6 @@ function saveFavorites() {
 
 function openToolPage(slug) {
   openToolBySlug(slug, true);
-  try {
-    const p = location.pathname;
-    const onAppPage = p.endsWith('/') || p.endsWith('/index.html');
-    if (onAppPage) location.href = 'tool.html?t=' + encodeURIComponent(slug);
-  } catch (e) { /* navigation blocked */ }
 }
 function openToolBySlug(slug, keepFilter) {
   if (!keepFilter) {
@@ -1309,7 +1313,8 @@ function openToolBySlug(slug, keepFilter) {
   }
   const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
   if (tab) tab.classList.remove('filtered-out');
-  if (window.location.hash !== '#' + slug) window.location.hash = slug;
+  const target = '#/tool/' + slug;
+  if (window.location.hash !== target) window.location.hash = target;
   route();
   syncToolGrid();
 }
@@ -1534,7 +1539,7 @@ function renderHomeCategories() {
     card.querySelector('strong').textContent = t(it.i18n);
     card.querySelector('small').textContent = t(it.sub);
     card.querySelector('.home-cat-count').textContent = n + ' ' + t('grid.tools');
-    card.addEventListener('click', () => { window.location.hash = it.key === 'all' ? '#library' : '#category/' + it.key; });
+    card.addEventListener('click', () => { window.location.hash = it.key === 'all' ? '#/library' : '#/category/' + it.key + '-tools'; });
     grid.appendChild(card);
   });
   if (window.lucide) lucide.createIcons();
@@ -1546,6 +1551,8 @@ function renderCategoryTitle() {
   if (document.body.dataset.view === 'all') { el.textContent = t('lib.allTools') || t('grid.title'); return; }
   const def = CATEGORY_DEFS.find((c) => c.key === activeCategory);
   el.textContent = def ? t(def.i18n) : (t('lib.allTools') || t('grid.title'));
+  const crumb = document.getElementById('library-crumb');
+  if (crumb) crumb.textContent = el.textContent;
 }
 
 function renderLibrary() {
@@ -1569,10 +1576,11 @@ function handoffSearch(value) {
 }
 
 function renderCategoryPage(cat) {
-  const key = CATEGORY_DEFS.some((c) => c.key === cat) ? cat : (cat === 'all' ? 'all' : CATEGORY_DEFS[0].key);
+  const key = normalizeCat(cat);
   if (key === 'all') return renderLibrary();
   activeCategory = key; pageLimit = 8;
   const input = document.getElementById('tool-search'); if (input) input.value = '';
+  const catSearch = document.getElementById('category-search'); if (catSearch) catSearch.value = '';
   document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === key));
   applyFilters(); renderCategoryTitle(); renderCategoryCounts();
 }
@@ -1602,7 +1610,7 @@ function updatePageLimit() {
 
 function initToolLibrary() {
   renderHomeCategories();
-  document.getElementById('library-back')?.addEventListener('click', () => { window.location.hash = '#home'; });
+  document.getElementById('library-back')?.addEventListener('click', () => { window.location.hash = '#/'; });
   document.getElementById('load-more')?.addEventListener('click', () => { pageLimit += 8; updatePageLimit(); });
   document.querySelectorAll('[data-i18n="lib.viewAll"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); window.location.hash = '#library'; }));
 }
@@ -1626,23 +1634,46 @@ function showTool(id) {
   if (targetTab) targetTab.classList.add('active');
   currentToolId = id;
   setView('tool');
+  const backSpan = document.querySelector('#workspace-back span');
+  if (backSpan) {
+    const m = /category\/([^\/?#]+)/.exec(returnHash || '');
+    const def = m ? CATEGORY_DEFS.find((c) => c.key === normalizeCat(m[1])) : null;
+    backSpan.textContent = def ? t(def.i18n) : t('grid.back');
+    backSpan.removeAttribute('data-i18n');
+  }
   syncToolGrid();
   // Let tool-specific widgets refresh instantly when their panel appears.
   document.dispatchEvent(new CustomEvent('pf:toolshown', { detail: { id } }));
 }
 
+function normalizeCat(raw) {
+  const c = String(raw || '').toLowerCase().replace(/-tools$/, '');
+  if (CATEGORY_DEFS.some((d) => d.key === c)) return c;
+  return 'all';
+}
+
+let returnHash = '#/';
 function route() {
-  const raw = (window.location.hash || '').replace(/^#\/?/, '');
-  const id = raw.split('/')[0];
+  const current = window.location.hash || '#/';
+  const raw = current.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  const kind = parts[0] || '';
+  const arg = parts[1] || '';
   const hideAll = () => {
     document.querySelectorAll('.tool-panel').forEach((p) => { p.hidden = true; });
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     currentToolId = null;
   };
-  if (id === 'home' || id === '') { hideAll(); applyLibraryView('home'); return; }
-  if (id === 'library' || id === 'view-all' || id === 'all') { hideAll(); applyLibraryView('library'); return; }
-  if (id === 'category') { hideAll(); applyLibraryView(raw); return; }
-  if (ROUTES.includes(id)) { showTool(id); return; }
+  const toolRoute = (kind === 'tool' && ROUTES.includes(arg)) || (kind !== 'tool' && ROUTES.includes(kind));
+  if (!toolRoute) returnHash = current;
+  if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
+  if (kind === 'library' || kind === 'view-all' || kind === 'all') { hideAll(); applyLibraryView('library'); return; }
+  if (kind === 'category') { hideAll(); applyLibraryView('category/' + arg); return; }
+  if (kind === 'tool') {
+    if (ROUTES.includes(arg)) { showTool(arg); return; }
+    hideAll(); applyLibraryView('home'); return;
+  }
+  if (ROUTES.includes(kind)) { showTool(kind); return; }
   hideAll(); applyLibraryView('home');
 }
 
@@ -1720,7 +1751,7 @@ async function init() {
   // Hash routing.
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { window.location.hash = b.dataset.route; }));
   window.addEventListener('hashchange', route);
-  if (!window.location.hash) window.location.replace('#home');
+  if (!window.location.hash) window.location.replace('#/');
   route();
 }
 

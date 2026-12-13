@@ -1247,6 +1247,20 @@ body[data-view="tool"] #site-footer { display: none !important; }
 body[data-view="tool"] #workspace { padding-top: 14px; }
 body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20; background: var(--glass); backdrop-filter: blur(12px); }
 
+/* Category page header: breadcrumb + local search */
+.lib-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lib-crumb a { color: var(--primary); font-weight: 700; text-decoration: none; }
+.lib-crumb b { color: var(--text); font-weight: 800; }
+.lib-search { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; padding: 8px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.lib-search svg { width: 14px; height: 14px; flex: none; color: var(--muted); }
+.lib-search input { border: 0; background: transparent; outline: none; color: var(--text); font-size: 12.5px; min-width: 150px; }
+.lib-search:focus-within { border-color: var(--primary); }
+@media (max-width: 640px) {
+  .lib-crumb { display: none; }
+  .lib-search { width: 100%; margin-inline-start: 0; }
+  .lib-search input { width: 100%; }
+}
+
 </style>
 
   <!-- ===================== Client-side libraries =====================
@@ -2434,7 +2448,7 @@ function addDropzoneBadges() {
 function bindWorkspaceBar() {
   document.getElementById('workspace-back')?.addEventListener('click', () => {
     if (location.pathname.endsWith('tool.html')) { location.href = 'index.html'; return; }
-    window.location.hash = '#library';
+    window.location.hash = returnHash || '#/';
   });
   const step = (dir) => {
     const visible = [...document.querySelectorAll('.tab-btn')].filter((b) => !b.classList.contains('filtered-out'));
@@ -2465,6 +2479,12 @@ function renderCategoryCounts() {
     const el = pill.querySelector('[data-cat-count]');
     if (el) el.textContent = n + ' ' + t('grid.tools');
   });
+  const lc = document.getElementById('library-count');
+  if (lc) {
+    const total = document.querySelectorAll('.tab-btn').length;
+    const n = activeCategory === 'all' ? total : [...document.querySelectorAll('.tab-btn')].filter((b) => b.dataset.category === activeCategory).length;
+    lc.textContent = n + ' ' + t('grid.tools');
+  }
 }
 
 function bindFinder() {
@@ -2472,6 +2492,9 @@ function bindFinder() {
   const input = document.getElementById('tool-search');
   const clear = document.getElementById('search-clear');
   if (input) input.addEventListener('input', () => { if (!handoffSearch(input.value)) applyFilters(); });
+  const catSearch = document.getElementById('category-search');
+  if (catSearch) catSearch.addEventListener('input', () => { if (input) input.value = catSearch.value; applyFilters(); });
+  if (input && catSearch) input.addEventListener('input', () => { catSearch.value = input.value; });
   if (clear) clear.addEventListener('click', () => {
     if (input) { input.value = ''; input.focus(); }
     applyFilters();
@@ -2479,7 +2502,7 @@ function bindFinder() {
   document.querySelectorAll('#category-pills .cat-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       const cat = pill.dataset.cat;
-      window.location.hash = cat === 'all' ? '#library' : '#category/' + cat;
+      window.location.hash = cat === 'all' ? '#/library' : '#/category/' + cat + '-tools';
     });
   });
 }
@@ -2555,11 +2578,6 @@ function saveFavorites() {
 
 function openToolPage(slug) {
   openToolBySlug(slug, true);
-  try {
-    const p = location.pathname;
-    const onAppPage = p.endsWith('/') || p.endsWith('/index.html');
-    if (onAppPage) location.href = 'tool.html?t=' + encodeURIComponent(slug);
-  } catch (e) { /* navigation blocked */ }
 }
 function openToolBySlug(slug, keepFilter) {
   if (!keepFilter) {
@@ -2571,7 +2589,8 @@ function openToolBySlug(slug, keepFilter) {
   }
   const tab = document.querySelector('.tab-btn[data-route="' + slug + '"]');
   if (tab) tab.classList.remove('filtered-out');
-  if (window.location.hash !== '#' + slug) window.location.hash = slug;
+  const target = '#/tool/' + slug;
+  if (window.location.hash !== target) window.location.hash = target;
   route();
   syncToolGrid();
 }
@@ -2796,7 +2815,7 @@ function renderHomeCategories() {
     card.querySelector('strong').textContent = t(it.i18n);
     card.querySelector('small').textContent = t(it.sub);
     card.querySelector('.home-cat-count').textContent = n + ' ' + t('grid.tools');
-    card.addEventListener('click', () => { window.location.hash = it.key === 'all' ? '#library' : '#category/' + it.key; });
+    card.addEventListener('click', () => { window.location.hash = it.key === 'all' ? '#/library' : '#/category/' + it.key + '-tools'; });
     grid.appendChild(card);
   });
   if (window.lucide) lucide.createIcons();
@@ -2808,6 +2827,8 @@ function renderCategoryTitle() {
   if (document.body.dataset.view === 'all') { el.textContent = t('lib.allTools') || t('grid.title'); return; }
   const def = CATEGORY_DEFS.find((c) => c.key === activeCategory);
   el.textContent = def ? t(def.i18n) : (t('lib.allTools') || t('grid.title'));
+  const crumb = document.getElementById('library-crumb');
+  if (crumb) crumb.textContent = el.textContent;
 }
 
 function renderLibrary() {
@@ -2831,10 +2852,11 @@ function handoffSearch(value) {
 }
 
 function renderCategoryPage(cat) {
-  const key = CATEGORY_DEFS.some((c) => c.key === cat) ? cat : (cat === 'all' ? 'all' : CATEGORY_DEFS[0].key);
+  const key = normalizeCat(cat);
   if (key === 'all') return renderLibrary();
   activeCategory = key; pageLimit = 8;
   const input = document.getElementById('tool-search'); if (input) input.value = '';
+  const catSearch = document.getElementById('category-search'); if (catSearch) catSearch.value = '';
   document.querySelectorAll('#category-pills .cat-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === key));
   applyFilters(); renderCategoryTitle(); renderCategoryCounts();
 }
@@ -2864,7 +2886,7 @@ function updatePageLimit() {
 
 function initToolLibrary() {
   renderHomeCategories();
-  document.getElementById('library-back')?.addEventListener('click', () => { window.location.hash = '#home'; });
+  document.getElementById('library-back')?.addEventListener('click', () => { window.location.hash = '#/'; });
   document.getElementById('load-more')?.addEventListener('click', () => { pageLimit += 8; updatePageLimit(); });
   document.querySelectorAll('[data-i18n="lib.viewAll"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); window.location.hash = '#library'; }));
 }
@@ -2888,23 +2910,46 @@ function showTool(id) {
   if (targetTab) targetTab.classList.add('active');
   currentToolId = id;
   setView('tool');
+  const backSpan = document.querySelector('#workspace-back span');
+  if (backSpan) {
+    const m = /category\/([^\/?#]+)/.exec(returnHash || '');
+    const def = m ? CATEGORY_DEFS.find((c) => c.key === normalizeCat(m[1])) : null;
+    backSpan.textContent = def ? t(def.i18n) : t('grid.back');
+    backSpan.removeAttribute('data-i18n');
+  }
   syncToolGrid();
   // Let tool-specific widgets refresh instantly when their panel appears.
   document.dispatchEvent(new CustomEvent('pf:toolshown', { detail: { id } }));
 }
 
+function normalizeCat(raw) {
+  const c = String(raw || '').toLowerCase().replace(/-tools$/, '');
+  if (CATEGORY_DEFS.some((d) => d.key === c)) return c;
+  return 'all';
+}
+
+let returnHash = '#/';
 function route() {
-  const raw = (window.location.hash || '').replace(/^#\/?/, '');
-  const id = raw.split('/')[0];
+  const current = window.location.hash || '#/';
+  const raw = current.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  const kind = parts[0] || '';
+  const arg = parts[1] || '';
   const hideAll = () => {
     document.querySelectorAll('.tool-panel').forEach((p) => { p.hidden = true; });
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     currentToolId = null;
   };
-  if (id === 'home' || id === '') { hideAll(); applyLibraryView('home'); return; }
-  if (id === 'library' || id === 'view-all' || id === 'all') { hideAll(); applyLibraryView('library'); return; }
-  if (id === 'category') { hideAll(); applyLibraryView(raw); return; }
-  if (ROUTES.includes(id)) { showTool(id); return; }
+  const toolRoute = (kind === 'tool' && ROUTES.includes(arg)) || (kind !== 'tool' && ROUTES.includes(kind));
+  if (!toolRoute) returnHash = current;
+  if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
+  if (kind === 'library' || kind === 'view-all' || kind === 'all') { hideAll(); applyLibraryView('library'); return; }
+  if (kind === 'category') { hideAll(); applyLibraryView('category/' + arg); return; }
+  if (kind === 'tool') {
+    if (ROUTES.includes(arg)) { showTool(arg); return; }
+    hideAll(); applyLibraryView('home'); return;
+  }
+  if (ROUTES.includes(kind)) { showTool(kind); return; }
   hideAll(); applyLibraryView('home');
 }
 
@@ -2982,7 +3027,7 @@ async function init() {
   // Hash routing.
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { window.location.hash = b.dataset.route; }));
   window.addEventListener('hashchange', route);
-  if (!window.location.hash) window.location.replace('#home');
+  if (!window.location.hash) window.location.replace('#/');
   route();
 }
 
@@ -8130,7 +8175,7 @@ const PREMIUM_I18N = {
     'premium.footerTools': 'Tools', 'premium.footerExplore': 'Explore', 'premium.footerPrivacy': 'Privacy & security',
     'premium.footerBuilt': 'Built for privacy', 'premium.footerNote': 'No server uploads. No paid APIs. Everything runs in your browser.',
     'saas.topPrivate': '100% Private — Files never leave your device.', 'saas.topFast': 'Fast • Secure • Free',
-    'premium.navHome': 'Home', 'premium.navAbout': 'About', 'premium.navContact': 'Contact',
+    'premium.navHome': 'Home', 'premium.navAbout': 'About', 'premium.navContact': 'Contact', 'lib.home': 'Home', 'lib.allCategories': 'All Categories', 'lib.searchIn': 'Search in this category…',
     'ourTools.title': 'Our Tools', 'ourTools.sub': 'Powerful tools at your fingertips',
     'trust.privateT': '100% Private', 'trust.privateD': 'On your device', 'trust.fastT': 'Ultra Fast', 'trust.fastD': 'In Your Browser',
     'trust.lovedT': 'Trusted by Users', 'trust.lovedD': 'Around the world', 'trust.toolsT': '80+ Pro Tools', 'trust.toolsD': 'And growing',
@@ -8158,7 +8203,7 @@ const PREMIUM_I18N = {
     'premium.footerTools': 'ٹولز', 'premium.footerExplore': ' دریچہ', 'premium.footerPrivacy': 'رازداری اور تحفظ',
     'premium.footerBuilt': 'پرائیویسی کے لیے', 'premium.footerNote': 'کوئی سرور اپلوڈ نہیں، کوئی پیڈ API نہیں — سب براؤزر میں۔',
     'saas.topPrivate': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔', 'saas.topFast': 'تیز • محفوظ • مفت',
-    'premium.navHome': 'ہوم', 'premium.navAbout': 'ہمارے بارے میں', 'premium.navContact': 'رابطہ',
+    'premium.navHome': 'ہوم', 'premium.navAbout': 'ہمارے بارے میں', 'premium.navContact': 'رابطہ', 'lib.home': 'ہوم', 'lib.allCategories': 'تمام زمرے', 'lib.searchIn': 'اس زمرے میں تلاش کریں…',
     'ourTools.title': 'ہمارے ٹولز', 'ourTools.sub': 'طاقتور ٹولز آپ کی انگلیوں پر',
     'trust.privateT': '100% نجی', 'trust.privateD': 'آپ کے آلے پر', 'trust.fastT': 'انتہائی تیز', 'trust.fastD': 'آپ کے براؤزر میں',
     'trust.lovedT': 'صارفین کا اعتماد', 'trust.lovedD': 'دنیا بھر میں', 'trust.toolsT': '80+ پیشہ ور ٹولز', 'trust.toolsD': 'اور بڑھتے ہوئے',
@@ -8186,7 +8231,7 @@ const PREMIUM_I18N = {
     'premium.footerTools': 'الأدوات', 'premium.footerExplore': 'استكشف', 'premium.footerPrivacy': 'الخصوصية والأمان',
     'premium.footerBuilt': 'صُمم للخصوصية', 'premium.footerNote': 'بلا رفع إلى خادم وبلا واجهات مدفوعة — كل شيء في متصفحك.',
     'saas.topPrivate': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.', 'saas.topFast': 'سريع • آمن • مجاني',
-    'premium.navHome': 'الرئيسية', 'premium.navAbout': 'حولنا', 'premium.navContact': 'اتصل بنا',
+    'premium.navHome': 'الرئيسية', 'premium.navAbout': 'حولنا', 'premium.navContact': 'اتصل بنا', 'lib.home': 'الرئيسية', 'lib.allCategories': 'كل الفئات', 'lib.searchIn': 'ابحث في هذه الفئة…',
     'ourTools.title': 'أدواتنا', 'ourTools.sub': 'أدوات قوية بين يديك',
     'trust.privateT': 'خصوصية 100%', 'trust.privateD': 'على جهازك', 'trust.fastT': 'فائق السرعة', 'trust.fastD': 'في متصفحك',
     'trust.lovedT': 'موثوق من المستخدمين', 'trust.lovedD': 'حول العالم', 'trust.toolsT': 'أكثر من 80 أداة', 'trust.toolsD': 'والمزيد قادم',
@@ -8214,7 +8259,7 @@ const PREMIUM_I18N = {
     'premium.footerTools': 'टूल्स', 'premium.footerExplore': 'देखें', 'premium.footerPrivacy': 'गोपनीयता और सुरक्षा',
     'premium.footerBuilt': 'गोपनीयता के लिए', 'premium.footerNote': 'कोई सर्वर अपलोड नहीं, कोई पेड API नहीं — सब ब्राउज़र में।',
     'saas.topPrivate': '100% निजी — आपकी फ़ाइलें कभी आपके डिवाइस से नहीं जातीं।', 'saas.topFast': 'तेज़ • सुरक्षित • मुफ़्त',
-    'premium.navHome': 'होम', 'premium.navAbout': 'हमारे बारे में', 'premium.navContact': 'संपर्क',
+    'premium.navHome': 'होम', 'premium.navAbout': 'हमारे बारे में', 'premium.navContact': 'संपर्क', 'lib.home': 'होम', 'lib.allCategories': 'सभी श्रेणियाँ', 'lib.searchIn': 'इस श्रेणी में खोजें…',
     'ourTools.title': 'हमारे टूल्स', 'ourTools.sub': 'शक्तिशाली टूल्स आपकी उंगलियों पर',
     'trust.privateT': '100% निजी', 'trust.privateD': 'आपके डिवाइस पर', 'trust.fastT': 'अल्ट्रा फ़ास्ट', 'trust.fastD': 'आपके ब्राउज़र में',
     'trust.lovedT': 'उपयोगकर्ताओं का भरोसा', 'trust.lovedD': 'दुनिया भर में', 'trust.toolsT': '80+ प्रो टूल्स', 'trust.toolsD': 'और बढ़ रहे',
@@ -8631,9 +8676,11 @@ function initPremiumUI() {
 
     <!-- ======================= LIBRARY BAR ========================== -->
     <div class="library-bar mx-auto max-w-7xl px-4 sm:px-6" id="library-bar" hidden>
-      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allTools">All tools</span></button>
+      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allCategories">All Categories</span></button>
+      <nav class="lib-crumb" aria-label="Breadcrumb"><a href="#/" data-i18n="lib.home">Home</a><span class="sep">/</span><b id="library-crumb"></b></nav>
       <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
       <span class="grid-count" id="library-count"></span>
+      <label class="lib-search"><i data-lucide="search"></i><input type="search" id="category-search" data-i18n-placeholder="lib.searchIn" placeholder="Search in this category…" /></label>
     </div>
 
     <!-- ========================= TRUST STRIP ======================== -->

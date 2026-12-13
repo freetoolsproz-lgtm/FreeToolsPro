@@ -59,8 +59,8 @@
 
   <!-- ===================== App styles ===================== -->
   <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
-  <script src="supabase-config.js?v=20261213e"></script>
-  <link rel="stylesheet" href="style.css?v=20261213e" />
+  <script src="supabase-config.js?v=20261213f"></script>
+  <link rel="stylesheet" href="style.css?v=20261213f" />
 
   <!-- ===================== Client-side libraries =====================
        Loaded from CDN as requested. app.js contains a local fallback from
@@ -71,17 +71,17 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
-  <script src="analytics.js?v=20261213e" defer></script>
-  <script src="app.js?v=20261213e" defer></script>
+  <script src="analytics.js?v=20261213f" defer></script>
+  <script src="app.js?v=20261213f" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
-  <script src="tools-extra.js?v=20261213e" defer></script>
-  <script src="tools-daily.js?v=20261213e" defer></script>
-  <script src="tools-pro.js?v=20261213e" defer></script>
-  <script src="tools-more.js?v=20261213e" defer></script>
-  <script src="tools-wasm.js?v=20261213e" defer></script>
-  <script src="tools-new.js?v=20261213e" defer></script>
-  <script src="tools-form.js?v=20261213e" defer></script>
-  <script src="ui-premium.js?v=20261213e" defer></script>
+  <script src="tools-extra.js?v=20261213f" defer></script>
+  <script src="tools-daily.js?v=20261213f" defer></script>
+  <script src="tools-pro.js?v=20261213f" defer></script>
+  <script src="tools-more.js?v=20261213f" defer></script>
+  <script src="tools-wasm.js?v=20261213f" defer></script>
+  <script src="tools-new.js?v=20261213f" defer></script>
+  <script src="tools-form.js?v=20261213f" defer></script>
+  <script src="ui-premium.js?v=20261213f" defer></script>
 </head>
 
 <body class="min-h-screen antialiased selection:bg-indigo-500/30">
@@ -351,9 +351,11 @@
 
     <!-- ======================= LIBRARY BAR ========================== -->
     <div class="library-bar mx-auto max-w-7xl px-4 sm:px-6" id="library-bar" hidden>
-      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allTools">All tools</span></button>
+      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allCategories">All Categories</span></button>
+      <nav class="lib-crumb" aria-label="Breadcrumb"><a href="#/" data-i18n="lib.home">Home</a><span class="sep">/</span><b id="library-crumb"></b></nav>
       <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
       <span class="grid-count" id="library-count"></span>
+      <label class="lib-search"><i data-lucide="search"></i><input type="search" id="category-search" data-i18n-placeholder="lib.searchIn" placeholder="Search in this category…" /></label>
     </div>
 
     <!-- ========================= TRUST STRIP ======================== -->

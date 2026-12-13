@@ -1183,3 +1183,17 @@ body[data-view="tool"] main > *:not(#workspace) { display: none !important; }
 body[data-view="tool"] #site-footer { display: none !important; }
 body[data-view="tool"] #workspace { padding-top: 14px; }
 body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20; background: var(--glass); backdrop-filter: blur(12px); }
+
+/* Category page header: breadcrumb + local search */
+.lib-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lib-crumb a { color: var(--primary); font-weight: 700; text-decoration: none; }
+.lib-crumb b { color: var(--text); font-weight: 800; }
+.lib-search { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; padding: 8px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.lib-search svg { width: 14px; height: 14px; flex: none; color: var(--muted); }
+.lib-search input { border: 0; background: transparent; outline: none; color: var(--text); font-size: 12.5px; min-width: 150px; }
+.lib-search:focus-within { border-color: var(--primary); }
+@media (max-width: 640px) {
+  .lib-crumb { display: none; }
+  .lib-search { width: 100%; margin-inline-start: 0; }
+  .lib-search input { width: 100%; }
+}
