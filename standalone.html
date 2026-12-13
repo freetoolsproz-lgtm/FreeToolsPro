@@ -3393,16 +3393,21 @@ async function init() {
   if (typeof initWasmTools === 'function') initWasmTools();
   if (typeof initNewTools === 'function') initNewTools();
   if (typeof initFormTools === 'function') initFormTools();
-  // Deep link: a /tools/<slug>/ page opens its tool. Respect an existing
-  // valid tool hash (refresh after in-page navigation, back/forward) instead
-  // of overwriting it with the page slug.
-  if (PF_TOOL_SLUG && ROUTES.includes(PF_TOOL_SLUG)) {
+  // On a /tools/<slug>/ page the header links must return to the app root,
+  // not just change the hash on the tool page (a refresh would reopen the tool).
+  if (PF_TOOL_SLUG) {
+    const root = window.PF_ROOT || '../../';
+    document.querySelectorAll('header a[href="#home"], header a[href="#library"]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href') === '#library' ? root + '#/library' : root);
+    });
+  }
+  // Deep link: a /tools/<slug>/ page opens its tool when the URL has no hash.
+  // Any existing hash (home, library, category, another tool) wins, so a
+  // refresh never reopens a tool the visitor already navigated away from.
+  if (PF_TOOL_SLUG && ROUTES.includes(PF_TOOL_SLUG) && !window.location.hash) {
     const tab = document.querySelector('.tab-btn[data-route="' + PF_TOOL_SLUG + '"]');
     if (tab) tab.classList.remove('filtered-out');
-    const target = '#/tool/' + PF_TOOL_SLUG;
-    const m = /^#\/?(?:tool\/)?([^/?#]+)/.exec(window.location.hash || '');
-    const hashTool = m && ROUTES.includes(m[1]) ? m[1] : null;
-    if (!hashTool) window.location.hash = target;
+    window.location.hash = '#/tool/' + PF_TOOL_SLUG;
   }
   try {
     const toolParam = new URLSearchParams(location.search).get('t');
