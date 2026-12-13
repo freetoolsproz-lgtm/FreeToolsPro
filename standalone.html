@@ -1169,12 +1169,14 @@ html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
 .top-links a.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
 
 /* hero top-tools grid */
-.hero-tools { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 16px; border-radius: 26px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
-.hero-tool { display: flex; align-items: center; gap: 10px; padding: 13px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: start; cursor: pointer; transition: transform .18s, box-shadow .18s, border-color .18s; }
-.hero-tool:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 14px 28px color-mix(in srgb, var(--primary) 22%, transparent); }
+.hero-tools { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 14px; border-radius: 26px; background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+@media (min-width: 480px) { .hero-tools { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 16px; } }
+.hero-tool { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .18s, box-shadow .18s, border-color .18s, background .18s; }
+.hero-tool:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 14px 28px color-mix(in srgb, var(--primary) 22%, transparent); }
+.hero-tool:active { transform: scale(.98); }
 .hero-tool:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-.hero-tool-ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 13px; color: #fff; background: linear-gradient(135deg, #6d28d9, #4f46e5); }
-.hero-tool-ico svg { width: 19px; height: 19px; }
+.hero-tool-ico { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #6d28d9, #4f46e5); box-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 30%, transparent); }
+.hero-tool-ico svg { width: 21px; height: 21px; }
 .hero-tool:nth-child(2) .hero-tool-ico { background: linear-gradient(135deg, #2563eb, #0284c7); }
 .hero-tool:nth-child(3) .hero-tool-ico { background: linear-gradient(135deg, #e11d48, #be123c); }
 .hero-tool:nth-child(4) .hero-tool-ico { background: linear-gradient(135deg, #16a34a, #059669); }
@@ -1182,10 +1184,10 @@ html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
 .hero-tool:nth-child(6) .hero-tool-ico { background: linear-gradient(135deg, #0d9488, #0891b2); }
 .hero-tool:nth-child(7) .hero-tool-ico { background: linear-gradient(135deg, #7c3aed, #ec4899); }
 .hero-tool:nth-child(8) .hero-tool-ico { background: linear-gradient(135deg, #334155, #0f172a); }
-.hero-tool-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.hero-tool-text strong { font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-tool-text small { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-tool-arrow { width: 14px; height: 14px; margin-inline-start: auto; flex: none; color: var(--primary); opacity: .55; transition: .18s; }
+.hero-tool-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.hero-tool-text strong { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-tool-text small { font-size: 11px; line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-tool-arrow { width: 16px; height: 16px; flex: none; color: var(--primary); opacity: .6; transition: .18s; }
 .hero-tool:hover .hero-tool-arrow { opacity: 1; transform: translateX(3px); }
 html[dir="rtl"] .hero-tool-arrow { transform: scaleX(-1); }
 html[dir="rtl"] .hero-tool:hover .hero-tool-arrow { transform: scaleX(-1) translateX(3px); }
