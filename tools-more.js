@@ -244,7 +244,23 @@ function setupFilters(o) {
     const f = 'brightness(' + o.val('fBright') + '%) contrast(' + o.val('fContrast') + '%) saturate(' + o.val('fSat') + '%) blur(' + o.val('fBlur') + 'px) grayscale(' + o.val('fGray') + '%) sepia(' + o.val('fSepia') + '%)';
     ctx.filter = f; ctx.drawImage(base, 0, 0); ctx.filter = 'none';
     if (o.val('fVintage')) { ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = 'rgba(120,80,40,.25)'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalCompositeOperation = 'source-over'; }
+    const preset = o.segValue('fltPreset') || 'none';
+    if (preset !== 'none') {
+      try {
+        const idata = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const px = idata.data;
+        for (let i = 0; i < px.length; i += 4) {
+          const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+          let v;
+          if (preset === 'bw') v = lum > 128 ? 255 : 0;
+          else v = lum > 170 ? 255 : Math.max(0, Math.min(255, (lum - 40) * 1.6));
+          px[i] = px[i + 1] = px[i + 2] = v;
+        }
+        ctx.putImageData(idata, 0, 0);
+      } catch (e) { /* tainted canvas fallback */ }
+    }
     preview.hidden = false; dl.hidden = false;
+    const pdfBtn = o.root.querySelector('[data-flt-pdf]'); if (pdfBtn) pdfBtn.hidden = false;
     const after = canvas.toDataURL('image/png');
     if (o.compare && o.val('cmpOn') && o.beforeUrl) {
       if (!o.compareMounted) { o.compare.show(o.beforeUrl, after); o.compareMounted = true; }
@@ -260,6 +276,17 @@ function setupFilters(o) {
   o.clear = function () { base = null; if (o.beforeUrl) URL.revokeObjectURL(o.beforeUrl); o.beforeUrl = null; o.compareMounted = false; preview.hidden = true; dl.hidden = true; if (o.compare) o.compare.hide(); baseClear(); };
   o.process = async () => { render(); return []; };
   o.root.querySelectorAll('input[type=range], [data-opt="fVintage"]').forEach((el) => el.addEventListener('input', render));
+  o.root.querySelectorAll('[data-seg="fltPreset"] .seg-btn').forEach((b) => b.addEventListener('click', render));
+  const pdfBtn = o.root.querySelector('[data-flt-pdf]');
+  if (pdfBtn) pdfBtn.addEventListener('click', async () => {
+    const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+    const doc = await PDFLib.PDFDocument.create();
+    const jpg = await doc.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+    const page = doc.addPage([595.28, 841.89]);
+    const sc = Math.min(595.28 / canvas.width, 841.89 / canvas.height);
+    page.drawImage(jpg, { x: 0, y: 841.89 - canvas.height * sc, width: canvas.width * sc, height: canvas.height * sc });
+    downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'document-scan.pdf');
+  });
   dl.addEventListener('click', () => {
     const fmt = o.val('fFmt'), mime = fmt === 'png' ? 'image/png' : fmt === 'webp' ? 'image/webp' : 'image/jpeg';
     canvas.toBlob((b) => downloadBlob(b, 'filtered.' + (fmt === 'jpeg' ? 'jpg' : fmt)), mime, 0.92);

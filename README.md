@@ -1,4 +1,4 @@
-# FreeToolsPro — Private Client-Side Toolkit (80 tools + PWA)
+# FreeToolsPro — Private Client-Side Toolkit (89 tools + PWA)
 
 A flagship, 100% client-side toolkit. **Nothing is uploaded** — no backend, no paid APIs. Installable as a PWA and usable offline.
 
@@ -16,6 +16,7 @@ A flagship, 100% client-side toolkit. **Nothing is uploaded** — no backend, no
 | `tools-more.js` | 20 image/PDF/text/calculator/developer tools |
 | `tools-wasm.js` | 13 pro WASM/AI/document tools (lazy-loaded engines) |
 | `tools-new.js` | 10 EMI/GST/SIP, calculator, WhatsApp and creator tools |
+| `tools-form.js` | 9 form/document/business/creator/calculator tools (exam photo, biodata, agreement, land, construction, gold, safe-zone, calendar) |
 | `ui-premium.js` | Featured/popular/recent sections, sorting, quick search, scroll reveal |
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | Installable offline PWA assets |
 | `vendor/` | Local library fallbacks |
@@ -73,7 +74,7 @@ Startup in the jsdom benchmark improved ~6%; the larger wins are routing, langua
 
 Photo edit tools (Image Filters, Flip/Rotate, Redact and Cropper) include a draggable divider: the original image sits behind, the edited image is revealed in front, and sliders update the "after" layer live. The divider can be dragged with touch or mouse, and its color is customizable. Available in all four languages.
 
-## Tools by category (80)
+## Tools by category (89)
 
 - **Image Tools (16):** the above 11 plus filters/enhancer, flip/rotate/mirror, favicon/icon ZIP generator, collage maker, and blur/pixelate redactor.
 - **PDF Tools (14):** merge, split/extract, PDF→image, PDF compressor, rotate/reorder, watermark/numbers, protect/unlock, signature pad, invoice, markdown→PDF, metadata editor, reverse pages, grayscale converter, HTML table→CSV.

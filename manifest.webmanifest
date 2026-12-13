@@ -1,7 +1,7 @@
 {
   "name": "FreeToolsPro — 70+ Free Online Tools",
   "short_name": "FreeToolsPro",
-  "description": "80+ client-side image, PDF, text, developer and daily tools. Files never leave your device.",
+  "description": "89+ client-side image, PDF, text, developer and daily tools. Files never leave your device.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

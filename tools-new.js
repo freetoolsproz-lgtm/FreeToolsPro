@@ -153,7 +153,25 @@ function setupEmi(o) {
     nSet(o, 'emi="total"', nFmt(emi * n));
   };
   o.root.querySelectorAll('input').forEach((el) => el.addEventListener('input', calc));
-  calc();
+  const skCalc = () => {
+    const p = +o.val('skPrincipal') || 0, r = (+o.val('skRate') || 0) / 100, t = o.segValue('skType') || 'simple';
+    const start = o.val('skStart') ? new Date(o.val('skStart') + 'T00:00:00') : new Date();
+    const end = o.val('skEnd') ? new Date(o.val('skEnd') + 'T00:00:00') : new Date();
+    if (isNaN(start) || isNaN(end) || end < start) { nSet(o, 'sk="duration"', '—'); nSet(o, 'sk="interest"', '—'); nSet(o, 'sk="total"', '—'); return; }
+    const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()) + (end.getDate() - start.getDate()) / 30;
+    const m = Math.max(0, months);
+    const interest = t === 'compound' ? p * (Math.pow(1 + r, m) - 1) : p * r * m;
+    nSet(o, 'sk="duration"', m.toFixed(1) + ' months');
+    nSet(o, 'sk="interest"', nFmt(interest));
+    nSet(o, 'sk="total"', nFmt(p + interest));
+  };
+  o.root.querySelectorAll('input, [data-seg="skType"] .seg-btn').forEach((el) => el.addEventListener('input', skCalc));
+  o.root.querySelectorAll('[data-seg="skType"] .seg-btn').forEach((b) => b.addEventListener('click', skCalc));
+  o.root.querySelectorAll('[data-seg="emiMode"] .seg-btn').forEach((b) => b.addEventListener('click', () => {
+    const mode = o.segValue('emiMode');
+    o.root.querySelectorAll('[data-emi-show]').forEach((el) => { el.hidden = el.dataset.emiShow !== mode; });
+  }));
+  calc(); skCalc();
 }
 
 /* -------------------------- 2. GST & DISCOUNT ----------------------------- */
@@ -232,7 +250,23 @@ function setupCircleDp(o) {
     ctx.clearRect(0, 0, S, S);
     ctx.save();
     ctx.beginPath(); ctx.arc(S / 2, S / 2, Math.max(1, S / 2 - bw), 0, Math.PI * 2); ctx.clip();
-    drawCover(ctx, img, 0, 0, S, S);
+    const fit = o.segValue('dpFit') || 'cover';
+    if (fit === 'blur') {
+      ctx.save(); ctx.filter = 'blur(24px)'; drawCover(ctx, img, 0, 0, S, S); ctx.restore();
+    } else if (fit === 'solid') {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, S, S);
+    } else if (fit === 'gradient') {
+      const g = ctx.createLinearGradient(0, 0, S, S);
+      g.addColorStop(0, '#6d28d9'); g.addColorStop(1, '#2563eb');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    }
+    if (fit === 'cover') {
+      drawCover(ctx, img, 0, 0, S, S);
+    } else {
+      const sc = Math.min(S / img.naturalWidth, S / img.naturalHeight);
+      const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+      ctx.drawImage(img, (S - dw) / 2, (S - dh) / 2, dw, dh);
+    }
     ctx.restore();
     if (bw > 0) {
       ctx.beginPath(); ctx.arc(S / 2, S / 2, S / 2 - bw / 2, 0, Math.PI * 2);
@@ -249,6 +283,7 @@ function setupCircleDp(o) {
   o.clear = function () { img = null; preview.hidden = true; dl.hidden = true; baseClear(); };
   o.process = async () => { render(); return []; };
   [o.opt('dpColor'), o.opt('dpWidth')].forEach((el) => el.addEventListener('input', render));
+  o.root.querySelectorAll('[data-seg="dpFit"] .seg-btn').forEach((b) => b.addEventListener('click', render));
   nPlainLabel(o, 'dpWidth');
   dl.addEventListener('click', () => downloadBlob(exDataUrlToBlob(canvas.toDataURL('image/png')), 'circle-dp.png'));
 }

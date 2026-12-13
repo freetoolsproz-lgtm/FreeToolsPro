@@ -325,10 +325,20 @@ function setupQuote(o) {
     const W = 1080, H = story ? 1920 : 1080;
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, o.val('qC1')); g.addColorStop(1, o.val('qC2'));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.18, W * 0.28, 0, Math.PI * 2); ctx.fill();
+    const bgInput = o.opt('qBg');
+    let bgImg = null;
+    if (bgInput && bgInput.files && bgInput.files[0]) {
+      try { bgImg = await loadImageFromFile(bgInput.files[0]); } catch (e) { bgImg = null; }
+    }
+    if (bgImg) {
+      drawCover(ctx, bgImg, 0, 0, W, H);
+      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, H);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, o.val('qC1')); g.addColorStop(1, o.val('qC2'));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.18, W * 0.28, 0, Math.PI * 2); ctx.fill();
+    }
     const font = o.val('qFont') || 'Inter';
     let dir = o.val('qDir');
     if (dir === 'auto') dir = /Urdu|Amiri/.test(font) ? 'rtl' : 'ltr';
@@ -354,7 +364,9 @@ function setupQuote(o) {
     if (line) lines.push(line);
     const lh = size * 1.5;
     let y = H / 2 - (lines.length * lh) / 2 + lh / 2;
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
     lines.forEach((ln) => { ctx.fillText(ln, tx, y); y += lh; });
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     ctx.font = '700 40px "' + font + '", sans-serif';
     ctx.fillStyle = o.val('qTC');
     const author = o.val('qAuthor') || '', handle = o.val('qHandle') || '';
@@ -544,6 +556,61 @@ function setupInvoice(o) {
     totals.innerHTML = '<span>' + t('inv.subtotal') + ' <b>' + esc(f(sub)) + '</b></span><span>' + t('inv.taxLabel') + ' <b>' + esc(f(tax)) + '</b></span><span>' + t('inv.discountLabel') + ' <b>' + esc(f(disc)) + '</b></span><span class="grand">' + t('inv.total') + ' <b>' + esc(f(total)) + '</b></span>';
   };
   o.root.querySelector('[data-inv-add]').addEventListener('click', () => addRow());
+  const waBtn = o.root.querySelector('[data-inv-wa]');
+  if (waBtn) waBtn.addEventListener('click', () => {
+    const sym = SYM[o.val('invCurrency')] || '';
+    const rows = [...container.querySelectorAll('.invoice-row')].map((r) => ({
+      desc: r.querySelector('[data-i="desc"]').value || '-',
+      qty: +r.querySelector('[data-i="qty"]').value || 0,
+      price: +r.querySelector('[data-i="price"]').value || 0,
+    })).filter((r) => r.qty || r.price);
+    let sub = 0; rows.forEach((r) => { sub += r.qty * r.price; });
+    const tax = sub * ((+o.val('invTax') || 0) / 100);
+    const disc = sub * ((+o.val('invDiscount') || 0) / 100);
+    const total = sub + tax - disc;
+    const W = 760, pad = 30, lineH = 34;
+    const H = 260 + rows.length * lineH + 190;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#111827'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.fillStyle = '#111827'; ctx.textAlign = 'center';
+    ctx.font = '800 30px Inter, "Noto Nastaliq Urdu", "Noto Sans Devanagari", sans-serif';
+    ctx.fillText(o.val('invBusiness') || 'My Shop', W / 2, 60);
+    ctx.font = '500 16px Inter, sans-serif'; ctx.fillStyle = '#475569';
+    if (o.val('invPhone')) ctx.fillText(o.val('invPhone'), W / 2, 84);
+    ctx.fillText((o.val('invDate') || new Date().toISOString().slice(0, 10)), W / 2, 106);
+    ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(pad, 124); ctx.lineTo(W - pad, 124); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.font = '600 16px Inter, sans-serif'; ctx.fillStyle = '#111827';
+    ctx.fillText('Customer: ' + (o.val('invClient') || '-'), pad, 152);
+    let y = 190;
+    ctx.font = '700 15px Inter, sans-serif';
+    ctx.fillText('Item', pad, y); ctx.textAlign = 'right';
+    ctx.fillText('Qty', W - 250, y); ctx.fillText('Rate', W - 140, y); ctx.fillText('Amount', W - pad, y);
+    ctx.textAlign = 'left'; ctx.font = '500 15px Inter, sans-serif';
+    y += 10; ctx.strokeStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+    y += 26;
+    rows.forEach((r) => {
+      ctx.fillStyle = '#111827'; ctx.textAlign = 'left';
+      ctx.fillText(r.desc.length > 34 ? r.desc.slice(0, 33) + '…' : r.desc, pad, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(String(r.qty), W - 250, y); ctx.fillText(sym + ' ' + r.price.toFixed(2), W - 140, y); ctx.fillText(sym + ' ' + (r.qty * r.price).toFixed(2), W - pad, y);
+      y += lineH;
+    });
+    y += 4; ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); y += 30;
+    const line = (label, val, bold) => {
+      ctx.font = (bold ? '800 19px' : '500 16px') + ' Inter, sans-serif'; ctx.fillStyle = bold ? '#111827' : '#475569';
+      ctx.textAlign = 'left'; ctx.fillText(label, W - 320, y);
+      ctx.textAlign = 'right'; ctx.fillText(val, W - pad, y); y += bold ? 36 : 28;
+    };
+    line('Subtotal', sym + ' ' + sub.toFixed(2));
+    if (tax) line('Tax', sym + ' ' + tax.toFixed(2));
+    if (disc) line('Discount', '-' + sym + ' ' + disc.toFixed(2));
+    line('GRAND TOTAL', sym + ' ' + total.toFixed(2), true);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '500 15px Inter, sans-serif';
+    ctx.fillText('Thank you! Please visit again.', W / 2, H - 40);
+    c.toBlob((b) => downloadBlob(b, 'whatsapp-receipt.png'), 'image/png');
+  });
   [o.opt('invTax'), o.opt('invDiscount'), o.opt('invCurrency')].forEach((el) => el.addEventListener('input', calc));
   container.addEventListener('input', calc);
   o.root.querySelector('[data-inv-pdf]').addEventListener('click', async () => {

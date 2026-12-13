@@ -80,6 +80,7 @@
   <script src="tools-more.js" defer></script>
   <script src="tools-wasm.js" defer></script>
   <script src="tools-new.js" defer></script>
+  <script src="tools-form.js" defer></script>
   <script src="ui-premium.js" defer></script>
 </head>
 
@@ -160,7 +161,7 @@
               <span class="feature-pill"><i data-lucide="lock" class="h-3.5 w-3.5"></i><span data-i18n="hero.b1">No sign-up</span></span>
               <span class="feature-pill"><i data-lucide="droplet-off" class="h-3.5 w-3.5"></i><span data-i18n="hero.b2">No watermarks</span></span>
               <span class="feature-pill"><i data-lucide="infinity" class="h-3.5 w-3.5"></i><span data-i18n="hero.b3">Unlimited &amp; free</span></span>
-              <span class="feature-pill accent"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">80+ pro tools</span></span>
+              <span class="feature-pill accent"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="premium.tools70">89+ pro tools</span></span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -313,6 +314,15 @@
         <button class="tab-btn" data-route="typing-test" data-category="text" data-search="typing speed test wpm accuracy sentences"><i data-lucide="keyboard" class="tab-ico"></i><span data-i18n="nav.typing">typing-test</span></button>
         <button class="tab-btn" data-route="notepad" data-category="text" data-search="auto save notepad notes localstorage"><i data-lucide="sticky-note" class="tab-ico"></i><span data-i18n="nav.notepad">notepad</span></button>
         <button class="tab-btn" data-route="list-cleaner" data-category="text" data-search="list cleaner sorter duplicates empty sort numbering"><i data-lucide="list-checks" class="tab-ico"></i><span data-i18n="nav.listCleaner">list-cleaner</span></button>
+        <button class="tab-btn" data-route="exam-photo" data-category="image" data-search="exam photo signature 20kb 50kb passport resize"><i data-lucide="id-card" class="tab-ico"></i><span data-i18n="ep.title">exam-photo</span></button>
+        <button class="tab-btn" data-route="photo-name-date" data-category="image" data-search="photo name date maker strip"><i data-lucide="user-round-check" class="tab-ico"></i><span data-i18n="pnd.title">photo-name-date</span></button>
+        <button class="tab-btn" data-route="biodata-maker" data-category="text" data-search="biodata marriage job resume bio data pdf"><i data-lucide="contact" class="tab-ico"></i><span data-i18n="bd.title">biodata-maker</span></button>
+        <button class="tab-btn" data-route="agreement-generator" data-category="text" data-search="application rent agreement leave bank letter pdf"><i data-lucide="file-signature" class="tab-ico"></i><span data-i18n="ag.title">agreement-generator</span></button>
+        <button class="tab-btn" data-route="land-converter" data-category="text" data-search="bigha katha dhur ropani aana decimal acre land area"><i data-lucide="land-plot" class="tab-ico"></i><span data-i18n="lc.title">land-converter</span></button>
+        <button class="tab-btn" data-route="construction-calc" data-category="text" data-search="construction bricks cement sand steel estimate cost"><i data-lucide="hard-hat" class="tab-ico"></i><span data-i18n="cc.title">construction-calc</span></button>
+        <button class="tab-btn" data-route="gold-calc" data-category="text" data-search="gold price making charge gst tola carat"><i data-lucide="gem" class="tab-ico"></i><span data-i18n="gc.title">gold-calc</span></button>
+        <button class="tab-btn" data-route="reels-safe-zone" data-category="image" data-search="reels shorts safe zone instagram youtube overlay"><i data-lucide="smartphone" class="tab-ico"></i><span data-i18n="rz.title">reels-safe-zone</span></button>
+        <button class="tab-btn" data-route="calendar-converter" data-category="text" data-search="bikram sambat bs hijri islamic nepali date converter"><i data-lucide="calendar-days" class="tab-ico"></i><span data-i18n="cv.title">calendar-converter</span></button>
       </div>
     </nav>
 
@@ -1303,6 +1313,10 @@
             <span class="field-label" data-i18n="age.dob">Date of birth</span>
             <input type="date" class="input" data-opt="dob" dir="ltr" />
           </label>
+          <label class="field" data-show="age">
+            <span class="field-label">As of date (optional)</span>
+            <input type="date" class="input" data-opt="ageAsOf" dir="ltr" />
+          </label>
           <div class="grid grid-cols-2 gap-3" data-show="range" hidden>
             <label class="field"><span class="field-label" data-i18n="age.start">Start date</span><input type="date" class="input" data-opt="startDate" dir="ltr" /></label>
             <label class="field"><span class="field-label" data-i18n="age.end">End date</span><input type="date" class="input" data-opt="endDate" dir="ltr" /></label>
@@ -1315,6 +1329,8 @@
           <div class="stat-card"><span data-i18n="age.weeks">Total weeks</span><strong data-age="weeks">—</strong></div>
           <div class="stat-card"><span data-i18n="age.hours">Total hours</span><strong data-age="hours">—</strong></div>
           <div class="stat-card"><span data-i18n="age.nextBirthday">Days to next birthday</span><strong data-age="next">—</strong></div>
+          <div class="stat-card"><span>Total days lived</span><strong data-age="totalDays">—</strong></div>
+          <div class="stat-card"><span>School admission age</span><strong data-age="admission">—</strong></div>
         </div>
         <div class="stat-grid" data-show="range" hidden>
           <div class="stat-card"><span data-i18n="age.totalDays">Total days</span><strong data-range="days">—</strong></div>
@@ -1605,6 +1621,7 @@
           <label class="field"><span class="field-label" data-i18n="quote.direction">Text direction</span><select class="select" data-opt="qDir"><option value="auto" data-i18n="quote.auto">Auto</option><option value="ltr" data-i18n="quote.ltr">LTR</option><option value="rtl" data-i18n="quote.rtl">RTL</option></select></label>
           <label class="field"><span class="field-label" data-i18n="quote.align">Alignment</span><select class="select" data-opt="qAlign"><option value="left" data-i18n="quote.left">Left</option><option value="center" data-i18n="quote.center">Center</option><option value="right" data-i18n="quote.right">Right</option></select></label>
           <label class="field"><span class="field-label" data-i18n="quote.logo">Logo overlay (optional)</span><input type="file" class="input" data-opt="qLogo" accept="image/*" /></label>
+          <label class="field"><span class="field-label">Background image (optional)</span><input type="file" class="input" data-opt="qBg" accept="image/*" /></label>
           <label class="field"><span class="field-label" data-i18n="mk.color1">Background 1</span><input type="color" class="color-input" data-opt="qC1" value="#111827" /></label>
           <label class="field"><span class="field-label" data-i18n="mk.color2">Background 2</span><input type="color" class="color-input" data-opt="qC2" value="#4f46e5" /></label>
           <label class="field"><span class="field-label" data-i18n="quote.textColor">Text color</span><input type="color" class="color-input" data-opt="qTC" value="#ffffff" /></label>
@@ -1726,6 +1743,7 @@
         <div class="options">
           <label class="field"><span class="field-label" data-i18n="inv.business">Business / freelancer</span><input type="text" class="input" data-opt="invBusiness" placeholder="Your Studio" data-i18n="inv.businessPlaceholder" /></label>
           <label class="field"><span class="field-label" data-i18n="inv.client">Client</span><input type="text" class="input" data-opt="invClient" placeholder="Client Name" data-i18n="inv.clientPlaceholder" /></label>
+          <label class="field"><span class="field-label">Phone</span><input type="text" class="input" data-opt="invPhone" dir="ltr" /></label>
           <label class="field"><span class="field-label" data-i18n="inv.number">Invoice #</span><input type="text" class="input" data-opt="invNumber" value="INV-001" dir="ltr" /></label>
           <label class="field"><span class="field-label" data-i18n="inv.date">Date</span><input type="date" class="input" data-opt="invDate" dir="ltr" /></label>
           <label class="field"><span class="field-label" data-i18n="inv.currency">Currency</span><select class="select" data-opt="invCurrency" dir="ltr"><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="NPR">NPR रू</option><option value="SAR">SAR ﷼</option><option value="AED">AED د.إ</option><option value="EUR">EUR €</option></select></label>
@@ -1739,6 +1757,7 @@
         </div>
         <div class="panel-actions">
           <button class="btn btn-primary" data-inv-pdf><i data-lucide="file-down" class="btn-ico"></i><span data-i18n="inv.download">Download PDF</span></button>
+          <button class="btn btn-ghost" data-inv-wa><i data-lucide="message-circle" class="btn-ico"></i><span>WhatsApp Receipt PNG</span></button>
         </div>
       </section>
 
@@ -1857,7 +1876,9 @@ HELLO again</textarea></label>
         <div class="file-list" data-filelist hidden></div>
         <div class="panel-actions">
           <button class="btn btn-primary" data-process><i data-lucide="sparkles" class="btn-ico"></i><span data-i18n="flt.apply">Apply Filters</span></button>
+          <div class="field"><span class="field-label">Document mode</span><div class="segmented" data-seg="fltPreset"><button class="seg-btn active" data-value="none">None</button><button class="seg-btn" data-value="magic">Magic Clean</button><button class="seg-btn" data-value="bw">B&amp;W Doc</button></div></div>
           <button class="btn btn-ghost" data-flt-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="quote.download">Download PNG</span></button>
+          <button class="btn btn-ghost" data-flt-pdf hidden><i data-lucide="file-down" class="btn-ico"></i><span data-i18n="inv.download">Download PDF</span></button>
           <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
         </div>
         <div class="output" data-output hidden></div>
@@ -2183,8 +2204,9 @@ HELLO again</textarea></label>
         <div class="options">
           <label class="field"><span class="field-label" data-i18n="ps.photoSize">Photo size</span><select class="select" data-opt="psPhoto"><option value="35x45">35 × 45 mm</option><option value="2x2">2 × 2 inch</option></select></label>
           <label class="field"><span class="field-label" data-i18n="ps.paper">Paper</span><select class="select" data-opt="psPaper"><option value="a4">A4</option><option value="4x6">4 × 6 inch</option></select></label>
-          <label class="field"><span class="field-label" data-i18n="ps.count">Copies</span><select class="select" data-opt="psCount"><option value="8">8</option><option value="16">16</option><option value="24">24</option><option value="32">32</option></select></label>
+          <label class="field"><span class="field-label" data-i18n="ps.count">Copies</span><select class="select" data-opt="psCount"><option value="8">8</option><option value="12">12</option><option value="16">16</option><option value="20">20</option><option value="24">24</option><option value="32">32</option><option value="auto" data-i18n="ps.auto">Auto-fill</option></select></label>
           <label class="field"><span class="field-label" data-i18n="ps.guides">Cut guides</span><select class="select" data-opt="psGuide"><option value="on" data-i18n="ps.on">On</option><option value="off" data-i18n="ps.off">Off</option></select></label>
+          <label class="field"><span class="field-label" data-i18n="ps.border">Cutting border</span><select class="select" data-opt="psBorder"><option value="on" data-i18n="ps.on">On</option><option value="off" data-i18n="ps.off">Off</option></select></label>
         </div>
         <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop a portrait</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose portrait" /></label>
         <div class="custom" data-custom><div class="canvas-preview" data-ps-preview hidden><canvas data-ps-canvas></canvas></div></div>
@@ -2304,14 +2326,27 @@ HELLO again</textarea></label>
       <section class="tool-panel" id="panel-emi-calculator" data-tool="emi-calculator" hidden>
         <div class="panel-head"><div class="panel-icon"><i data-lucide="calculator" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="emi.title">EMI Calculator</h2><p class="panel-desc" data-i18n="emi.desc">Monthly EMI, total interest and total payable for any loan — live.</p></div></div>
         <div class="options">
-          <label class="field"><span class="field-label" data-i18n="emi.amount">Loan amount</span><input type="number" class="input" data-opt="emiAmount" value="500000" min="0" dir="ltr" /></label>
-          <label class="field"><span class="field-label" data-i18n="emi.rate">Annual interest (%)</span><input type="number" class="input" data-opt="emiRate" value="8.5" min="0" step="any" dir="ltr" /></label>
-          <label class="field"><span class="field-label" data-i18n="emi.years">Tenure (years)</span><input type="number" class="input" data-opt="emiYears" value="5" min="0" step="any" dir="ltr" /></label>
+          <div class="field"><span class="field-label">Mode</span><div class="segmented" data-seg="emiMode"><button class="seg-btn active" data-value="bank">Bank EMI</button><button class="seg-btn" data-value="saikda">Saikda / Udhar</button></div></div>
+          <div class="emi-group" data-emi-show="bank">
+            <label class="field"><span class="field-label" data-i18n="emi.amount">Loan amount</span><input type="number" class="input" data-opt="emiAmount" value="500000" min="0" dir="ltr" /></label>
+            <label class="field"><span class="field-label" data-i18n="emi.rate">Annual interest (%)</span><input type="number" class="input" data-opt="emiRate" value="8.5" min="0" step="any" dir="ltr" /></label>
+            <label class="field"><span class="field-label" data-i18n="emi.years">Tenure (years)</span><input type="number" class="input" data-opt="emiYears" value="5" min="0" step="any" dir="ltr" /></label>
+          </div>
+          <div class="emi-group" data-emi-show="saikda" hidden>
+            <label class="field"><span class="field-label">Principal (₹)</span><input type="number" class="input" data-opt="skPrincipal" value="100000" min="0" dir="ltr" /></label>
+            <label class="field"><span class="field-label">Monthly rate per ₹100 (%)</span><input type="number" class="input" data-opt="skRate" value="2" min="0" step="any" dir="ltr" /></label>
+            <label class="field"><span class="field-label">Start date</span><input type="date" class="input" data-opt="skStart" dir="ltr" /></label>
+            <label class="field"><span class="field-label">End date</span><input type="date" class="input" data-opt="skEnd" dir="ltr" /></label>
+            <div class="field"><span class="field-label">Interest type</span><div class="segmented" data-seg="skType"><button class="seg-btn active" data-value="simple">Simple</button><button class="seg-btn" data-value="compound">Compound</button></div></div>
+          </div>
         </div>
         <div class="stat-grid">
           <div class="stat-card"><span data-i18n="emi.monthly">Monthly EMI</span><strong data-emi="monthly">—</strong></div>
           <div class="stat-card"><span data-i18n="emi.interest">Total interest</span><strong data-emi="interest">—</strong></div>
           <div class="stat-card"><span data-i18n="emi.total">Total payable</span><strong data-emi="total">—</strong></div>
+          <div class="stat-card"><span>Duration</span><strong data-sk="duration">—</strong></div>
+          <div class="stat-card"><span>Interest</span><strong data-sk="interest">—</strong></div>
+          <div class="stat-card"><span>Total to pay</span><strong data-sk="total">—</strong></div>
         </div>
       </section>
 
@@ -2367,6 +2402,7 @@ HELLO again</textarea></label>
         <div class="options">
           <label class="field"><span class="field-label" data-i18n="dp.color">Border color</span><input type="color" class="color-input" data-opt="dpColor" value="#4f46e5" /></label>
           <label class="field"><span class="field-label"><span data-i18n="dp.width">Border thickness</span> <b data-val="dpWidth">10</b></span><input type="range" class="range" data-opt="dpWidth" min="0" max="48" value="10" /></label>
+          <div class="field"><span class="field-label" data-i18n="dp.fit">Photo fit</span><div class="segmented" data-seg="dpFit"><button class="seg-btn active" data-value="cover">Crop</button><button class="seg-btn" data-value="blur">Fit + blur</button><button class="seg-btn" data-value="solid">Fit + solid</button><button class="seg-btn" data-value="gradient">Fit + gradient</button></div></div>
         </div>
         <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop a photo</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose photo" /></label>
         <div class="custom" data-custom><div class="canvas-preview checker" data-dp-preview hidden><canvas data-dp-canvas width="512" height="512"></canvas></div></div>
@@ -2467,6 +2503,193 @@ HELLO again</textarea></label>
         <div class="panel-actions">
           <button class="btn btn-ghost" data-lc-copy><i data-lucide="copy" class="btn-ico"></i><span data-i18n="lc.copy">Copy Result</span></button>
           <button class="btn btn-quiet" data-lc-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+      </section>
+
+      <!-- 81. EXAM PHOTO & SIGNATURE RESIZER -->
+      <section class="tool-panel" id="panel-exam-photo" data-tool="exam-photo" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="id-card" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ep.title">Exam Photo &amp; Signature Resizer</h2><p class="panel-desc" data-i18n="ep.desc">Exact KB photo and signature for any exam form.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="ep.preset">Preset</span><div class="segmented" data-seg="epPreset"><button class="seg-btn active" data-value="passport">Passport 3.5×4.5</button><button class="seg-btn" data-value="govt">Govt 50KB</button><button class="seg-btn" data-value="signature">Signature 20KB</button><button class="seg-btn" data-value="custom">Custom</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="ep.targetKb">Target size (KB)</span><input type="number" class="input" data-opt="epTargetKb" value="50" min="5" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="ep.width">Width (px)</span><input type="number" class="input" data-opt="epWidth" value="413" min="20" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="ep.height">Height (px)</span><input type="number" class="input" data-opt="epHeight" value="531" min="20" dir="ltr" /></label>
+        </div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop a photo</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose photo" /></label>
+        <div class="custom" data-custom><div class="canvas-preview" data-ep-preview hidden><canvas data-ep-canvas></canvas></div></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="ep.before">Before</span><strong data-ep="before" dir="ltr">—</strong></div>
+          <div class="stat-card"><span data-i18n="ep.after">After</span><strong data-ep="after" dir="ltr">—</strong></div>
+        </div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="id-card" class="btn-ico"></i><span data-i18n="ep.generate">Resize Photo</span></button>
+          <button class="btn btn-ghost" data-ep-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="common.download">Download</span></button>
+          <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 82. PHOTO + NAME & DATE MAKER -->
+      <section class="tool-panel" id="panel-photo-name-date" data-tool="photo-name-date" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="user-round-check" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="pnd.title">Photo + Name &amp; Date Maker</h2><p class="panel-desc" data-i18n="pnd.desc">Add a crisp white strip with name and date under any photo.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="pnd.name">Name</span><input type="text" class="input" data-opt="pndName" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="pnd.date">Date of photo</span><input type="date" class="input" data-opt="pndDate" dir="ltr" /></label>
+          <label class="field"><span class="field-label"><span data-i18n="pnd.size">Font size</span> <b data-val="pndSize">40</b></span><input type="range" class="range" data-opt="pndSize" min="14" max="90" value="40" /></label>
+        </div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop a photo</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose photo" /></label>
+        <div class="custom" data-custom><div class="canvas-preview" data-pnd-preview hidden><canvas data-pnd-canvas></canvas></div></div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="user-round-check" class="btn-ico"></i><span data-i18n="pnd.generate">Make Photo</span></button>
+          <button class="btn btn-ghost" data-pnd-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="common.download">Download</span></button>
+          <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 83. BIODATA MAKER -->
+      <section class="tool-panel" id="panel-biodata-maker" data-tool="biodata-maker" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="contact" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="bd.title">Biodata Maker</h2><p class="panel-desc" data-i18n="bd.desc">Marriage or job biodata with live preview and PDF download.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="bd.type">Type</span><div class="segmented" data-seg="bdType"><button class="seg-btn active" data-value="marriage" data-i18n="bd.marriage">Marriage</button><button class="seg-btn" data-value="job" data-i18n="bd.job">Job</button></div></div>
+          <div class="field"><span class="field-label" data-i18n="bd.template">Template</span><div class="segmented" data-seg="bdTemplate"><button class="seg-btn active" data-value="classic">Classic</button><button class="seg-btn" data-value="royal">Royal</button><button class="seg-btn" data-value="minimal">Minimal</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="bd.name">Full name</span><input type="text" class="input" data-opt="bdName" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.dob">Date of birth</span><input type="date" class="input" data-opt="bdDob" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.height">Height</span><input type="text" class="input" data-opt="bdHeight" dir="auto" placeholder="5 ft 6 in" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.edu">Education</span><input type="text" class="input" data-opt="bdEdu" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.work">Occupation</span><input type="text" class="input" data-opt="bdWork" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.family">Family</span><input type="text" class="input" data-opt="bdFamily" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.contact">Contact</span><input type="text" class="input" data-opt="bdContact" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="bd.photo">Photo (optional)</span><input type="file" accept="image/*" class="input" data-bd-photoinput /></label>
+        </div>
+        <div class="custom" data-custom><div class="canvas-preview" data-bd-preview hidden><canvas data-bd-canvas></canvas></div></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="file-text" class="btn-ico"></i><span data-i18n="common.preview">Preview</span></button>
+          <button class="btn btn-ghost" data-bd-pdf hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="bd.pdf">Download PDF</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 84. APPLICATION & RENT AGREEMENT -->
+      <section class="tool-panel" id="panel-agreement-generator" data-tool="agreement-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file-signature" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ag.title">Application &amp; Rent Agreement</h2><p class="panel-desc" data-i18n="ag.desc">Ready templates in English, Hindi and Urdu with PDF.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="ag.template">Template</span><div class="segmented" data-seg="agTemplate"><button class="seg-btn active" data-value="leave" data-i18n="ag.leave">Leave Application</button><button class="seg-btn" data-value="bank" data-i18n="ag.bank">Bank Application</button><button class="seg-btn" data-value="rent" data-i18n="ag.rent">Rent Agreement</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="ag.lang">Language</span><select class="input" data-opt="agLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select></label>
+          <label class="field"><span class="field-label" data-i18n="ag.name">Name</span><input type="text" class="input" data-opt="agName" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.to">To</span><input type="text" class="input" data-opt="agTo" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.subject">Subject</span><input type="text" class="input" data-opt="agSubject" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.body">Details</span><textarea class="input code-area" data-opt="agBody" rows="4" dir="auto"></textarea></label>
+          <label class="field"><span class="field-label" data-i18n="ag.date">Date</span><input type="date" class="input" data-opt="agDate" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.place">Place</span><input type="text" class="input" data-opt="agPlace" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.rentAmount">Monthly rent</span><input type="text" class="input" data-opt="agRent" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.landlord">Landlord</span><input type="text" class="input" data-opt="agLandlord" dir="auto" /></label>
+          <label class="field"><span class="field-label" data-i18n="ag.tenant">Tenant</span><input type="text" class="input" data-opt="agTenant" dir="auto" /></label>
+        </div>
+        <div class="custom" data-custom><pre class="paper-preview" data-ag-preview dir="ltr"></pre></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="eye" class="btn-ico"></i><span data-i18n="common.preview">Preview</span></button>
+          <button class="btn btn-ghost" data-ag-pdf><i data-lucide="download" class="btn-ico"></i><span data-i18n="ag.pdf">Download PDF</span></button>
+          <button class="btn btn-quiet" data-ag-print><i data-lucide="printer" class="btn-ico"></i><span data-i18n="ag.print">Print / Open PDF</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 85. LAND AREA CONVERTER -->
+      <section class="tool-panel" id="panel-land-converter" data-tool="land-converter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="land-plot" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="la.title">Local Land Area Converter</h2><p class="panel-desc" data-i18n="la.desc">Bigha, Katha, Dhur, Ropani, Aana, decimal, sqft, acre and more.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="la.region">Region</span><div class="segmented" data-seg="lcRegion"><button class="seg-btn active" data-value="bihar">Bihar / UP</button><button class="seg-btn" data-value="terai">Nepal Terai</button><button class="seg-btn" data-value="pahad">Nepal Pahad</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="la.value">Value</span><input type="number" class="input" data-opt="lcValue" value="1" min="0" step="any" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="la.from">From</span><select class="input" data-opt="lcFrom"></select></label>
+          <label class="field"><span class="field-label" data-i18n="la.to">To</span><select class="input" data-opt="lcTo"></select></label>
+        </div>
+        <div class="stat-grid"><div class="stat-card"><span>Result</span><strong data-lc-result dir="ltr">0</strong></div></div>
+        <div class="card"><div class="hlist" data-lc-table></div></div>
+      </section>
+      <!-- 86. CONSTRUCTION MATERIAL CALCULATOR -->
+      <section class="tool-panel" id="panel-construction-calc" data-tool="construction-calc" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="hard-hat" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="cn.title">Construction Material Calculator</h2><p class="panel-desc" data-i18n="cn.desc">Estimate bricks, cement, sand, aggregate and steel with a budget.</p></div></div>
+        <div class="options">
+          <label class="field"><span class="field-label" data-i18n="cn.length">Length (ft)</span><input type="number" class="input" data-opt="ccLength" value="20" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="cn.width">Width (ft)</span><input type="number" class="input" data-opt="ccWidth" value="15" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="cn.height">Wall height (ft)</span><input type="number" class="input" data-opt="ccHeight" value="10" min="0" dir="ltr" /></label>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="cn.bricks">Bricks</span><strong data-cc="bricks">0</strong></div>
+          <div class="stat-card"><span data-i18n="cn.cement">Cement bags</span><strong data-cc="cement">0</strong></div>
+          <div class="stat-card"><span data-i18n="cn.sand">Sand (CFT)</span><strong data-cc="sand">0</strong></div>
+          <div class="stat-card"><span data-i18n="cn.agg">Aggregate (CFT)</span><strong data-cc="agg">0</strong></div>
+          <div class="stat-card"><span data-i18n="cn.steel">Steel (kg)</span><strong data-cc="steel">0</strong></div>
+          <div class="stat-card"><span data-i18n="cn.budget">Budget estimator</span><strong data-cc="cost">₹ 0</strong></div>
+        </div>
+        <div class="options">
+          <label class="field"><span class="field-label">Brick ₹</span><input type="number" class="input" data-opt="ccRateBrick" value="8" dir="ltr" /></label>
+          <label class="field"><span class="field-label">Cement ₹</span><input type="number" class="input" data-opt="ccRateCement" value="420" dir="ltr" /></label>
+          <label class="field"><span class="field-label">Sand ₹</span><input type="number" class="input" data-opt="ccRateSand" value="55" dir="ltr" /></label>
+          <label class="field"><span class="field-label">Aggregate ₹</span><input type="number" class="input" data-opt="ccRateAgg" value="65" dir="ltr" /></label>
+          <label class="field"><span class="field-label">Steel ₹</span><input type="number" class="input" data-opt="ccRateSteel" value="75" dir="ltr" /></label>
+        </div>
+      </section>
+
+      <!-- 87. GOLD PRICE & MAKING CHARGE -->
+      <section class="tool-panel" id="panel-gold-calc" data-tool="gold-calc" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="gem" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="gc.title">Gold Price &amp; Making Charge</h2><p class="panel-desc" data-i18n="gc.desc">Itemized final price with purity, making charge and GST.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="gc.purity">Purity</span><div class="segmented" data-seg="gcPurity"><button class="seg-btn" data-value="24">24K</button><button class="seg-btn active" data-value="22">22K</button><button class="seg-btn" data-value="18">18K</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="gc.rate">Gold rate</span><input type="number" class="input" data-opt="gcRate" value="6500" min="0" dir="ltr" /></label>
+          <label class="field"><span class="field-label">&nbsp;</span><select class="input" data-opt="gcRateUnit"><option value="10g" data-i18n="gc.per10g">per 10g</option><option value="tola" data-i18n="gc.perTola">per Tola</option></select></label>
+          <label class="field"><span class="field-label" data-i18n="gc.weight">Weight</span><input type="number" class="input" data-opt="gcWeight" value="10" min="0" step="any" dir="ltr" /></label>
+          <label class="field"><span class="field-label">&nbsp;</span><select class="input" data-opt="gcWeightUnit"><option value="g" data-i18n="gc.gram">gram</option><option value="tola" data-i18n="gc.tola">tola</option></select></label>
+          <div class="field"><span class="field-label" data-i18n="gc.makingType">Charge type</span><div class="segmented" data-seg="gcMakingType"><button class="seg-btn active" data-value="percent" data-i18n="gc.percent">% of gold</button><button class="seg-btn" data-value="flat" data-i18n="gc.flat">Flat</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="gc.making">Making charge</span><input type="number" class="input" data-opt="gcMaking" value="12" min="0" step="any" dir="ltr" /></label>
+          <label class="field"><span class="field-label" data-i18n="gc.gst">GST / Tax (%)</span><input type="number" class="input" data-opt="gcGst" value="3" min="0" step="any" dir="ltr" /></label>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="gc.goldValue">Gold value</span><strong data-gc="goldValue" dir="ltr">₹ 0</strong></div>
+          <div class="stat-card"><span data-i18n="gc.makingValue">Making</span><strong data-gc="makingValue" dir="ltr">₹ 0</strong></div>
+          <div class="stat-card"><span data-i18n="gc.taxValue">GST</span><strong data-gc="taxValue" dir="ltr">₹ 0</strong></div>
+          <div class="stat-card"><span data-i18n="gc.total">Final price</span><strong data-gc="total" dir="ltr">₹ 0</strong></div>
+        </div>
+      </section>
+
+      <!-- 88. REELS / SHORTS SAFE-ZONE CHECKER -->
+      <section class="tool-panel" id="panel-reels-safe-zone" data-tool="reels-safe-zone" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="smartphone" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="rz.title">Reels / Shorts Safe-Zone Checker</h2><p class="panel-desc" data-i18n="rz.desc">See where Instagram Reels and YouTube Shorts UI hides your text.</p></div></div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="rz.platform">Platform</span><div class="segmented" data-seg="rzPlatform"><button class="seg-btn active" data-value="reels" data-i18n="rz.reels">Reels</button><button class="seg-btn" data-value="shorts" data-i18n="rz.shorts">Shorts</button></div></div>
+        </div>
+        <label class="dropzone" data-dropzone><i data-lucide="image" class="dz-ico"></i><p class="dz-title" data-i18n="common.dropTitle">Drop an image</p><p class="dz-sub" data-i18n="common.dropSub">or click to browse</p><input type="file" accept="image/*" class="dz-input" aria-label="Choose image" /></label>
+        <div class="custom" data-custom><div class="canvas-preview" data-rz-preview hidden><canvas data-rz-canvas></canvas></div></div>
+        <div class="file-list" data-filelist hidden></div>
+        <div class="panel-actions">
+          <button class="btn btn-primary" data-process><i data-lucide="smartphone" class="btn-ico"></i><span data-i18n="rz.generate">Check Safe Zones</span></button>
+          <button class="btn btn-ghost" data-rz-dl hidden><i data-lucide="download" class="btn-ico"></i><span data-i18n="common.download">Download</span></button>
+          <button class="btn btn-quiet" data-clear><i data-lucide="trash-2" class="btn-ico"></i><span data-i18n="common.clear">Clear</span></button>
+        </div>
+        <div class="output" data-output hidden></div>
+      </section>
+
+      <!-- 89. AD / BS / HIJRI DATE CONVERTER -->
+      <section class="tool-panel" id="panel-calendar-converter" data-tool="calendar-converter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="calendar-days" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="cv.title">AD / BS / Hijri Date Converter</h2><p class="panel-desc" data-i18n="cv.desc">Convert between Gregorian, Nepali Bikram Sambat and Islamic Hijri.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span data-i18n="cv.today">Today</span><strong data-cv="todayAd" dir="ltr">—</strong></div>
+          <div class="stat-card"><span>BS</span><strong data-cv="todayBs" dir="ltr">—</strong></div>
+          <div class="stat-card"><span>Hijri</span><strong data-cv="todayHijri" dir="ltr">—</strong></div>
+        </div>
+        <div class="options">
+          <div class="field"><span class="field-label" data-i18n="cv.convert">Convert date</span><div class="segmented" data-seg="cvMode"><button class="seg-btn active" data-value="ad">AD → BS/Hijri</button><button class="seg-btn" data-value="bs">BS → AD/Hijri</button><button class="seg-btn" data-value="hijri">Hijri → AD/BS</button></div></div>
+          <label class="field"><span class="field-label" data-i18n="cv.ad">AD (Gregorian)</span><input type="date" class="input" data-opt="cvAdDate" dir="ltr" /></label>
+          <div class="field"><span class="field-label">BS</span><div class="inline-inputs"><input type="number" class="input" data-opt="cvBsYear" placeholder="Year" value="2082" /><input type="number" class="input" data-opt="cvBsMonth" placeholder="Month" value="1" min="1" max="12" /><input type="number" class="input" data-opt="cvBsDay" placeholder="Day" value="1" min="1" max="32" /></div></div>
+          <div class="field"><span class="field-label">Hijri</span><div class="inline-inputs"><input type="number" class="input" data-opt="cvHYear" placeholder="Year" value="1447" /><input type="number" class="input" data-opt="cvHMonth" placeholder="Month" value="1" min="1" max="12" /><input type="number" class="input" data-opt="cvHDay" placeholder="Day" value="1" min="1" max="30" /></div></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>AD</span><strong data-cv="adOut" dir="ltr">—</strong></div>
+          <div class="stat-card"><span>BS</span><strong data-cv="bsOut" dir="ltr">—</strong></div>
+          <div class="stat-card"><span>Hijri</span><strong data-cv="hijriOut" dir="ltr">—</strong></div>
         </div>
       </section>
 

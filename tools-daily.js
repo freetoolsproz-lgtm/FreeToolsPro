@@ -367,7 +367,9 @@ function setupAgeDate(o) {
   const calc = () => {
     if (o.segValue('ageMode') === 'age') {
       const v = o.val('dob'); if (!v) return;
-      const dob = new Date(v + 'T00:00:00'), now = new Date();
+      const dob = new Date(v + 'T00:00:00');
+      const asOf = o.val('ageAsOf') ? new Date(o.val('ageAsOf') + 'T00:00:00') : new Date();
+      const now = asOf;
       if (isNaN(dob) || dob > now) return;
       const { y, m, dd } = dExactDiff(dob, now);
       const ms = now - dob;
@@ -377,6 +379,8 @@ function setupAgeDate(o) {
       dSet(o, 'age="weeks"', String(Math.floor(ms / 604800000)));
       dSet(o, 'age="hours"', String(Math.floor(ms / 3600000)));
       dSet(o, 'age="next"', String(Math.ceil((bday - now) / 86400000)));
+      dSet(o, 'age="totalDays"', String(Math.floor(ms / 86400000)));
+      dSet(o, 'age="admission"', y >= 6 ? 'Class 1 ready (6+)' : y >= 3 ? 'Nursery ready (3+)' : 'Below 3 years');
     } else {
       const s = o.val('startDate'), e = o.val('endDate'); if (!s || !e) return;
       const a = new Date(s + 'T00:00:00'), b = new Date(e + 'T00:00:00');
@@ -387,7 +391,7 @@ function setupAgeDate(o) {
       dSet(o, 'range="months"', String(y * 12 + m + ' + ' + dd + ' ' + t('age.daysShort')));
     }
   };
-  [o.opt('dob'), o.opt('startDate'), o.opt('endDate')].forEach((el) => el.addEventListener('input', calc));
+  [o.opt('dob'), o.opt('ageAsOf'), o.opt('startDate'), o.opt('endDate')].forEach((el) => el.addEventListener('input', calc));
   o.root.querySelectorAll('[data-seg="ageMode"] .seg-btn').forEach((b) => b.addEventListener('click', calc));
   calc();
 }

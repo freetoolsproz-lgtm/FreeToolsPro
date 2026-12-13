@@ -445,8 +445,12 @@ async function setupPassport(o) {
     const c = o.root.querySelector('[data-ps-canvas]'); c.width = paper[0]; c.height = paper[1];
     const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
     const pw = o.val('psPhoto') === '35x45' ? 413 : 600, ph = o.val('psPhoto') === '35x45' ? 531 : 600;
-    const n = +o.val('psCount') || 8, cols = Math.ceil(Math.sqrt(n * paper[0] / paper[1])), rows = Math.ceil(n / cols);
     const gap = 16;
+    let n = +o.val('psCount') || 8;
+    let cols = Math.max(1, Math.floor((paper[0] - gap) / (pw + gap)));
+    let rows = Math.max(1, Math.floor((paper[1] - gap) / (ph + gap)));
+    if (o.val('psCount') === 'auto') n = cols * rows;
+    else { cols = Math.ceil(Math.sqrt(n * paper[0] / paper[1])); rows = Math.ceil(n / cols); }
     const totalW = cols * pw + (cols - 1) * gap, totalH = rows * ph + (rows - 1) * gap;
     const ox = (c.width - totalW) / 2, oy = (c.height - totalH) / 2;
     for (let i = 0; i < n; i++) {
@@ -454,6 +458,7 @@ async function setupPassport(o) {
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, pw, ph); ctx.clip();
       drawCover(ctx, img, x, y, pw, ph); ctx.restore();
       if (o.val('psGuide') === 'on') { ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.strokeRect(x, y, pw, ph); ctx.setLineDash([]); }
+      if (o.val('psBorder') === 'on') { ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, pw - 1, ph - 1); }
     }
     o.root.querySelector('[data-ps-preview]').hidden = false;
     o.root.querySelector('[data-ps-pdf]').hidden = false; o.root.querySelector('[data-ps-jpg]').hidden = false;
@@ -461,7 +466,7 @@ async function setupPassport(o) {
   const baseClear = o.clear.bind(o);
   o.clear = function () { img = null; baseClear(); };
   o.process = async () => { await render(); return []; };
-  o.root.querySelectorAll('[data-opt="psPhoto"],[data-opt="psPaper"],[data-opt="psCount"],[data-opt="psGuide"]').forEach((el) => el.addEventListener('input', render));
+  o.root.querySelectorAll('[data-opt="psPhoto"],[data-opt="psPaper"],[data-opt="psCount"],[data-opt="psGuide"],[data-opt="psBorder"]').forEach((el) => el.addEventListener('input', render));
   o.root.querySelector('[data-ps-jpg]').addEventListener('click', () => downloadBlob(exDataUrlToBlob(o.root.querySelector('[data-ps-canvas]').toDataURL('image/jpeg', 0.95)), 'passport-sheet.jpg'));
   o.root.querySelector('[data-ps-pdf]').addEventListener('click', async () => {
     const canvas = o.root.querySelector('[data-ps-canvas]');

@@ -996,6 +996,8 @@ const ROUTES = [
   'video-compress', 'audio-cut', 'resume', 'bulk-codes', 'schema-gen',
   'emi-calculator', 'gst-calculator', 'sip-calculator', 'whatsapp-direct',
   'circle-dp', 'meme-generator', 'color-picker', 'typing-test', 'notepad', 'list-cleaner',
+  'exam-photo', 'photo-name-date', 'biodata-maker', 'agreement-generator', 'land-converter',
+  'construction-calc', 'gold-calc', 'reels-safe-zone', 'calendar-converter',
 ];
 const tools = [];
 
@@ -1083,6 +1085,8 @@ const TOOL_SUB_KEYS = {
   'video-compress': 'vc.desc', 'audio-cut': 'ac.desc', resume: 'rs.desc', 'bulk-codes': 'bc.desc', 'schema-gen': 'sg.desc',
   'emi-calculator': 'emi.desc', 'gst-calculator': 'gst.desc', 'sip-calculator': 'sip.desc', 'whatsapp-direct': 'wa.desc',
   'circle-dp': 'dp.desc', 'meme-generator': 'meme.desc', 'color-picker': 'cp.desc', 'typing-test': 'tt.desc', notepad: 'np.desc', 'list-cleaner': 'lc.desc',
+  'exam-photo': 'ep.desc', 'photo-name-date': 'pnd.desc', 'biodata-maker': 'bd.desc', 'agreement-generator': 'ag.desc',
+  'land-converter': 'la.desc', 'construction-calc': 'cn.desc', 'gold-calc': 'gc.desc', 'reels-safe-zone': 'rz.desc', 'calendar-converter': 'cv.desc',
 };
 const CARD_TONES = { image: 0, pdf: 1, text: 2, daily: 3, dev: 4 };
 
@@ -1668,6 +1672,7 @@ async function init() {
   if (typeof initMoreTools === 'function') initMoreTools();
   if (typeof initWasmTools === 'function') initWasmTools();
   if (typeof initNewTools === 'function') initNewTools();
+  if (typeof initFormTools === 'function') initFormTools();
   if (typeof initPremiumUI === 'function') initPremiumUI();
   if (typeof initToolLibrary === 'function') initToolLibrary();
 

@@ -8,7 +8,7 @@
 const PREMIUM_I18N = {
   en: {
     'premium.navTools': 'Tools', 'premium.navHow': 'How it works', 'premium.navFaq': 'FAQ',
-    'premium.tools70': '80+ pro tools', 'premium.private': '100% private',
+    'premium.tools70': '89+ pro tools', 'premium.private': '100% private',
     'premium.popularSearches': 'Popular:', 'premium.qCompress': 'compress', 'premium.qPdf': 'pdf',
     'premium.qQr': 'qr', 'premium.qOcr': 'ocr', 'premium.qInvoice': 'invoice',
     'premium.sortDefault': 'Featured', 'premium.sortAz': 'Name A–Z', 'premium.sortZa': 'Name Z–A', 'premium.sortCat': 'By category',
@@ -36,7 +36,7 @@ const PREMIUM_I18N = {
   },
   ur: {
     'premium.navTools': 'ٹولز', 'premium.navHow': 'کیسے کام کرتا ہے', 'premium.navFaq': 'سوالات',
-    'premium.tools70': '80+ پیشہ ور ٹولز', 'premium.private': '100% نجی',
+    'premium.tools70': '89+ پیشہ ور ٹولز', 'premium.private': '100% نجی',
     'premium.popularSearches': 'مشہور:', 'premium.qCompress': 'کمپریس', 'premium.qPdf': 'پی ڈی ایف',
     'premium.qQr': 'کیو آر', 'premium.qOcr': 'او سی آر', 'premium.qInvoice': 'انوائس',
     'premium.sortDefault': 'نمایاں', 'premium.sortAz': 'نام A–Z', 'premium.sortZa': 'نام Z–A', 'premium.sortCat': 'قسم کے مطابق',
@@ -64,7 +64,7 @@ const PREMIUM_I18N = {
   },
   ar: {
     'premium.navTools': 'الأدوات', 'premium.navHow': 'كيف يعمل', 'premium.navFaq': 'الأسئلة',
-    'premium.tools70': 'أكثر من 80 أداة', 'premium.private': 'خاصة 100%',
+    'premium.tools70': 'أكثر من 89 أداة', 'premium.private': 'خاصة 100%',
     'premium.popularSearches': 'الأكثر بحثاً:', 'premium.qCompress': 'ضغط', 'premium.qPdf': 'pdf',
     'premium.qQr': 'qr', 'premium.qOcr': 'ocr', 'premium.qInvoice': 'فاتورة',
     'premium.sortDefault': 'مميزة', 'premium.sortAz': 'الاسم أ–ي', 'premium.sortZa': 'الاسم ي–أ', 'premium.sortCat': 'حسب الفئة',
@@ -92,7 +92,7 @@ const PREMIUM_I18N = {
   },
   hi: {
     'premium.navTools': 'टूल्स', 'premium.navHow': 'यह कैसे काम करता है', 'premium.navFaq': 'प्रश्न',
-    'premium.tools70': '80+ प्रो टूल्स', 'premium.private': '100% निजी',
+    'premium.tools70': '89+ प्रो टूल्स', 'premium.private': '100% निजी',
     'premium.popularSearches': 'लोकप्रिय:', 'premium.qCompress': 'compress', 'premium.qPdf': 'pdf',
     'premium.qQr': 'qr', 'premium.qOcr': 'ocr', 'premium.qInvoice': 'invoice',
     'premium.sortDefault': 'विशेष', 'premium.sortAz': 'नाम A–Z', 'premium.sortZa': 'नाम Z–A', 'premium.sortCat': 'श्रेणी अनुसार',
