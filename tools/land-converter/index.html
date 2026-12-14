@@ -16,12 +16,12 @@
   <!-- ===================== SEO ===================== -->
   <title>Free Online land-converter - Free Everyday Browser Tools | Free Tools Pro</title>
   <meta name="description" content="land-converter online for free. Bigha, Katha, Dhur, Ropani, Aana, decimal, sqft, acre and more. 100% browser-based: private, fast and works on mobile." />
-  <link rel="canonical" href="https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/land-converter/" />
+  <link rel="canonical" href="https://freetoolspro.app/tools/land-converter/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FreeToolsPro" />
   <meta property="og:title" content="land-converter - Free Online Tool" />
   <meta property="og:description" content="land-converter online for free. Bigha, Katha, Dhur, Ropani, Aana, decimal, sqft, acre and more. 100% browser-based: private, fast and works on mobile." />
-  <meta property="og:url" content="https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/land-converter/" />
+  <meta property="og:url" content="https://freetoolspro.app/tools/land-converter/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="land-converter - Free Online Tool" />
   <meta name="twitter:description" content="land-converter online for free. Bigha, Katha, Dhur, Ropani, Aana, decimal, sqft, acre and more. 100% browser-based: private, fast and works on mobile." />
@@ -212,12 +212,14 @@
     <!-- ==================== SEARCH + CATEGORY FILTER ================== -->
     <div class="tool-finder mx-auto max-w-7xl px-4 pt-5 sm:px-6">
       <div class="finder-row">
-        <label class="search-box">
-          <i data-lucide="search" class="search-ico"></i>
-          <input type="search" id="tool-search" class="search-input" data-i18n="find.searchPlaceholder" placeholder="Search tools: compress, PDF, QR, OCR..." autocomplete="off" />
-          <button type="button" class="palette-trigger" data-palette-open title="Ctrl+K"><i data-lucide="command"></i><span>⌘K</span></button>
-          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search"><i data-lucide="x"></i></button>
-        </label>
+        <div class="tool-search-wrap" id="tool-search-wrap">
+          <label class="search-box">
+            <input type="search" id="tool-search" class="search-input" data-i18n="find.searchAll" placeholder="Search all tools" autocomplete="off" aria-expanded="false" aria-controls="tool-search-dd" />
+            <button type="button" class="palette-trigger" data-palette-open title="Ctrl+K"><i data-lucide="command"></i><span>⌘K</span></button>
+            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search"><i data-lucide="x"></i></button>
+            <i data-lucide="search" class="search-ico"></i>
+          </label>
+        </div>
         <div class="category-pills" id="category-pills" role="group" aria-label="Tool categories">
           <button class="cat-pill active" data-cat="all" data-i18n-sub="find.allSub"><span class="cat-ico"><i data-lucide="layout-grid"></i></span><span class="cat-text"><strong data-i18n="find.all"></strong><small data-i18n="find.allSub"></small></span><span class="cat-count" data-cat-count="all"></span></button>
           <button class="cat-pill" data-cat="image" data-i18n-sub="find.imageToolsSub"><span class="cat-ico"><i data-lucide="image"></i></span><span class="cat-text"><strong data-i18n="find.imageTools"></strong><small data-i18n="find.imageToolsSub"></small></span><span class="cat-count" data-cat-count="image"></span></button>
@@ -3318,7 +3320,7 @@ line two</textarea></label>
     {
       "@type": "WebApplication",
       "name": "land-converter",
-      "url": "https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/land-converter/",
+      "url": "https://freetoolspro.app/tools/land-converter/",
       "description": "land-converter online for free. Bigha, Katha, Dhur, Ropani, Aana, decimal, sqft, acre and more. 100% browser-based: private, fast and works on mobile.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",

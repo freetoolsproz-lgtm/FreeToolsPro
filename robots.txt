@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /admin/
 
-Sitemap: https://freetoolsproz-lgtm.github.io/FreeToolsPro/sitemap.xml
+Sitemap: https://freetoolspro.app/sitemap.xml

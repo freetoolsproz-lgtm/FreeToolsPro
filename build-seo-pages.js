@@ -13,10 +13,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const BASE_URL = 'https://freetoolsproz-lgtm.github.io/FreeToolsPro';
+const BASE_URL = 'https://freetoolspro.app';
 const ROOT = __dirname;
 const LANGS = ['en', 'hi', 'ur', 'ar'];
-const CATS = ['image', 'pdf', 'text', 'daily', 'dev'];
 const CAT_LABEL = {
   image: 'Image Tools', pdf: 'PDF Tools', text: 'Text & Calculators',
   daily: 'Daily Utilities', dev: 'Developer Tools',
@@ -230,7 +229,6 @@ add(BASE_URL + '/', 'daily', '1.0');
 for (const t of TOOLS) add(BASE_URL + '/tools/' + t.slug + '/', 'weekly', '0.8');
 for (const lang of LANGS) {
   add(BASE_URL + '/' + lang + '/', 'weekly', '0.7');
-  for (const cat of CATS) add(BASE_URL + '/' + lang + '/' + cat + '/', 'weekly', '0.6');
   for (const t of TOOLS) add(BASE_URL + '/' + lang + '/' + t.slug + '/', 'weekly', '0.6');
 }
 for (const name of ['privacy', 'about', 'contact', 'terms']) add(BASE_URL + '/' + name + '/', 'monthly', '0.3');

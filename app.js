@@ -2394,7 +2394,7 @@ async function init() {
       const md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', niceName + ' \u2014 free, private, browser-based tool on FreeToolsPro. No upload, works on mobile and desktop.');
       const canon = document.querySelector('link[rel="canonical"]');
-      if (canon) canon.setAttribute('href', 'https://freetoolsproz-lgtm.github.io/FreeToolsPro/tool.html?t=' + encodeURIComponent(toolParam));
+      if (canon) canon.setAttribute('href', 'https://freetoolspro.app/tool.html?t=' + encodeURIComponent(toolParam));
     }
   } catch (e) { /* no URLSearchParams */ }
   if (typeof initPremiumUI === 'function') initPremiumUI();
