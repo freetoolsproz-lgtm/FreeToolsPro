@@ -210,6 +210,11 @@ function buildPage(t) {
   <meta name="twitter:description" content="${esc(desc)}" />`;
   html = html.replace(/(<meta name="description"[^>]*>)/, '$1' + social);
 
+  // AdSense verification placeholder (commented) in <head>.
+  if (!html.includes('googlesyndication')) {
+    html = html.replace('</head>', '  <!-- Google AdSense: replace pub-XXXXXXXXXXXXXXXX and uncomment.\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>\n  -->\n</head>');
+  }
+
   // body marker: open that tool immediately
   html = html.replace('<body class="min-h-screen antialiased selection:bg-indigo-500/30">',
     '<body data-tool-page="' + t.slug + '" data-view="tool" class="min-h-screen antialiased selection:bg-indigo-500/30">');
@@ -270,11 +275,7 @@ const urls = [];
 const add = (loc, freq, pri) => urls.push({ loc, freq, pri });
 add(BASE_URL + '/', 'daily', '1.0');
 for (const t of TOOLS) add(BASE_URL + '/tools/' + t.slug + '/', 'weekly', '0.8');
-for (const lang of LANGS) {
-  add(BASE_URL + '/' + lang + '/', 'weekly', '0.7');
-  for (const t of TOOLS) add(BASE_URL + '/' + lang + '/' + t.slug + '/', 'weekly', '0.6');
-}
-for (const name of ['privacy', 'about', 'contact', 'terms', 'disclaimer']) add(BASE_URL + '/' + name + '/', 'monthly', '0.3');
+for (const name of ['privacy-policy.html', 'about.html', 'contact.html', 'terms.html', 'disclaimer.html']) add(BASE_URL + '/' + name, 'monthly', '0.3');
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -282,7 +283,7 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-const robots = 'User-agent: *\nAllow: /\n\nDisallow: /admin/\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: ' + BASE_URL + '/sitemap.xml\n';
+const robots = 'User-agent: *\nAllow: /\n\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nUser-agent: Mediapartners-Google\nAllow: /\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nSitemap: ' + BASE_URL + '/sitemap.xml\n';
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
 
 console.log('Tool pages created:', pages);

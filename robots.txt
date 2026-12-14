@@ -2,8 +2,25 @@ User-agent: *
 Allow: /
 
 Disallow: /admin/
+Disallow: /README.md
+Disallow: /ADMIN_SETUP.md
+Disallow: /build-seo-pages.js
+Disallow: /supabase/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /README.md
+Disallow: /ADMIN_SETUP.md
+Disallow: /build-seo-pages.js
+Disallow: /supabase/
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /admin/
+Disallow: /README.md
+Disallow: /ADMIN_SETUP.md
+Disallow: /build-seo-pages.js
+Disallow: /supabase/
 
 Sitemap: https://freetoolspro.app/sitemap.xml

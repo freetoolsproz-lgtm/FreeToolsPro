@@ -2,7 +2,7 @@
 const CACHE = 'freetoolspro-live-v36';
 
 const LOCAL = [
-  './', './index.html', './standalone.html', './tool.html', './style.css',
+  './', './index.html', './tool.html', './style.css',
   './supabase-config.js', './analytics.js',
   './app.js', './tools-extra.js', './tools-daily.js', './tools-pro.js',
   './tools-more.js', './tools-new.js', './tools-wasm.js', './tools-form.js',
@@ -91,7 +91,7 @@ self.addEventListener('fetch', (event) => {
             const path = new URL(req.url).pathname;
             const scope = new URL(self.registration.scope).pathname; // e.g. /FreeToolsPro/
             const isRoot = path === scope || path === scope + 'index.html'
-              || path.endsWith('/tool.html') || path.endsWith('/standalone.html');
+              || path.endsWith('/tool.html');
             // Only the app root may fall back to the home shell. Never replace
             // a tool page with the homepage.
             if (isRoot) {

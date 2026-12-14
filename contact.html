@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Disclaimer | FreeToolsPro</title>
-<meta name="description" content="Disclaimer for FreeToolsPro: tools are provided for general use, results are not professional advice, and files are processed locally." />
+<title>Contact Us | FreeToolsPro</title>
+<meta name="description" content="Contact FreeToolsPro for support, bug reports, tool requests or privacy questions. Email freetoolsproz@gmail.com." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://freetoolspro.app/disclaimer/" />
+<link rel="canonical" href="https://freetoolspro.app/contact.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FreeToolsPro" />
-<meta property="og:title" content="Disclaimer | FreeToolsPro" />
-<meta property="og:description" content="Disclaimer for FreeToolsPro: tools are provided for general use, results are not professional advice, and files are processed locally." />
-<meta property="og:url" content="https://freetoolspro.app/disclaimer/" />
+<meta property="og:title" content="Contact Us | FreeToolsPro" />
+<meta property="og:description" content="Contact FreeToolsPro for support, bug reports, tool requests or privacy questions. Email freetoolsproz@gmail.com." />
+<meta property="og:url" content="https://freetoolspro.app/contact.html" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#4f46e5" />
   <!-- Google AdSense: replace pub-XXXXXXXXXXXXXXXX and uncomment.
@@ -62,30 +62,42 @@
 </style>
 </head>
 <body>
-<header class="site-head"><div class="site-head-in"><a class="brand" href="../"><span class="brand-mark">⚡</span><span>FreeToolsPro</span></a><nav class="head-links" aria-label="Main"><a href="../">Home</a><a href="../#/library">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav></div></header>
+<header class="site-head"><div class="site-head-in"><a class="brand" href="index.html"><span class="brand-mark">⚡</span><span>FreeToolsPro</span></a><nav class="head-links" aria-label="Main"><a href="index.html">Home</a><a href="index.html#/library">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
 <main class="page">
-  <div class="crumb"><a href="../">Home</a> › Disclaimer</div>
-  <div class="legal-hero"><h1>Disclaimer</h1><p class="lead">Important information about the results produced by FreeToolsPro tools.</p><p class="updated">Last updated: 14 December 2026</p></div>
+  <div class="crumb"><a href="index.html">Home</a> › Contact Us</div>
+  <div class="legal-hero"><h1>Contact Us</h1><p class="lead">We usually reply within 1-2 business days.</p><p class="updated">Last updated: 14 December 2026</p></div>
   <article>
-<h2>General information</h2>
-<p>The tools and content on FreeToolsPro are provided for general informational and practical use. While we try to keep every tool accurate and reliable, results may contain errors or omissions.</p>
+<p>Have a question, found a bug, or want a new tool? Send us a message - we read every email.</p>
+<p><strong>Email:</strong> <span class="mail">freetoolsproz@gmail.com</span><br /><strong>Response time:</strong> typically 1-2 business days (Monday-Friday).</p>
 
-<h2>No professional advice</h2>
-<p>Calculators (finance, education, health, construction, gold and similar) are for estimation only. They do not replace qualified professional advice. Verify important results with a professional before making decisions.</p>
+<h2>Send a message</h2>
+<form class="form" id="contact-form">
+  <label>Your name<input type="text" id="cf-name" name="name" autocomplete="name" required /></label>
+  <label>Your email<input type="email" id="cf-email" name="email" autocomplete="email" required /></label>
+  <label>Subject<input type="text" id="cf-subject" name="subject" placeholder="Bug report, tool request, privacy question…" /></label>
+  <label>Message<textarea id="cf-message" name="message" required placeholder="Tell us what happened or what you need…"></textarea></label>
+  <button class="btn" type="submit">Send via email app</button>
+</form>
 
-<h2>File processing</h2>
-<p>Files are processed locally in your browser. You are responsible for the files you choose to process and for keeping backups. We cannot recover files if your browser crashes or the page is closed.</p>
-
-<h2>External links and ads</h2>
-<p>The site may contain links to external websites and third-party advertisements. We do not control and are not responsible for their content or practices.</p>
-
-<h2>Use at your own risk</h2>
-<p>The service is provided "as is" without warranties of any kind. FreeToolsPro is not liable for any loss or damage resulting from the use of the site or its tools.</p>
-
-<p>Questions? Contact <span class="mail">contact@freetoolspro.app</span>.</p>
+<h2>Before you write</h2>
+<ul>
+  <li>Check the tool's help section on its page - it answers common questions.</li>
+  <li>For a bug report, mention the tool name, your browser and what you expected to happen.</li>
+  <li>For privacy questions, see the <a href="contact.html">Privacy Policy</a>.</li>
+</ul>
   </article>
 </main>
-<footer class="site-foot"><div class="site-foot-in"><span>© 2026 FreeToolsPro. All rights reserved.</span><nav aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../disclaimer/">Disclaimer</a></nav></div></footer>
-
+<footer class="site-foot"><div class="site-foot-in"><span>© 2026 FreeToolsPro. All rights reserved.</span><nav aria-label="Legal"><a href="contact.html">Privacy Policy</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav></div></footer>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('cf-name').value.trim();
+    var email = document.getElementById('cf-email').value.trim();
+    var subject = document.getElementById('cf-subject').value.trim() || 'FreeToolsPro contact';
+    var message = document.getElementById('cf-message').value.trim();
+    var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+    window.location.href = 'mailto:freetoolsproz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
 </body>
 </html>
