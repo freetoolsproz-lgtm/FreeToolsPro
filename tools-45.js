@@ -54,7 +54,7 @@ function L_study(v){ const target = +v.shTarget || 0, per = +v.shPerDay || 0; if
 function L_finalexam(v){ const m = +v.fmMax || 0, g = +v.fmGet || 0, b = +v.fmBonus || 0; if (m <= 0 || g < 0 || g > m || b < 0) return '—'; const f = g + b; return f + '/' + m + ' = ' + ((f / m) * 100).toFixed(1) + '%'; }
 function L_rank(v){ const r = +v.crRank || 0, t = +v.crTotal || 0; if (t <= 0 || r < 1 || r > t) return '—'; return ((r / t) * 100).toFixed(1) + '%'; }
 function L_profitmargin(v){ const c = +v.pmCost || 0, r = +v.pmRev || 0; if (r <= 0 || c < 0 || c > r) return '—'; return ((r - c) / r * 100).toFixed(1) + '%'; }
-function L_breakeven(v){ const f = +v.beFixed || 0, varCost = +v.beVar || 0, p = +v.bePrice || 0; if (p <= varCost || f < 0) return '0 unit(s)'; return Math.floor(f / (p - varCost)) + ' unit(s)'; }
+function L_breakeven(v){ const f = +v.beFixed || 0, varCost = +v.beVar || 0, p = +v.bePrice || 0; if (p <= varCost || f < 0) return '0 unit(s)'; return Math.ceil(f / (p - varCost)) + ' unit(s)'; }
 function L_salary(v){ const m = +v.salMonthly || 0; if (m <= 0) return '—'; return (m * 12).toLocaleString(); }
 function L_overtime(v){ const b = +v.otBase || 0, h = +v.otHours || 0, r = +v.otRate || 0; if (b < 0 || h < 0 || r < 0) return '—'; return (b + h * r).toLocaleString(); }
 function L_electricity(v){ const u = +v.ebUnits || 0, r = +v.ebRate || 0; if (u < 0 || r < 0) return '—'; return (u * r).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
