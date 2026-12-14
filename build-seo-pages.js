@@ -66,7 +66,8 @@ if (!TOOLS.length) throw new Error('No tools found in index.html');
 
 /* ---------------------------- SEO copy helpers -------------------------- */
 function metaTitle(t) {
-  return 'Free Online ' + t.name + ' - ' + CAT_BENEFIT[t.cat] + ' | Free Tools Pro';
+  const full = t.name + ' – Free Online | FreeToolsPro';
+  return full.length < 60 ? full : t.name + ' | FreeToolsPro';
 }
 function clamp(s, min, max) {
   s = s.replace(/\s+/g, ' ').trim();
