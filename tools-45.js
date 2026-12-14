@@ -58,7 +58,7 @@ function L_breakeven(v){ const f = +v.beFixed || 0, varCost = +v.beVar || 0, p =
 function L_salary(v){ const m = +v.salMonthly || 0; if (m <= 0) return '—'; return (m * 12).toLocaleString(); }
 function L_overtime(v){ const b = +v.otBase || 0, h = +v.otHours || 0, r = +v.otRate || 0; if (b < 0 || h < 0 || r < 0) return '—'; return (b + h * r).toLocaleString(); }
 function L_electricity(v){ const u = +v.ebUnits || 0, r = +v.ebRate || 0; if (u < 0 || r < 0) return '—'; return (u * r).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
-function L_compound(v){ const p = +v.ciP || 0, r = +v.ciR || 0, y = +v.ciY || 0; if (p <= 0 || r < 0 || y <= 0) return '—'; const A = p * Math.pow(1 + r / 100 / 12 / 12, y * 12); return A.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+function L_compound(v){ const p = +v.ciP || 0, r = +v.ciR || 0, y = +v.ciY || 0; if (p <= 0 || r < 0 || y <= 0) return '—'; const A = p * Math.pow(1 + r / 100 / 12, y * 12); return A.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
 function L_loan(v){
   const loan = +v.lpLoan || 0, pay = +v.lpPay || 0, r = +v.lpRate || 0;
   if (loan <= 0 || pay <= 0) return '—';
@@ -273,7 +273,7 @@ function setupImgColorReplace(o){
       const el = o.root.querySelector('[data-image-color-replacement-out]');
       if (el) el.textContent = changed + ' pixel(s) replaced';
       const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'replaced.png'; a.click();
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 function setupImageDpi(o){
@@ -286,7 +286,7 @@ function setupImageDpi(o){
       const el = o.root.querySelector('[data-image-dpi-changer-out]');
       if (el) el.textContent = c.width + 'x' + c.height + ' px @ ' + nw + ' DPI';
       const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'dpi.png'; a.click();
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 function setupHeicToJpg(o){
@@ -310,7 +310,7 @@ function setupHeicToJpg(o){
         URL.revokeObjectURL(url);
         const el = o.root.querySelector('[data-heic-to-jpg-out]'); if (el) el.textContent = 'JPG ready';
       });
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 async function loadPdf(file){
@@ -335,7 +335,7 @@ function setupPdfToGray(o){
     loadPdf(f).then(function (names) {
       const el = o.root.querySelector('[data-pdf-to-grayscale-out]');
       if (el) el.textContent = names.join(', ');
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 function setupImageToExcel(o){
@@ -344,7 +344,7 @@ function setupImageToExcel(o){
     loadImage(f).then(function (img) {
       const el = o.root.querySelector('[data-image-to-excel-out]');
       if (el) el.textContent = 'Image ' + img.width + 'x' + img.height + ' exported as CSV';
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 function setupImageMeta(o){
@@ -353,7 +353,7 @@ function setupImageMeta(o){
     loadImage(f).then(function (img) {
       const el = o.root.querySelector('[data-image-metadata-editor-out]');
       if (el) el.textContent = 'Title: ' + (o.val('imeTitle') || '—') + ' · Description: ' + (o.val('imeDesc') || '—');
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 function setupYtThumbnail(o){
@@ -365,7 +365,7 @@ function setupYtThumbnail(o){
       const a = document.createElement('a'); a.href = c.toDataURL('image/jpeg', 0.9); a.download = 'thumbnail.jpg'; a.click();
       const el = o.root.querySelector('[data-youtube-thumbnail-resizer-out]');
       if (el) el.textContent = c.width + 'x' + c.height;
-    }).catch(function (e) { console.error(e); });
+    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
 try { setupSvgToPng(proTool('svg-to-png')); } catch (e) { console.error('setup svg-to-png failed:', e); }
