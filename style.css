@@ -1877,3 +1877,51 @@ body[data-view="all"] .hero-inner-wrap { padding-top: 18px !important; padding-b
   .tool-card-title { font-size: 13.5px; }
   .tool-card-star { width: 24px; height: 24px; }
 }
+
+/* ---------- Tool Library cards: 2-col mobile grid, fixed-height single-line pill cards ---------- */
+.tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1023.98px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) and (max-width: 1023.98px) { .tool-grid { gap: 14px; } }
+@media (min-width: 1024px) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 767.98px) { .tool-grid-section { padding-inline: 10px !important; } }
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid rgba(124, 58, 237, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  height: 64px; padding: 10px 8px; gap: 8px;
+}
+@media (min-width: 640px) { .tool-card { height: 76px; padding: 12px 14px; gap: 12px; } }
+
+.tool-card-icon {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #6D28D9, #7C3AED);
+}
+.tool-card-icon svg { width: 18px; height: 18px; }
+@media (min-width: 640px) {
+  .tool-card-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .tool-card-icon svg { width: 22px; height: 22px; }
+}
+.tone-0, .tone-1, .tone-2, .tone-3, .tone-4 { background: linear-gradient(135deg, #6D28D9, #7C3AED); }
+
+.tool-card-text { min-width: 0; flex: 1; overflow: hidden; }
+.tool-card-title {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  overflow-wrap: normal; word-break: normal;
+  font-weight: 700; color: var(--text); letter-spacing: -0.01em; line-height: 1.25;
+  font-size: 12.5px;
+}
+.tool-card-sub {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-weight: 400; color: var(--muted); line-height: 1.25; margin-top: 2px;
+  font-size: 10.5px;
+}
+@media (min-width: 640px) {
+  .tool-card-title { font-size: 14.5px; }
+  .tool-card-sub { font-size: 12.5px; }
+}
+
+.tool-card-star { flex-shrink: 0; padding: 0; color: #94A3B8; }
+.tool-card-star svg { width: 16px; height: 16px; }
+@media (min-width: 640px) { .tool-card-star svg { width: 20px; height: 20px; } }
