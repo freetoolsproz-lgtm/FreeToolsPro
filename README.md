@@ -124,7 +124,7 @@ Static folder → Cloudflare Pages (build command empty, output `/`). Replace pl
 | 13 pro WASM/AI tools | 20/20 |
 | Premium redesign sections + interactions | 15/15 |
 | Category library views, pagination, search handoff | 30/30 |
-| Per-tool audit (all 80 opened individually) | 80/80 |
+| Per-tool audit (all 100+ opened individually) | 100+ |
 | Standalone single-file boot | pass |
 | Translation coverage (823 HTML keys + 85 dynamic keys) | 0 missing |
 | Translation coverage (596 HTML keys + 78 dynamic keys) | 0 missing |

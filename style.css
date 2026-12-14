@@ -1251,6 +1251,10 @@ body { overflow-x: clip; }
 .segmented { max-width: 100%; flex-wrap: wrap; }
 .seg-btn { min-height: 34px; }
 .input, .select, textarea.input, .search-input, .color-input { max-width: 100%; }
+img, video, canvas, iframe { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
+.output, .result-big strong, .file-name, .meta-value { overflow-wrap: anywhere; }
 .output, .table-wrap { overflow-x: auto; }
 .output table, .table-wrap table { max-width: 100%; }
 .panel-actions { row-gap: 8px; }
