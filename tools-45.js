@@ -82,9 +82,10 @@ function L_unixts(v){
 }
 function L_uaparser(v){
   const ua = v.uaInput || '';
-  const b = /Edg\/([\d.]+)|Chrome\/([\d.]+)|Firefox\/([\d.]+)|Safari\//.exec(ua);
-  const os = /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Linux/.test(ua) ? 'Linux' : 'Unknown';
-  const br = b ? (b[1] ? 'Edge ' + b[1] : b[2] ? 'Chrome ' + b[2] : b[3] ? 'Firefox ' + b[3] : 'Safari') : 'Unknown';
+  const em = /Edg\/([\d.]+)/.exec(ua);
+  const b = em || /Chrome\/([\d.]+)|Firefox\/([\d.]+)|Safari\//.exec(ua);
+  const os = /Windows/.test(ua) ? 'Windows' : /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Unknown';
+  const br = b ? (em ? 'Edge ' + em[1] : b[1] ? 'Chrome ' + b[1] : b[2] ? 'Firefox ' + b[2] : 'Safari') : 'Unknown';
   return 'Browser: ' + br + ' · OS: ' + os + ' · Device: ' + (/Mobile|Android|iPhone|iPad/.test(ua) ? 'Mobile' : 'Desktop');
 }
 function L_robotstxt(v){ return v.rtRules || ''; }
@@ -93,12 +94,13 @@ function L_htmlentity(v){ const s = v.entText || ''; return s.replace(/&/g,'&amp
 function L_xmlfmt(v){
   try {
     const d = new DOMParser().parseFromString(v.xmlInput || '', 'text/xml');
+    if (d.getElementsByTagName('parsererror').length) return '—';
     return new XMLSerializer().serializeToString(d);
   } catch (e) { return '—'; }
 }
 function L_sqlfmt(v){
   const lines = (v.sqlInput || '').split(';');
-  return lines.map(function (l) { return l.replace(/\s+/g, ' '); }).filter(function (l) { return l.trim(); }).join('\n');
+  return lines.map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).map(function (l) { return l + ';'; }).join('\n');
 }
 
 /* ---------------- wiring for pure tools ---------------- */
