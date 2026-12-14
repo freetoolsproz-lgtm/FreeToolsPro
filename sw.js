@@ -1,5 +1,5 @@
 /* FreeToolsPro service worker — caches the app shell and libraries for offline use. */
-const CACHE = 'freetoolspro-live-v28';
+const CACHE = 'freetoolspro-live-v29';
 
 const LOCAL = [
   './', './index.html', './standalone.html', './tool.html', './style.css',

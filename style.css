@@ -1396,6 +1396,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
 
 /* ===================== Mobile bottom navigation (app-like) ===================== */
 .bottom-nav { display: none; }
+.bn-sheet { display: none; }
 
 @media (max-width: 768px) {
   html, body { overflow-x: clip; }
@@ -1455,7 +1456,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
   .bn-sheet {
     position: fixed;
     inset: 0;
-    z-index: 9998;
+    z-index: 10000; /* above the bottom bar so the sheet is never covered */
     display: flex;
     align-items: flex-end;
     visibility: hidden;
@@ -1482,6 +1483,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
     transition: transform .26s cubic-bezier(.22, .9, .3, 1);
     display: flex;
     flex-direction: column;
+    overscroll-behavior: contain;
   }
   .bn-sheet.open .bn-panel { transform: translateY(0); }
   .bn-grabber { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 6px auto 10px; flex: 0 0 auto; }
@@ -1534,7 +1536,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
     background: transparent;
     color: var(--text);
     font: inherit;
-    font-size: 15px;
+    font-size: 16px; /* prevents iOS zoom on focus */
     outline: none;
   }
   .bn-search-list { margin-top: 8px; overflow-y: auto; min-height: 80px; }
