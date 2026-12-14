@@ -2004,6 +2004,23 @@ const BN_ICONS = {
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 };
 
+/* Per-category icons for the categories sheet tiles (presentation only). */
+const bnSvg = (inner) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+const BN_CAT_ICONS = {
+  all: BN_ICONS.tools,
+  image: bnSvg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+  pdf: bnSvg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+  media: bnSvg('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/>'),
+  finance: bnSvg('<path d="M16 7h6v6"/><path d="M22 7l-8.5 8.5-5-5L2 17"/>'),
+  education: bnSvg('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
+  text: bnSvg('<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>'),
+  design: bnSvg('<path d="M12 22a10 10 0 1 1 10-10c0 4.9-3.6 5-6 5h-2.3a2.7 2.7 0 0 0-1.6 4.9c-.3.1-.7.1-1.1.1Z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>'),
+  docs: bnSvg('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
+  dev: bnSvg('<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="M13.8 5l-3.6 14"/>'),
+  daily: bnSvg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>'),
+};
+const BN_ARROW = bnSvg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>');
+
 function initBottomNav() {
   if (document.getElementById('bottom-nav')) return;
   const root = window.PF_ROOT || '';
@@ -2021,7 +2038,7 @@ function initBottomNav() {
   const catSheet = document.createElement('div');
   catSheet.className = 'bn-sheet';
   catSheet.id = 'bn-cat-sheet';
-  catSheet.innerHTML = '<div class="bn-backdrop" data-bn-close></div><div class="bn-panel" role="dialog" aria-modal="true" aria-label="' + esc(t('bn.categories')) + '"><div class="bn-grabber"></div><div class="bn-sheet-head"><strong data-i18n="bn.categories"></strong><button type="button" class="bn-x" data-bn-close aria-label="' + esc(t('bn.close')) + '">&times;</button></div><div class="bn-cat-list"></div></div>';
+  catSheet.innerHTML = '<div class="bn-backdrop" data-bn-close></div><div class="bn-panel" role="dialog" aria-modal="true" aria-label="' + esc(t('bn.categories')) + '"><div class="bn-grabber"></div><div class="bn-sheet-head"><span class="bn-sheet-ico">' + BN_ICONS.tools + '</span><strong data-i18n="bn.categories"></strong><button type="button" class="bn-x" data-bn-close aria-label="' + esc(t('bn.close')) + '">&times;</button></div><div class="bn-cat-list"></div></div>';
   document.body.appendChild(catSheet);
   const catList = catSheet.querySelector('.bn-cat-list');
   [...document.querySelectorAll('#category-pills .cat-pill')].forEach((pill) => {
@@ -2030,9 +2047,10 @@ function initBottomNav() {
     const a = document.createElement('a');
     a.className = 'bn-cat';
     a.href = root + (cat === 'all' ? '#/library' : '#/category/' + cat + '-tools');
-    a.innerHTML = '<span></span><span class="bn-cat-count"></span>';
-    a.firstElementChild.textContent = strong ? strong.textContent : cat;
-    if (strong && strong.dataset.i18n) a.firstElementChild.setAttribute('data-i18n', strong.dataset.i18n);
+    a.innerHTML = '<span class="bn-cat-ico">' + (BN_CAT_ICONS[cat] || BN_ICONS.tools) + '</span><span class="bn-cat-text"><span></span><span class="bn-cat-count"></span></span><span class="bn-cat-arrow">' + BN_ARROW + '</span>';
+    const labelEl = a.querySelector('.bn-cat-text span');
+    labelEl.textContent = strong ? strong.textContent : cat;
+    if (strong && strong.dataset.i18n) labelEl.setAttribute('data-i18n', strong.dataset.i18n);
     a.dataset.cat = cat;
     catList.appendChild(a);
   });
