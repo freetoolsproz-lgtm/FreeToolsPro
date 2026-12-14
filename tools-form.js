@@ -557,7 +557,15 @@ function hijriToAd(y, m, d) {
   const jd = Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d + 1948440 - 385;
   const date = new Date(Date.UTC(1970, 0, 1));
   date.setUTCDate(date.getUTCDate() + (jd - 2440588));
-  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  const est = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  // Align with the Intl-based AD->Hijri display so AD->Hijri->AD round-trips
+  // stay consistent (tabular and Intl epochs can differ by 1-2 days).
+  for (let off = -3; off <= 3; off++) {
+    const cand = new Date(est.getFullYear(), est.getMonth(), est.getDate() + off);
+    const hj = adToHijri(cand);
+    if (hj && hj.y === y && hj.m === m && hj.d === d) return cand;
+  }
+  return est;
 }
 let BS_YEAR_DAYS = null;
 async function loadBsData() {
