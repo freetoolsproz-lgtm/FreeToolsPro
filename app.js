@@ -2308,7 +2308,10 @@ function route() {
   };
   const toolRoute = (kind === 'tool' && ROUTES.includes(resolveTool(arg))) || (kind !== 'tool' && ROUTES.includes(resolveTool(kind)));
   if (!toolRoute) returnHash = current;
-  if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
+  // Going home must also return to the top of the front page: without this,
+  // tapping Home while scrolled down only swaps the view in place.
+  const scrollHomeTop = () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } };
+  if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); scrollHomeTop(); return; }
   if (kind === 'library' || kind === 'view-all' || kind === 'all') {
     hideAll(); applyLibraryView('library');
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* no scrollTo */ }
@@ -2321,10 +2324,10 @@ function route() {
   }
   if (kind === 'tool') {
     if (ROUTES.includes(resolveTool(arg))) { showTool(resolveTool(arg)); return; }
-    hideAll(); applyLibraryView('home'); return;
+    hideAll(); applyLibraryView('home'); scrollHomeTop(); return;
   }
   if (ROUTES.includes(resolveTool(kind))) { showTool(resolveTool(kind)); return; }
-  hideAll(); applyLibraryView('home');
+  hideAll(); applyLibraryView('home'); scrollHomeTop();
 }
 
 const TOOL_CONFIGS = [
@@ -2455,6 +2458,16 @@ async function init() {
   // Hash routing.
   document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => { window.location.hash = b.dataset.route; }));
   window.addEventListener('hashchange', route);
+  // Tapping Home while already on the home view changes no hash, so no
+  // hashchange fires and the page stays scrolled down — scroll to the top.
+  document.querySelectorAll('a[href="#home"], a[href="#/"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const h = window.location.hash || '#/';
+      if (h === '#/' || h === '#home') {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+    });
+  });
   if (!window.location.hash) window.location.replace('#/');
   route();
 }
