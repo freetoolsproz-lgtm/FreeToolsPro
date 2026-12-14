@@ -275,7 +275,7 @@ const urls = [];
 const add = (loc, freq, pri) => urls.push({ loc, freq, pri });
 add(BASE_URL + '/', 'daily', '1.0');
 for (const t of TOOLS) add(BASE_URL + '/tools/' + t.slug + '/', 'weekly', '0.8');
-for (const name of ['privacy-policy.html', 'about.html', 'contact.html', 'terms.html', 'disclaimer.html']) add(BASE_URL + '/' + name, 'monthly', '0.3');
+for (const name of ['privacy-policy.html', 'about.html', 'contact.html', 'terms.html', 'disclaimer.html', 'tool-descriptions.html']) add(BASE_URL + '/' + name, 'monthly', '0.3');
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
