@@ -248,6 +248,15 @@ const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.da
 window.PF_ROOT = PF_TOOL_SLUG ? '../../' : '';
 const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
 
+/* Mobile bottom-navigation strings (merged into the main dictionaries). */
+const BN_I18N = {
+  en: { 'bn.home': 'Home', 'bn.tools': 'All Tools', 'bn.categories': 'Categories', 'bn.search': 'Search', 'bn.searchPlaceholder': 'Search all tools…', 'bn.noResults': 'No tools found', 'bn.close': 'Close', 'bn.nav': 'Mobile navigation' },
+  hi: { 'bn.home': 'होम', 'bn.tools': 'सभी टूल्स', 'bn.categories': 'श्रेणियाँ', 'bn.search': 'खोजें', 'bn.searchPlaceholder': 'सभी टूल्स खोजें…', 'bn.noResults': 'कोई टूल नहीं मिला', 'bn.close': 'बंद करें', 'bn.nav': 'मोबाइल नेविगेशन' },
+  ur: { 'bn.home': 'ہوم', 'bn.tools': 'تمام ٹولز', 'bn.categories': 'زمرے', 'bn.search': 'تلاش', 'bn.searchPlaceholder': 'تمام ٹولز تلاش کریں…', 'bn.noResults': 'کوئی ٹول نہیں ملا', 'bn.close': 'بند کریں', 'bn.nav': 'موبائل نیویگیشن' },
+  ar: { 'bn.home': 'الرئيسية', 'bn.tools': 'كل الأدوات', 'bn.categories': 'الفئات', 'bn.search': 'بحث', 'bn.searchPlaceholder': 'ابحث في كل الأدوات…', 'bn.noResults': 'لا توجد أدوات', 'bn.close': 'إغلاق', 'bn.nav': 'التنقل للجوال' },
+};
+Object.keys(BN_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], BN_I18N[l]); });
+
 /* ==========================================================================
    2. GENERIC HELPERS
    ========================================================================== */
@@ -1803,6 +1812,137 @@ function initToolLibrary() {
   document.querySelectorAll('[data-i18n="lib.viewAll"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); window.location.hash = '#library'; }));
 }
 
+/* ========================= MOBILE BOTTOM NAVIGATION ========================= */
+const BN_ICONS = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+  tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  categories: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+};
+
+function initBottomNav() {
+  if (document.getElementById('bottom-nav')) return;
+  const root = window.PF_ROOT || '';
+  const nav = document.createElement('nav');
+  nav.id = 'bottom-nav';
+  nav.className = 'bottom-nav';
+  nav.setAttribute('aria-label', t('bn.nav'));
+  nav.innerHTML = '<a class="bn-btn" data-bn="home" href="' + root + '#/"><span class="bn-ico">' + BN_ICONS.home + '</span><span class="bn-label" data-i18n="bn.home"></span></a>'
+    + '<a class="bn-btn" data-bn="tools" href="' + root + '#/library"><span class="bn-ico">' + BN_ICONS.tools + '</span><span class="bn-label" data-i18n="bn.tools"></span></a>'
+    + '<button type="button" class="bn-btn" data-bn="categories" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ICONS.categories + '</span><span class="bn-label" data-i18n="bn.categories"></span></button>'
+    + '<button type="button" class="bn-btn" data-bn="search" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ICONS.search + '</span><span class="bn-label" data-i18n="bn.search"></span></button>';
+  document.body.appendChild(nav);
+
+  // ---- categories sheet ----
+  const catSheet = document.createElement('div');
+  catSheet.className = 'bn-sheet';
+  catSheet.id = 'bn-cat-sheet';
+  catSheet.innerHTML = '<div class="bn-backdrop" data-bn-close></div><div class="bn-panel" role="dialog" aria-modal="true" aria-label="' + esc(t('bn.categories')) + '"><div class="bn-grabber"></div><div class="bn-sheet-head"><strong data-i18n="bn.categories"></strong><button type="button" class="bn-x" data-bn-close aria-label="' + esc(t('bn.close')) + '">&times;</button></div><div class="bn-cat-list"></div></div>';
+  document.body.appendChild(catSheet);
+  const catList = catSheet.querySelector('.bn-cat-list');
+  [...document.querySelectorAll('#category-pills .cat-pill')].forEach((pill) => {
+    const cat = pill.dataset.cat;
+    const strong = pill.querySelector('.cat-text strong');
+    const a = document.createElement('a');
+    a.className = 'bn-cat';
+    a.href = root + (cat === 'all' ? '#/library' : '#/category/' + cat + '-tools');
+    a.innerHTML = '<span></span><span class="bn-cat-count"></span>';
+    a.firstElementChild.textContent = strong ? strong.textContent : cat;
+    if (strong && strong.dataset.i18n) a.firstElementChild.setAttribute('data-i18n', strong.dataset.i18n);
+    a.dataset.cat = cat;
+    catList.appendChild(a);
+  });
+
+  // ---- search sheet ----
+  const searchSheet = document.createElement('div');
+  searchSheet.className = 'bn-sheet';
+  searchSheet.id = 'bn-search-sheet';
+  searchSheet.innerHTML = '<div class="bn-backdrop" data-bn-close></div><div class="bn-panel" role="dialog" aria-modal="true" aria-label="' + esc(t('bn.search')) + '"><div class="bn-grabber"></div><div class="bn-search-box">' + BN_ICONS.search + '<input type="search" data-bn-search data-i18n="bn.searchPlaceholder" autocomplete="off" /></div><div class="bn-search-list"></div></div>';
+  document.body.appendChild(searchSheet);
+  const searchInput = searchSheet.querySelector('[data-bn-search]');
+  const searchList = searchSheet.querySelector('.bn-search-list');
+
+  const currentTools = () => [...document.querySelectorAll('.tab-btn')].map((b) => {
+    const labelEl = b.querySelector('[data-i18n]');
+    return {
+      slug: b.dataset.route,
+      label: (labelEl && labelEl.textContent) || b.dataset.route,
+      cat: b.dataset.category || '',
+      text: toolSearchText(b),
+    };
+  });
+  const renderSearch = () => {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    const matches = currentTools().filter((x) => !q || x.text.includes(q) || x.slug.includes(q) || x.label.toLowerCase().includes(q));
+    searchList.innerHTML = '';
+    matches.slice(0, 60).forEach((x) => {
+      const a = document.createElement('a');
+      a.className = 'bn-result';
+      a.href = root + 'tools/' + x.slug + '/';
+      a.innerHTML = '<span></span><small></small>';
+      a.firstElementChild.textContent = x.label;
+      a.querySelector('small').textContent = x.cat;
+      searchList.appendChild(a);
+    });
+    if (!matches.length) searchList.innerHTML = '<div class="bn-empty" data-i18n="bn.noResults">' + esc(t('bn.noResults')) + '</div>';
+  };
+  searchInput.addEventListener('input', renderSearch);
+  renderSearch();
+
+  // ---- open / close / active state ----
+  const sheets = { categories: catSheet, search: searchSheet };
+  let activeSheet = null;
+  const routeTab = () => {
+    const h = window.location.hash || '';
+    if (PF_TOOL_SLUG || /^#\/?(tool\/|category\/|library|all)/.test(h)) return 'tools';
+    return 'home';
+  };
+  const setActive = (which) => {
+    const target = which || routeTab();
+    nav.querySelectorAll('.bn-btn').forEach((b) => {
+      const on = b.dataset.bn === target;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  };
+  const closeSheets = () => {
+    Object.values(sheets).forEach((s) => s.classList.remove('open'));
+    nav.querySelectorAll('[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    document.body.classList.remove('bn-lock');
+    activeSheet = null;
+    setActive(null);
+  };
+  const syncCatCounts = () => {
+    catList.querySelectorAll('.bn-cat').forEach((a) => {
+      const pill = document.querySelector('#category-pills .cat-pill[data-cat="' + a.dataset.cat + '"] .cat-count');
+      a.querySelector('.bn-cat-count').textContent = pill ? pill.textContent : '';
+    });
+  };
+  const openSheet = (name) => {
+    const sheet = sheets[name];
+    if (!sheet) return;
+    closeSheets();
+    if (name === 'categories') syncCatCounts();
+    sheet.classList.add('open');
+    document.body.classList.add('bn-lock');
+    const btn = nav.querySelector('[data-bn="' + name + '"]');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    activeSheet = name;
+    setActive(name);
+    if (name === 'search') setTimeout(() => searchInput.focus(), 60);
+  };
+  nav.querySelectorAll('button[data-bn]').forEach((b) => {
+    b.addEventListener('click', () => { if (activeSheet === b.dataset.bn) closeSheets(); else openSheet(b.dataset.bn); });
+  });
+  Object.values(sheets).forEach((s) => {
+    s.querySelectorAll('[data-bn-close]').forEach((el) => el.addEventListener('click', closeSheets));
+    s.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheets));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeSheet) closeSheets(); });
+  window.addEventListener('hashchange', () => { if (!activeSheet) setActive(null); });
+  setActive(null);
+}
+
 let currentToolId = null;
 function showTool(id) {
   const targetTab = document.querySelector('.tab-btn[data-route="' + id + '"]');
@@ -1953,6 +2093,7 @@ async function init() {
   } catch (e) { /* no URLSearchParams */ }
   if (typeof initPremiumUI === 'function') initPremiumUI();
   if (typeof initToolLibrary === 'function') initToolLibrary();
+  initBottomNav();
 
   initFavorites();
   addDropzoneBadges();
