@@ -477,7 +477,7 @@ async function setupPdfMeta(o) {
       bytes = new Uint8Array(await f.arrayBuffer());
       doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
       o.opt('pmTitle').value = doc.getTitle() || ''; o.opt('pmAuthor').value = doc.getAuthor() || '';
-      o.opt('pmSubject').value = doc.getSubject() || ''; o.opt('pmKeywords').value = (doc.getKeywords() || []).join(', ');
+      o.opt('pmSubject').value = doc.getSubject() || ''; { const kw = doc.getKeywords(); o.opt('pmKeywords').value = Array.isArray(kw) ? kw.join(', ') : (kw || ''); }
       o.opt('pmCreator').value = doc.getCreator() || '';
       o.items = [{ file: f }]; toast(t('toast.done'), 'ok');
     } catch (e) { toast(t('error.generic') + ': ' + e.message, 'err'); }
@@ -588,10 +588,11 @@ function setupFancy(o) {
   const list = o.root.querySelector('[data-ft-list]');
   const convert = (text, key) => {
     if (key === 'upside') return text.split('').reverse().map((c) => maps.upside['abcdefghijklmnopqrstuvwxyz'.indexOf(c.toLowerCase())] || c).join('');
+    const arr = maps[key] ? [...maps[key]] : null; // code points: fancy glyphs are surrogate pairs
     return text.replace(/[A-Za-z]/g, (c) => {
       const upper = c === c.toUpperCase(), i = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c.toUpperCase());
-      const m = maps[key]; if (!m || m.length < 52) return m[i] || c;
-      return m[upper ? i : i + 26] || c;
+      if (!arr || arr.length < 52) return (arr && arr[i]) || c;
+      return arr[upper ? i : i + 26] || c;
     });
   };
   const render = () => {
@@ -688,9 +689,10 @@ function numberToWords(n, desi) {
   const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
   const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
   const three = (v) => { let s = ''; if (v >= 100) { s += ones[Math.floor(v / 100)] + ' Hundred '; v %= 100; } if (v >= 20) { s += tens[Math.floor(v / 10)]; v %= 10; if (v) s += '-'; } if (v > 0) s += ones[v]; return s.trim(); };
-  const scales = desi ? [[1e7, 'Crore'], [1e5, 'Lakh'], [1e3, 'Thousand'], [1, '']] : [[1e9, 'Billion'], [1e6, 'Million'], [1e3, 'Thousand'], [1, '']];
-  n = Math.floor(n);
+  const scales = desi ? [[1e15, 'Shankh'], [1e13, 'Padma'], [1e11, 'Kharab'], [1e9, 'Arab'], [1e7, 'Crore'], [1e5, 'Lakh'], [1e3, 'Thousand'], [1, '']] : [[1e15, 'Quadrillion'], [1e12, 'Trillion'], [1e9, 'Billion'], [1e6, 'Million'], [1e3, 'Thousand'], [1, '']];
+  n = Math.trunc(n);
   if (n === 0) return 'Zero';
+  if (n < 0) return 'Minus ' + numberToWords(-n, desi);
   let out = '';
   for (const [v, name] of scales) { if (n >= v) { const q = Math.floor(n / v); out += three(q) + ' ' + name + ' '; n %= v; } }
   return out.trim().replace(/\s+/g, ' ');
