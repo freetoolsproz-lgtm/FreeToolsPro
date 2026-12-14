@@ -375,7 +375,6 @@ try { setupImageDpi(proTool('image-dpi-changer')); } catch (e) { console.error('
 try { setupHeicToJpg(proTool('heic-to-jpg')); } catch (e) { console.error('setup heic-to-jpg failed:', e); }
 try { setupPdfToGray(proTool('pdf-to-grayscale')); } catch (e) { console.error('setup pdf-to-grayscale failed:', e); }
 try { setupImageToExcel(proTool('image-to-excel')); } catch (e) { console.error('setup image-to-excel failed:', e); }
-try { setupImageMeta(proTool('image-metadata-editor')); } catch (e) { console.error('setup image-metadata-editor failed:', e); }
 try { setupYtThumbnail(proTool('youtube-thumbnail-resizer')); } catch (e) { console.error('setup youtube-thumbnail-resizer failed:', e); }
 
 /* ---------------- DNS / IP lookup (network tools) ---------------- */

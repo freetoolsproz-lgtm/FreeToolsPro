@@ -441,23 +441,11 @@ function setupUnitConverter(o) {
 
 /* ------------------------- 6. PERCENT / DISCOUNT / EMI --------------------- */
 function setupCalc(o) {
+  /* Percentage only: Discount and EMI now live in their own dedicated tools. */
   const calc = () => {
-    const mode = o.segValue('calcMode');
-    if (mode === 'percent') {
-      dSet(o, 'calc="pResult"', dNum((+o.val('pX') || 0) / 100 * (+o.val('pY') || 0)));
-    } else if (mode === 'discount') {
-      const price = +o.val('dPrice') || 0, saved = price * (+o.val('dPct') || 0) / 100;
-      dSet(o, 'calc="dFinal"', dNum(price - saved)); dSet(o, 'calc="dSaved"', dNum(saved));
-    } else {
-      const P = +o.val('eP') || 0, R = +o.val('eR') || 0;
-      let n = +o.val('eT') || 0; if (o.val('eTU') === 'years') n *= 12;
-      const r = R / 1200;
-      const emi = n <= 0 ? 0 : (r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
-      dSet(o, 'calc="eEmi"', dNum(emi)); dSet(o, 'calc="eInterest"', dNum(emi * n - P)); dSet(o, 'calc="eTotal"', dNum(emi * n));
-    }
+    dSet(o, 'calc="pResult"', dNum((+o.val('pX') || 0) / 100 * (+o.val('pY') || 0)));
   };
   o.root.querySelectorAll('input, select').forEach((el) => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
-  o.root.querySelectorAll('[data-seg="calcMode"] .seg-btn').forEach((b) => b.addEventListener('click', calc));
   calc();
 }
 

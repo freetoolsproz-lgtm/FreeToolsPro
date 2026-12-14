@@ -812,7 +812,6 @@ function initMoreTools() {
   setupRedact(proTool('redact'));
   setupPdfMeta(proTool('pdf-meta'));
   setupPdfReverse(proTool('pdf-reverse'));
-  setupPdfGray(proTool('pdf-gray'));
   setupTableCsv(proTool('table-csv'));
   setupFancy(proTool('fancy-text'));
   setupTts(proTool('tts'));

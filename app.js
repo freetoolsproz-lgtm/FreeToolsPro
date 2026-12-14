@@ -257,6 +257,168 @@ const BN_I18N = {
 };
 Object.keys(BN_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], BN_I18N[l]); });
 
+/* Category labels for the 10-category layout (merged into the dictionaries). */
+const CAT_I18N = {
+  en: { 'find.mediaTools': 'Video & Audio', 'find.mediaToolsSub': 'Record, edit & convert', 'find.financeTools': 'Finance & Business', 'find.financeToolsSub': 'Money & calculators', 'find.eduTools': 'Student & Education', 'find.eduToolsSub': 'School & study', 'find.designTools': 'Design & Social Media', 'find.designToolsSub': 'Create & share', 'find.docsTools': 'Documents & Office', 'find.docsToolsSub': 'Files & paperwork', 'find.textCalc': 'Text & Writing', 'find.dev': 'Developer & SEO' },
+  hi: { 'find.mediaTools': 'वीडियो और ऑडियो', 'find.mediaToolsSub': 'रिकॉर्ड, एडिट और कन्वर्ट', 'find.financeTools': 'फ़ाइनेंस और बिज़नेस', 'find.financeToolsSub': 'पैसे और कैलकुलेटर', 'find.eduTools': 'छात्र और शिक्षा', 'find.eduToolsSub': 'स्कूल और पढ़ाई', 'find.designTools': 'डिज़ाइन और सोशल मीडिया', 'find.designToolsSub': 'क्रिएट और शेयर', 'find.docsTools': 'डाक्यूमेंट्स और ऑफ़िस', 'find.docsToolsSub': 'फ़ाइलें और दस्तावेज़', 'find.textCalc': 'टेक्स्ट और लेखन', 'find.dev': 'डेवलपर और SEO' },
+  ur: { 'find.mediaTools': 'ویڈیو اور آڈیو', 'find.mediaToolsSub': 'ریکارڈ، ایڈٹ اور کنورٹ', 'find.financeTools': 'فنانس اور بزنس', 'find.financeToolsSub': 'پیسے اور کیلکولیٹر', 'find.eduTools': 'طالب علم اور تعلیم', 'find.eduToolsSub': 'اسکول اور پڑھائی', 'find.designTools': 'ڈیزائن اور سوشل میڈیا', 'find.designToolsSub': 'بنائیں اور شیئر کریں', 'find.docsTools': 'دستاویزات اور آفس', 'find.docsToolsSub': 'فائلیں اور دستاویزات', 'find.textCalc': 'متن اور تحریر', 'find.dev': 'ڈویلپر اور SEO' },
+  ar: { 'find.mediaTools': 'الفيديو والصوت', 'find.mediaToolsSub': 'تسجيل وتحرير وتحويل', 'find.financeTools': 'المالية والأعمال', 'find.financeToolsSub': 'المال والحاسبات', 'find.eduTools': 'الطلاب والتعليم', 'find.eduToolsSub': 'المدرسة والدراسة', 'find.designTools': 'التصميم والتواصل الاجتماعي', 'find.designToolsSub': 'أنشئ وشارك', 'find.docsTools': 'المستندات والمكتب', 'find.docsToolsSub': 'الملفات والوثائق', 'find.textCalc': 'النص والكتابة', 'find.dev': 'المطور وSEO' },
+};
+Object.keys(CAT_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], CAT_I18N[l]); });
+
+/* Canonical Title Case names for every tool. */
+const TOOL_DISPLAY_NAMES = {
+  'converter': 'Image Format Converter',
+  'compressor': 'Smart Image Compressor',
+  'compress-kb': 'Exact Target KB Compressor',
+  'resizer': 'Image Resizer',
+  'cropper': 'Image Cropper',
+  'bg-remove': 'Background Remover',
+  'upscaler': 'Image Upscaler',
+  'filters': 'Image Filters',
+  'flip-rotate': 'Flip & Rotate Image',
+  'collage': 'Collage Maker',
+  'redact': 'Image Redact / Blur',
+  'batch-watermark': 'Batch Watermark',
+  'image-color-replacement': 'Image Color Replacement',
+  'image-dpi-changer': 'Image DPI Changer',
+  'aspect-dpi': 'Aspect Ratio & DPI Calculator',
+  'svg-to-png': 'SVG to PNG',
+  'webp-to-png': 'WebP to PNG',
+  'heic-to-jpg': 'HEIC to JPG',
+  'vector-trace': 'Vector Tracer',
+  'base64-color': 'Image to Base64',
+  'image-to-excel': 'Image to Excel',
+  'exif-viewer': 'EXIF & Metadata Editor',
+  'passport-sheet': 'Passport Photo Sheet',
+  'exam-photo': 'Exam Photo Resizer',
+  'photo-name-date': 'Photo with Name & Date',
+  'image-to-pdf': 'Images to PDF',
+  'merge-pdf': 'Merge PDF',
+  'split-pdf': 'Split / PDF to Image',
+  'pdf-compress': 'PDF Compressor',
+  'pdf-organize': 'Rotate & Reorder PDF Pages',
+  'pdf-watermark': 'PDF Watermark & Page Numbers',
+  'pdf-password': 'Protect / Unlock PDF',
+  'pdf-meta': 'PDF Metadata Editor',
+  'pdf-reverse': 'Reverse PDF Pages',
+  'pdf-to-grayscale': 'PDF to Grayscale',
+  'pdf-redact': 'PDF Redact',
+  'pdf-annotate': 'PDF Annotate',
+  'pdf-compare': 'PDF Compare',
+  'pdf-bates': 'PDF Bates Numbering',
+  'table-csv': 'PDF Table to CSV',
+  'ocr': 'OCR (Image to Text)',
+  'screen-recorder': 'Screen & Camera Recorder',
+  'video-compress': 'Video Compressor',
+  'voice-recorder': 'Voice Recorder',
+  'audio-cut': 'Audio Cutter',
+  'tts': 'Text to Speech (TTS)',
+  'stt': 'Speech to Text (STT)',
+  'emi-calculator': 'EMI Calculator',
+  'gst-calculator': 'GST Calculator',
+  'sip-calculator': 'SIP Calculator',
+  'compound-interest': 'Compound Interest Calculator',
+  'loan-payoff': 'Loan Payoff Calculator',
+  'percent-calculator': 'Percentage Calculator',
+  'discount': 'Discount Calculator',
+  'profit-margin': 'Profit Margin Calculator',
+  'break-even': 'Break-Even Calculator',
+  'markup': 'Markup Calculator',
+  'salary': 'Salary Calculator',
+  'overtime-pay': 'Overtime Pay Calculator',
+  'freelance-hourly-rate': 'Freelance Hourly Rate Calculator',
+  'electricity-bill': 'Electricity Bill Calculator',
+  'tip-split': 'Tip Split Calculator',
+  'cgpa-to-percent': 'CGPA to Percentage',
+  'gpa-calculator': 'GPA Calculator',
+  'marks-percentage': 'Marks Percentage Calculator',
+  'exam-grade-calculator': 'Exam Grade Calculator',
+  'attendance-calculator': 'Attendance Calculator',
+  'study-hours-calculator': 'Study Hours Calculator',
+  'final-exam-marks': 'Final Exam Marks Calculator',
+  'class-rank-calculator': 'Class Rank Calculator',
+  'word-counter': 'Word & Character Counter',
+  'case-converter': 'Case Converter & Text Cleaner',
+  'text-diff': 'Text Difference Checker',
+  'duplicate-text-finder': 'Duplicate Text Finder',
+  'line-break-remover': 'Line Break Remover',
+  'reading-time-calculator': 'Reading Time Calculator',
+  'word-frequency-counter': 'Word Frequency Counter',
+  'list-cleaner': 'List Cleaner',
+  'fancy-text': 'Fancy Text Generator',
+  'lorem': 'Lorem Ipsum Generator',
+  'num-words': 'Number to Words',
+  'typing-test': 'Typing Speed Test',
+  'notepad': 'Online Notepad',
+  'markdown-pdf': 'Markdown Editor',
+  'base64-morse': 'Base64 & Morse Converter',
+  'device-mockup': 'Device Mockup Generator',
+  'quote-card': 'Quote Card Maker',
+  'meme-generator': 'Meme Generator',
+  'circle-dp': 'Circle DP Maker',
+  'palette-extractor': 'Color Palette Generator',
+  'color-picker': 'Color Picker',
+  'favicon': 'Favicon Generator',
+  'reels-safe-zone': 'Reels Safe Zone Checker',
+  'youtube-thumbnail-resizer': 'YouTube Thumbnail Resizer',
+  'social-media-image-size-checker': 'Social Media Image Size Checker',
+  'instagram-caption-formatter': 'Instagram Caption Formatter',
+  'hashtag-counter': 'Hashtag Counter',
+  'whatsapp-direct': 'WhatsApp Direct Link',
+  'resume': 'Resume Builder',
+  'biodata-maker': 'Biodata Maker',
+  'invoice-generator': 'Invoice Generator',
+  'agreement-generator': 'Agreement Generator',
+  'signature-pad': 'Digital Signature Pad',
+  'qr-generator': 'QR Code Generator',
+  'bulk-codes': 'Bulk QR & Barcode Generator',
+  'json-tools': 'JSON / CSV Converter',
+  'xml-formatter': 'XML Formatter',
+  'sql-formatter': 'SQL Formatter',
+  'code-format': 'Code Formatter',
+  'html-entity-encoder': 'HTML Entity Encoder',
+  'regex-tester': 'Regex Tester',
+  'jwt-hash': 'JWT & Hash Generator',
+  'css-gen': 'CSS Generator',
+  'schema-gen': 'Schema Markup Generator',
+  'cron-generator': 'Cron Expression Generator',
+  'unix-timestamp': 'Unix Timestamp Converter',
+  'url-encoder': 'URL Encoder & UTM Builder',
+  'password-generator': 'Strong Password Generator',
+  'dns-lookup': 'DNS Lookup',
+  'ip-lookup': 'IP Lookup',
+  'user-agent-parser': 'User Agent Parser',
+  'robots-txt-generator': 'Robots.txt Generator',
+  'htaccess-generator': '.htaccess Generator',
+  'land-converter': 'Land Unit Converter',
+  'construction-calc': 'Construction Calculator',
+  'gold-calc': 'Gold Price Calculator',
+  'age-date': 'Age & Date Difference Calculator',
+  'calendar-converter': 'Calendar Converter',
+  'time-tools': 'Stopwatch / Timer & World Clock',
+  'time-zone-meeting-planner': 'Time Zone Meeting Planner',
+  'unit-converter': 'All-in-One Unit Converter',
+  'bmi': 'BMI Calculator',
+};
+function applyToolDisplayNames() {
+  // Re-apply after every tools-*.js dictionary merge so late files cannot
+  // restore an old category label.
+  Object.keys(CAT_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], CAT_I18N[l]); });
+  document.querySelectorAll('.tab-btn[data-route]').forEach((b) => {
+    const name = TOOL_DISPLAY_NAMES[b.dataset.route];
+    const label = b.querySelector('[data-i18n]');
+    const key = label && label.dataset.i18n;
+    if (!name || !key) return;
+    Object.keys(I18N).forEach((l) => {
+      const cur = I18N[l][key];
+      // Keep real translations; replace raw slugs/missing values.
+      if (!cur || /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(cur)) I18N[l][key] = name;
+    });
+    I18N.en[key] = name;
+  });
+}
+
 /* ==========================================================================
    2. GENERIC HELPERS
    ========================================================================== */
@@ -1017,6 +1179,13 @@ const ROUTES = [
 document.querySelectorAll('.tab-btn[data-route]').forEach((b) => {
   if (!ROUTES.includes(b.dataset.route)) ROUTES.push(b.dataset.route);
 });
+// Drop stale entries whose tab no longer exists (removed/merged tools).
+for (let i = ROUTES.length - 1; i >= 0; i--) {
+  if (!document.querySelector('.tab-btn[data-route="' + ROUTES[i] + '"]')) ROUTES.splice(i, 1);
+}
+// Old bookmarked IDs keep working by mapping to the tool that replaced them.
+const TOOL_ALIASES = { 'pdf-gray': 'pdf-to-grayscale', 'image-metadata-editor': 'exif-viewer' };
+const resolveTool = (id) => TOOL_ALIASES[id] || id;
 const tools = [];
 
 /* ---- Lazy libraries: fetched only when their tool tab is first opened ----
@@ -1094,7 +1263,7 @@ const TOOL_SUB_KEYS = {
   'signature-pad': 'sig.desc', 'invoice-generator': 'inv.desc', 'markdown-pdf': 'md.desc',
   'json-tools': 'js.desc', 'regex-tester': 'rx.desc', 'jwt-hash': 'jwt.desc',
   filters: 'flt.desc', 'flip-rotate': 'fr.desc', favicon: 'fic.desc', collage: 'col.desc', redact: 'rd.desc',
-  'pdf-meta': 'pm.desc', 'pdf-reverse': 'pr.desc', 'pdf-gray': 'pg.desc', 'table-csv': 'tc.desc',
+  'pdf-meta': 'pm.desc', 'pdf-reverse': 'pr.desc', 'table-csv': 'tc.desc',
   'fancy-text': 'ft.desc', tts: 'tts.desc', stt: 'stt.desc', lorem: 'lm.desc', 'num-words': 'nw.desc',
   bmi: 'bm.desc', 'tip-split': 'ts.desc', 'aspect-dpi': 'ad.desc', 'css-gen': 'cg.desc',
   'code-format': 'cf.desc', 'base64-morse': 'bcm.desc',
@@ -1113,7 +1282,7 @@ const TOOL_SUB_KEYS = {
   'discount': 'discount.desc', 'markup': 'markup.desc', 'freelance-hourly-rate': 'freelance-hourly-rate.desc',
   'svg-to-png': 'svg-to-png.desc', 'webp-to-png': 'webp-to-png.desc', 'image-color-replacement': 'image-color-replacement.desc',
   'image-dpi-changer': 'image-dpi-changer.desc', 'heic-to-jpg': 'heic-to-jpg.desc', 'pdf-to-grayscale': 'pdf-to-grayscale.desc',
-  'image-to-excel': 'image-to-excel.desc', 'image-metadata-editor': 'image-metadata-editor.desc',
+  'image-to-excel': 'image-to-excel.desc',
   'cron-generator': 'cron-generator.desc', 'unix-timestamp': 'unix-timestamp.desc', 'dns-lookup': 'dns-lookup.desc', 'ip-lookup': 'ip-lookup.desc',
   'user-agent-parser': 'user-agent-parser.desc', 'robots-txt-generator': 'robots-txt-generator.desc', 'htaccess-generator': 'htaccess-generator.desc',
   'html-entity-encoder': 'html-entity-encoder.desc', 'xml-formatter': 'xml-formatter.desc', 'sql-formatter': 'sql-formatter.desc',
@@ -1327,7 +1496,7 @@ function setupCompare(tool) {
 
 /* ======================= FAVORITES (pinned tools) ========================== */
 let favorites = new Set();
-try { favorites = new Set(JSON.parse(localStorage.getItem('pf-favs') || '[]')); } catch (e) { favorites = new Set(); }
+try { favorites = new Set(JSON.parse(localStorage.getItem('pf-favs') || '[]').map(resolveTool)); } catch (e) { favorites = new Set(); }
 
 function saveFavorites() {
   try { localStorage.setItem('pf-favs', JSON.stringify([...favorites])); } catch (e) { /* storage blocked */ }
@@ -1337,6 +1506,7 @@ function openToolPage(slug) {
   openToolBySlug(slug, true);
 }
 function openToolBySlug(slug, keepFilter) {
+  slug = resolveTool(slug);
   if (!keepFilter) {
     activeCategory = 'all';
     const input = document.getElementById('tool-search');
@@ -1699,9 +1869,14 @@ let searchHandoff = null;
 const CATEGORY_DEFS = [
   { key: 'image', i18n: 'find.imageTools', sub: 'find.imageToolsSub', icon: 'image' },
   { key: 'pdf', i18n: 'find.pdfTools', sub: 'find.pdfToolsSub', icon: 'file-text' },
+  { key: 'media', i18n: 'find.mediaTools', sub: 'find.mediaToolsSub', icon: 'film' },
+  { key: 'finance', i18n: 'find.financeTools', sub: 'find.financeToolsSub', icon: 'wallet' },
+  { key: 'education', i18n: 'find.eduTools', sub: 'find.eduToolsSub', icon: 'graduation-cap' },
   { key: 'text', i18n: 'find.textCalc', sub: 'find.textCalcSub', icon: 'type' },
-  { key: 'daily', i18n: 'find.daily', sub: 'find.dailySub', icon: 'wrench' },
+  { key: 'design', i18n: 'find.designTools', sub: 'find.designToolsSub', icon: 'palette' },
+  { key: 'docs', i18n: 'find.docsTools', sub: 'find.docsToolsSub', icon: 'briefcase' },
   { key: 'dev', i18n: 'find.dev', sub: 'find.devSub', icon: 'code' },
+  { key: 'daily', i18n: 'find.daily', sub: 'find.dailySub', icon: 'wrench' },
 ];
 
 function setView(mode) {
@@ -1948,6 +2123,7 @@ function initBottomNav() {
 
 let currentToolId = null;
 function showTool(id) {
+  id = resolveTool(id);
   const targetTab = document.querySelector('.tab-btn[data-route="' + id + '"]');
   if (targetTab && targetTab.classList.contains('filtered-out')) {
     activeCategory = 'all';
@@ -1995,7 +2171,7 @@ function route() {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     currentToolId = null;
   };
-  const toolRoute = (kind === 'tool' && ROUTES.includes(arg)) || (kind !== 'tool' && ROUTES.includes(kind));
+  const toolRoute = (kind === 'tool' && ROUTES.includes(resolveTool(arg))) || (kind !== 'tool' && ROUTES.includes(resolveTool(kind)));
   if (!toolRoute) returnHash = current;
   if (kind === 'home' || kind === '') { hideAll(); applyLibraryView('home'); return; }
   if (kind === 'library' || kind === 'view-all' || kind === 'all') {
@@ -2009,10 +2185,10 @@ function route() {
     return;
   }
   if (kind === 'tool') {
-    if (ROUTES.includes(arg)) { showTool(arg); return; }
+    if (ROUTES.includes(resolveTool(arg))) { showTool(resolveTool(arg)); return; }
     hideAll(); applyLibraryView('home'); return;
   }
-  if (ROUTES.includes(kind)) { showTool(kind); return; }
+  if (ROUTES.includes(resolveTool(kind))) { showTool(resolveTool(kind)); return; }
   hideAll(); applyLibraryView('home');
 }
 
@@ -2075,13 +2251,14 @@ async function init() {
   // Deep link: a /tools/<slug>/ page opens its tool when the URL has no hash.
   // Any existing hash (home, library, category, another tool) wins, so a
   // refresh never reopens a tool the visitor already navigated away from.
-  if (PF_TOOL_SLUG && ROUTES.includes(PF_TOOL_SLUG) && !window.location.hash) {
-    const tab = document.querySelector('.tab-btn[data-route="' + PF_TOOL_SLUG + '"]');
+  const pageSlug = resolveTool(PF_TOOL_SLUG);
+  if (PF_TOOL_SLUG && ROUTES.includes(pageSlug) && !window.location.hash) {
+    const tab = document.querySelector('.tab-btn[data-route="' + pageSlug + '"]');
     if (tab) tab.classList.remove('filtered-out');
-    window.location.hash = '#/tool/' + PF_TOOL_SLUG;
+    window.location.hash = '#/tool/' + pageSlug;
   }
   try {
-    const toolParam = new URLSearchParams(location.search).get('t');
+    const toolParam = resolveTool(new URLSearchParams(location.search).get('t') || '');
     if (toolParam && ROUTES.includes(toolParam)) {
       openToolBySlug(toolParam);
       // Per-tool <title>/description so the page is not a generic duplicate.
@@ -2108,6 +2285,7 @@ async function init() {
   applyFilters();
 
   // Apply saved language, or auto-detect the visitor's language on first visit.
+  applyToolDisplayNames();
   bootLang();
 
   // Clipboard fallback: if the native file picker is unavailable (some

@@ -45,7 +45,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/redact/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/pdf-meta/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/pdf-reverse/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/pdf-gray/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/table-csv/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/fancy-text/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/tts/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -115,7 +114,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/heic-to-jpg/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/pdf-to-grayscale/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/image-to-excel/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/image-metadata-editor/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/cron-generator/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/unix-timestamp/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/tools/dns-lookup/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -185,7 +183,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/redact/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf-meta/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf-reverse/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf-gray/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/table-csv/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/fancy-text/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/tts/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -255,7 +252,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/heic-to-jpg/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/pdf-to-grayscale/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/image-to-excel/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/image-metadata-editor/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/cron-generator/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/unix-timestamp/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/en/dns-lookup/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -325,7 +321,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/redact/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf-meta/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf-reverse/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf-gray/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/table-csv/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/fancy-text/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/tts/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -395,7 +390,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/heic-to-jpg/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/pdf-to-grayscale/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/image-to-excel/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/image-metadata-editor/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/cron-generator/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/unix-timestamp/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/hi/dns-lookup/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -465,7 +459,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/redact/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf-meta/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf-reverse/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf-gray/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/table-csv/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/fancy-text/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/tts/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -535,7 +528,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/heic-to-jpg/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/pdf-to-grayscale/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/image-to-excel/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/image-metadata-editor/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/cron-generator/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/unix-timestamp/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ur/dns-lookup/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -605,7 +597,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/redact/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf-meta/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf-reverse/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf-gray/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/table-csv/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/fancy-text/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/tts/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -675,7 +666,6 @@
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/heic-to-jpg/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/pdf-to-grayscale/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/image-to-excel/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/image-metadata-editor/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/cron-generator/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/unix-timestamp/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freetoolsproz-lgtm.github.io/FreeToolsPro/ar/dns-lookup/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
