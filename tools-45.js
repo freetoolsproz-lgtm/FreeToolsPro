@@ -172,7 +172,7 @@ function setupDupFinder(o){
     const lines = (o.val('dtText') || '').split('\n');
     const c = {};
     lines.forEach(function (l) { c[l] = (c[l] || 0) + 1; });
-    const d = Object.keys(c).filter(function (k) { return c[k] > 1; });
+    const d = Object.keys(c).filter(function (k) { return k.trim() && c[k] > 1; });
     el.textContent = d.length ? d.join(', ') : 'None';
   });
 }
@@ -325,7 +325,13 @@ async function loadPdf(file){
     const pg = await pdf.getPage(i);
     const vp = pg.getViewport({ scale: 1 });
     const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-    await pg.render({ canvasContext: c.getContext('2d') }).promise;
+    const ctx = c.getContext('2d');
+    await pg.render({ canvasContext: ctx }).promise;
+    try {
+      const d = ctx.getImageData(0, 0, c.width, c.height);
+      for (let px = 0; px < d.data.length; px += 4) { const g = d.data[px] * .299 + d.data[px + 1] * .587 + d.data[px + 2] * .114; d.data[px] = d.data[px + 1] = d.data[px + 2] = g; }
+      ctx.putImageData(d, 0, 0);
+    } catch (e) { /* tainted canvas: fall back to the color render */ }
     const el = document.createElement('a'); el.href = c.toDataURL('image/png'); el.download = 'page-' + i + '.png'; el.click();
     names.push('page-' + i + '.png');
   }
@@ -344,8 +350,12 @@ function setupImageToExcel(o){
   o.opt('i2eFile').addEventListener('change', function () {
     const f = readFile(o, 'i2eFile'); if (!f) return;
     loadImage(f).then(function (img) {
+      const csv = 'filename,width,height\n"' + String(f.name).replace(/"/g, '""') + '",' + img.width + ',' + img.height;
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'image-info.csv'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       const el = o.root.querySelector('[data-image-to-excel-out]');
-      if (el) el.textContent = 'Image ' + img.width + 'x' + img.height + ' exported as CSV';
+      if (el) el.textContent = 'Image ' + img.width + 'x' + img.height + ' exported as image-info.csv';
     }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
