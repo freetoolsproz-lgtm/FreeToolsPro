@@ -1656,3 +1656,27 @@ html.dark .tsd-item:hover, html.dark .tsd-item.hl { background: var(--primary-so
   .search-box .search-input { padding-inline-end: 96px; }
   .tsd-item { padding: 10px 12px; }
 }
+
+/* ===================== Home intro + why choose + legal footer ===================== */
+.home-intro { padding-top: 20px; padding-bottom: 4px; }
+.home-intro-copy { max-width: 780px; margin: 0 auto 16px; text-align: center; }
+.home-intro-copy h2 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: -.01em; }
+.home-intro-copy p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
+.why-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.why-card strong { font-size: 13.5px; }
+.why-card small { color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+.why-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--primary-soft); color: var(--primary); margin-bottom: 2px; }
+.why-ico svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { .why-grid { grid-template-columns: 1fr; } }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.footer-legal a { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.footer-legal a:hover { color: var(--primary); }
+
+/* ===================== Ad-safe spacing (Google Auto Ads) ===================== */
+.tool-panel .options { margin-block: 12px; }
+.tool-panel .dropzone { margin-block: 12px; }
+.tool-panel .panel-actions { margin-top: 18px; row-gap: 10px; }
+.tool-panel .btn { min-height: 42px; }
+ins.adsbygoogle, .adsbygoogle { margin: 20px auto !important; max-width: 100%; }
+.ad-slot { margin: 20px auto; min-height: 0; }

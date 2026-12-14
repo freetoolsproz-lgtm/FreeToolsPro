@@ -3,4 +3,7 @@ Allow: /
 
 Disallow: /admin/
 
+User-agent: Mediapartners-Google
+Allow: /
+
 Sitemap: https://freetoolspro.app/sitemap.xml

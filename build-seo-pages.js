@@ -17,15 +17,30 @@ const BASE_URL = 'https://freetoolspro.app';
 const ROOT = __dirname;
 const LANGS = ['en', 'hi', 'ur', 'ar'];
 const CAT_LABEL = {
-  image: 'Image Tools', pdf: 'PDF Tools', text: 'Text & Calculators',
-  daily: 'Daily Utilities', dev: 'Developer Tools',
+  image: 'Image Tools', pdf: 'PDF Tools', media: 'Video & Audio Tools',
+  finance: 'Finance & Business Tools', education: 'Student & Education Tools',
+  text: 'Text & Writing Tools', design: 'Design & Social Media Tools',
+  docs: 'Documents & Office Tools', dev: 'Developer & SEO Tools',
+  daily: 'Daily Utility Tools',
 };
 const CAT_BENEFIT = {
-  image: 'Fast Private Image Editing',
-  pdf: 'Free PDF Tools Online',
-  text: 'Free Text & Calculator Tools',
-  daily: 'Free Everyday Browser Tools',
-  dev: 'Free Developer Tools Online',
+  image: 'Fast Private Image Editing', pdf: 'Free PDF Tools Online',
+  media: 'Free Video & Audio Tools', finance: 'Free Finance Calculators',
+  education: 'Free Student & Study Tools', text: 'Free Text & Writing Tools',
+  design: 'Free Design & Social Tools', docs: 'Free Document & Office Tools',
+  dev: 'Free Developer Tools Online', daily: 'Free Everyday Browser Tools',
+};
+const CAT_CONTEXT = {
+  image: { who: 'designers, students, online sellers and anyone who edits photos', verb: 'edit, convert and optimise images', extra: 'Every image is drawn on a canvas inside your browser, so nothing is uploaded.' },
+  pdf: { who: 'students, offices and anyone who works with documents', verb: 'merge, split, compress and edit PDF files', extra: 'PDF files are read and rewritten locally with pdf-lib and pdf.js.' },
+  media: { who: 'creators, teachers and anyone recording audio or video', verb: 'record, trim and convert media', extra: 'Recording and conversion happen on your device using the browser Media APIs.' },
+  finance: { who: 'students, freelancers, shoppers and small businesses', verb: 'calculate prices, loans, interest and earnings', extra: 'Every result updates as you type, so you can compare options quickly.' },
+  education: { who: 'students, parents and teachers', verb: 'calculate grades, attendance and study plans', extra: 'It is handy for checking results before an exam or planning study hours.' },
+  text: { who: 'writers, students, editors and developers', verb: 'format, count and clean text', extra: 'Your text never leaves the page - it is processed with plain JavaScript.' },
+  design: { who: 'creators, marketers and social media users', verb: 'design posts, thumbnails and captions', extra: 'Everything is rendered in the browser, so drafts stay private.' },
+  docs: { who: 'job seekers, freelancers and small offices', verb: 'create documents, invoices and codes', extra: 'Generated files are created on your device and downloaded directly.' },
+  dev: { who: 'developers, testers and SEO specialists', verb: 'format code and data, check text and build meta files', extra: 'It is a quick utility belt for debugging without leaving the browser.' },
+  daily: { who: 'everyone for everyday tasks', verb: 'convert units, dates and prices', extra: 'It is built to be fast on a phone as well as on a desktop.' },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -74,40 +89,68 @@ function metaDesc(t) {
     '100% browser-based: private, fast and works on mobile.';
   return clamp(base, 140, 155);
 }
-function overview(t) {
-  return t.name + ' is a free, private, browser-based tool. ' + (t.desc || '') +
-    ' Everything runs on your device - no upload and no sign-up.';
+function catInfo(t) {
+  return CAT_CONTEXT[t.cat] || { who: 'anyone', verb: 'use this tool', extra: '' };
 }
-function steps() {
+function aboutText(t) {
+  const c = catInfo(t);
+  const kw = (t.search || '').split(' ').filter(Boolean).slice(0, 4).join(', ');
+  return t.name + ' is a free, browser-based ' + (CAT_LABEL[t.cat] || 'online tool') + ' built for ' + c.who + '. '
+    + (t.desc ? t.desc + ' ' : '')
+    + 'You can ' + c.verb + ' directly in ' + t.name + ' without installing an app or creating an account. '
+    + c.extra + ' '
+    + 'Because everything runs client-side, your files and text are processed on your own device and are never sent to a server. '
+    + (kw ? 'It covers ' + kw + ' and similar tasks. ' : '')
+    + t.name + ' is part of FreeToolsPro, a collection of 100+ free utilities that work on Android, iPhone, tablets and desktop browsers.';
+}
+function steps(t) {
+  const c = catInfo(t);
   return [
-    'Open the tool and add your file or enter your text.',
-    'Adjust the options on screen.',
-    'Preview the result.',
-    'Download or copy the output.',
+    'Open ' + t.name + ' from the tools library - no sign-up or download is needed.',
+    'Add your file or paste your text, then adjust the options shown on screen.',
+    'Check the preview or result and ' + c.verb + ' as needed.',
+    'Download or copy the finished output - it is ready instantly.',
   ];
 }
 function faqs(t) {
+  const c = catInfo(t);
   return [
-    ['Is ' + t.name + ' free to use?', 'Yes. ' + t.name + ' is completely free on Free Tools Pro, with no sign-up and no watermark.'],
-    ['Is my data safe with ' + t.name + '?', 'Yes. It runs 100% in your browser - your files are never uploaded to a server.'],
-    ['Does ' + t.name + ' work on mobile?', 'Yes. It works on Android, iPhone, tablet and desktop in any modern browser.'],
+    ['Is ' + t.name + ' free to use?', 'Yes. ' + t.name + ' is completely free on FreeToolsPro, with no sign-up, no watermark and no hidden limit.'],
+    ['Is my data safe with ' + t.name + '?', 'Yes. ' + t.name + ' runs 100% in your browser. Your files and text are processed on your device and are never uploaded to a server.'],
+    ['Does ' + t.name + ' work on mobile?', 'Yes. It works on Android, iPhone, tablet and desktop in any modern browser, and the layout adapts to small screens.'],
+    ['Do I need to install anything?', 'No. ' + t.name + ' is a web tool - just open the page and start. It also works offline after the page has loaded once.'],
+    ['What can I do with ' + t.name + '?', (t.desc || 'It is a quick browser utility') + ' It is designed for ' + c.who + '.'],
   ];
 }
 
 /* ---------------------------- SEO section HTML -------------------------- */
 function seoSection(t) {
   const catHref = '../../#/category/' + t.cat + '-tools';
+  const related = TOOLS.filter((x) => x.cat === t.cat && x.slug !== t.slug).slice(0, 3);
+  const faqHtml = faqs(t).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ');
+  const features = [
+    'Runs 100% client-side - no files are uploaded to a server.',
+    'Free to use, with no account, watermark or daily limit.',
+    'Works on mobile and desktop in any modern browser.',
+    'Instant results - processing happens on your device.',
+    'Your privacy: nothing is stored after you close the page.',
+  ];
   return `
     <!-- ================= STATIC SEO CONTENT (Googlebot-readable) ========== -->
     <section class="tool-seo" aria-label="About this tool">
       <div class="tool-seo-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> <span class="sep">›</span> <a href="${catHref}">${CAT_LABEL[t.cat]}</a> <span class="sep">›</span> <span>${esc(t.name)}</span></nav>
         <h1>${esc(t.name)}</h1>
-        <p>${esc(overview(t))}</p>
+        <h2>About This Tool</h2>
+        <p>${esc(aboutText(t))}</p>
         <h2>How to Use</h2>
-        <ol>${steps().map((s) => '<li>' + esc(s) + '</li>').join('')}</ol>
+        <ol>${steps(t).map((s) => '<li>' + esc(s) + '</li>').join('')}</ol>
+        <h2>Key Features &amp; Privacy</h2>
+        <ul>${features.map((f) => '<li>' + esc(f) + '</li>').join('')}</ul>
+        <p>${esc(t.name)} is a private alternative to upload-based websites: your data stays with you, and the tool keeps working without a connection once it has loaded.</p>
         <h2>FAQs</h2>
-        ${faqs(t).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${faqHtml}
+        ${related.length ? '<h2>Related Tools</h2>\n        <ul class="tool-seo-related">' + related.map((x) => '<li><a href="../' + x.slug + '/">' + esc(x.name) + '</a></li>').join('') + '</ul>' : ''}
         <a class="tool-seo-back" href="../../#/library">← All Tools</a>
         <a class="tool-seo-back" href="${catHref}">${CAT_LABEL[t.cat]}</a>
       </div>
@@ -231,7 +274,7 @@ for (const lang of LANGS) {
   add(BASE_URL + '/' + lang + '/', 'weekly', '0.7');
   for (const t of TOOLS) add(BASE_URL + '/' + lang + '/' + t.slug + '/', 'weekly', '0.6');
 }
-for (const name of ['privacy', 'about', 'contact', 'terms']) add(BASE_URL + '/' + name + '/', 'monthly', '0.3');
+for (const name of ['privacy', 'about', 'contact', 'terms', 'disclaimer']) add(BASE_URL + '/' + name + '/', 'monthly', '0.3');
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -239,7 +282,7 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-const robots = 'User-agent: *\nAllow: /\n\nDisallow: /admin/\n\nSitemap: ' + BASE_URL + '/sitemap.xml\n';
+const robots = 'User-agent: *\nAllow: /\n\nDisallow: /admin/\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: ' + BASE_URL + '/sitemap.xml\n';
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
 
 console.log('Tool pages created:', pages);

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="robots" content="noindex, follow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#4f46e5" />
@@ -14,10 +15,10 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
 
   <!-- ===================== SEO ===================== -->
-  <title>FreeToolsPro — 100+ Free Online Image, PDF, Text &amp; Developer Tools</title>
-  <meta name="description" content="Convert, compress, resize, merge and split images and PDFs entirely in your browser. 100% private — your files never leave your device. No uploads, no watermarks, no sign-up." />
+  <title>FreeToolsPro All-in-One Download — 100+ Free Online Image, PDF, Text &amp; Developer Tools</title>
+  <meta name="description" content="FreeToolsPro All-in-One: a single-file copy of the toolkit for offline use." />
   <meta name="keywords" content="image converter, webp converter, image compressor, image resizer, exif remover, image to pdf, merge pdf, split pdf, pdf to jpg, private, client-side, offline" />
-  <meta name="robots" content="index, follow" />
+  
   <link rel="canonical" href="https://freetoolspro.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="FreeToolsPro — 100+ Free Online Tools" />
@@ -1720,6 +1721,30 @@ html.dark .tsd-item:hover, html.dark .tsd-item.hl { background: var(--primary-so
   .tsd-item { padding: 10px 12px; }
 }
 
+/* ===================== Home intro + why choose + legal footer ===================== */
+.home-intro { padding-top: 20px; padding-bottom: 4px; }
+.home-intro-copy { max-width: 780px; margin: 0 auto 16px; text-align: center; }
+.home-intro-copy h2 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: -.01em; }
+.home-intro-copy p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
+.why-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.why-card strong { font-size: 13.5px; }
+.why-card small { color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+.why-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--primary-soft); color: var(--primary); margin-bottom: 2px; }
+.why-ico svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { .why-grid { grid-template-columns: 1fr; } }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.footer-legal a { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.footer-legal a:hover { color: var(--primary); }
+
+/* ===================== Ad-safe spacing (Google Auto Ads) ===================== */
+.tool-panel .options { margin-block: 12px; }
+.tool-panel .dropzone { margin-block: 12px; }
+.tool-panel .panel-actions { margin-top: 18px; row-gap: 10px; }
+.tool-panel .btn { min-height: 42px; }
+ins.adsbygoogle, .adsbygoogle { margin: 20px auto !important; max-width: 100%; }
+.ad-slot { margin: 20px auto; min-height: 0; }
+
   </style>
 
   <!-- ===================== Client-side libraries =====================
@@ -1991,6 +2016,15 @@ const BN_I18N = {
   ar: { 'find.searchAll': 'ابحث في كل الأدوات', 'bn.home': 'الرئيسية', 'bn.tools': 'كل الأدوات', 'bn.categories': 'الفئات', 'bn.search': 'بحث', 'bn.searchPlaceholder': 'ابحث في كل الأدوات…', 'bn.noResults': 'لا توجد أدوات', 'bn.close': 'إغلاق', 'bn.nav': 'التنقل للجوال' },
 };
 Object.keys(BN_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], BN_I18N[l]); });
+
+/* Homepage intro / why-choose / legal footer strings. */
+const HOME_I18N = {
+  en: { 'home.introTitle': 'What is FreeToolsPro?', 'home.introText': 'FreeToolsPro is a collection of 100+ free online tools for images, PDFs, video and audio, finance, education, text, design, documents, developers and everyday tasks. Every tool runs entirely in your browser, so your files never leave your device - no uploads, no sign-up and no watermarks.', 'home.whyPrivateT': '100% Private', 'home.whyPrivateD': 'Files are processed on your device and never uploaded to a server.', 'home.whyFastT': 'Fast & Free', 'home.whyFastD': 'No account, no payment and no waiting - results appear instantly.', 'home.whyMobileT': 'Works Everywhere', 'home.whyMobileD': 'Designed for phones, tablets and desktop browsers.', 'footer.privacyPolicy': 'Privacy Policy', 'footer.aboutUs': 'About Us', 'footer.contactUs': 'Contact Us', 'footer.terms': 'Terms of Service', 'footer.disclaimer': 'Disclaimer' },
+  hi: { 'home.introTitle': 'FreeToolsPro کیا ہے؟', 'home.introText': 'FreeToolsPro 100+ مفت آن لائن ٹولز کا مجموعہ ہے - تصاویر، PDF، ویڈیو اور آڈیو، فنانس، تعلیم، متن، ڈیزائن، دستاویزات، ڈویلپر اور روزمرہ کاموں کے لیے۔ ہر ٹول مکمل طور پر آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں کبھی آپ کے آلے سے باہر نہیں جاتیں - کوئی اپلوڈ، کوئی سائن اپ اور کوئی واٹر مارک نہیں۔', 'home.whyPrivateT': '100% نجی', 'home.whyPrivateD': 'فائلیں آپ کے آلے پر پروسیس ہوتی ہیں اور سرور پر اپلوڈ نہیں ہوتیں۔', 'home.whyFastT': 'تیز اور مفت', 'home.whyFastD': 'نہ اکاؤنٹ، نہ ادائیگی اور نہ انتظار - نتیجہ فوراً ملتا ہے۔', 'home.whyMobileT': 'ہر جگہ کام کرتا ہے', 'home.whyMobileD': 'فون، ٹیبلٹ اور ڈیسک ٹاپ براؤزر کے لیے ڈیزائن کیا گیا۔', 'footer.privacyPolicy': 'پرائیویسی پالیسی', 'footer.aboutUs': 'ہمارے بارے میں', 'footer.contactUs': 'ہم سے رابطہ', 'footer.terms': 'شرائط و ضوابط', 'footer.disclaimer': 'وضاحت' },
+  ur: { 'home.introTitle': 'FreeToolsPro کیا ہے؟', 'home.introText': 'FreeToolsPro 100+ مفت آن لائن ٹولز کا مجموعہ ہے - تصاویر، PDF، ویڈیو اور آڈیو، فنانس، تعلیم، متن، ڈیزائن، دستاویزات، ڈویلپر اور روزمرہ کاموں کے لیے۔ ہر ٹول مکمل طور پر آپ کے براؤزر میں چلتا ہے، اس لیے آپ کی فائلیں کبھی آپ کے آلے سے باہر نہیں جاتیں - کوئی اپلوڈ، کوئی سائن اپ اور کوئی واٹر مارک نہیں۔', 'home.whyPrivateT': '100% نجی', 'home.whyPrivateD': 'فائلیں آپ کے آلے پر پروسیس ہوتی ہیں اور سرور پر اپلوڈ نہیں ہوتیں۔', 'home.whyFastT': 'تیز اور مفت', 'home.whyFastD': 'نہ اکاؤنٹ، نہ ادائیگی اور نہ انتظار - نتیجہ فوراً ملتا ہے۔', 'home.whyMobileT': 'ہر جگہ کام کرتا ہے', 'home.whyMobileD': 'فون، ٹیبلٹ اور ڈیسک ٹاپ براؤزر کے لیے ڈیزائن کیا گیا۔', 'footer.privacyPolicy': 'پرائیویسی پالیسی', 'footer.aboutUs': 'ہمارے بارے میں', 'footer.contactUs': 'ہم سے رابطہ', 'footer.terms': 'شرائط و ضوابط', 'footer.disclaimer': 'وضاحت' },
+  ar: { 'home.introTitle': 'ما هو FreeToolsPro؟', 'home.introText': 'FreeToolsPro مجموعة من أكثر من 100 أداة مجانية للصور وملفات PDF والفيديو والصوت والحسابات والتعليم والنصوص والتصميم والمستندات والمطورين والمهام اليومية. تعمل كل أداة بالكامل في متصفحك، لذا لا تغادر ملفاتك جهازك أبداً - بلا رفع وبلا تسجيل وبلا علامات مائية.', 'home.whyPrivateT': 'خاصة 100%', 'home.whyPrivateD': 'تُعالج الملفات على جهازك ولا تُرفع إلى أي خادم.', 'home.whyFastT': 'سريعة ومجانية', 'home.whyFastD': 'بلا حساب وبلا دفع وبلا انتظار - النتائج فورية.', 'home.whyMobileT': 'تعمل في كل مكان', 'home.whyMobileD': 'مصممة للهواتف والأجهزة اللوحية ومتصفحات الحاسوب.', 'footer.privacyPolicy': 'سياسة الخصوصية', 'footer.aboutUs': 'من نحن', 'footer.contactUs': 'اتصل بنا', 'footer.terms': 'شروط الخدمة', 'footer.disclaimer': 'إخلاء المسؤولية' },
+};
+Object.keys(HOME_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], HOME_I18N[l]); });
 
 /* Category labels for the 10-category layout (merged into the dictionaries). */
 const CAT_I18N = {
@@ -10147,6 +10181,31 @@ function initPremiumUI() {
       <div class="fav-row"></div>
     </div>
 
+    <!-- ==================== INTRO + WHY CHOOSE ==================== -->
+    <section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
+      <div class="home-intro-copy">
+        <h2 id="home-intro-title" data-i18n="home.introTitle">What is FreeToolsPro?</h2>
+        <p data-i18n="home.introText">FreeToolsPro is a collection of 100+ free online tools for images, PDFs, video and audio, finance, education, text, design, documents, developers and everyday tasks. Every tool runs entirely in your browser, so your files never leave your device - no uploads, no sign-up and no watermarks.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="shield-check"></i></span>
+          <strong data-i18n="home.whyPrivateT">100% Private</strong>
+          <small data-i18n="home.whyPrivateD">Files are processed on your device and never uploaded to a server.</small>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="zap"></i></span>
+          <strong data-i18n="home.whyFastT">Fast &amp; Free</strong>
+          <small data-i18n="home.whyFastD">No account, no payment and no waiting - results appear instantly.</small>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="smartphone"></i></span>
+          <strong data-i18n="home.whyMobileT">Works Everywhere</strong>
+          <small data-i18n="home.whyMobileD">Designed for phones, tablets and desktop browsers.</small>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== HOME CATEGORY CARDS ==================== -->
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
       <div class="home-cat-head our-tools-head">
@@ -13166,6 +13225,13 @@ line two</textarea></label>
           <p data-i18n="premium.footerNote">No server uploads. No paid APIs. Everything runs in your browser.</p>
           <p class="footer-copy" data-i18n="footer.rights">© 2026 FreeToolsPro. Built for privacy.</p></div>
       </div>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="privacy/" data-i18n="footer.privacyPolicy">Privacy Policy</a>
+        <a href="about/" data-i18n="footer.aboutUs">About Us</a>
+        <a href="contact/" data-i18n="footer.contactUs">Contact Us</a>
+        <a href="terms/" data-i18n="footer.terms">Terms of Service</a>
+        <a href="disclaimer/" data-i18n="footer.disclaimer">Disclaimer</a>
+      </nav>
     </div>
   </footer>
 

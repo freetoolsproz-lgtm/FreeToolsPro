@@ -83,6 +83,11 @@
   <script src="tools-form.js?v=20261213u" defer></script>
   <script src="tools-45.js?v=20261213u" defer></script>
   <script src="ui-premium.js?v=20261213u" defer></script>
+  <!-- ===================== Google AdSense =====================
+       Paste your AdSense verification snippet below and replace
+       pub-XXXXXXXXXXXXXXXX with your publisher ID:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  ============================================================ -->
 </head>
 
 <body class="min-h-screen antialiased selection:bg-indigo-500/30">
@@ -250,6 +255,31 @@
       <div class="fav-heading"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="fav.title">Favorites</span></div>
       <div class="fav-row"></div>
     </div>
+
+    <!-- ==================== INTRO + WHY CHOOSE ==================== -->
+    <section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
+      <div class="home-intro-copy">
+        <h2 id="home-intro-title" data-i18n="home.introTitle">What is FreeToolsPro?</h2>
+        <p data-i18n="home.introText">FreeToolsPro is a collection of 100+ free online tools for images, PDFs, video and audio, finance, education, text, design, documents, developers and everyday tasks. Every tool runs entirely in your browser, so your files never leave your device - no uploads, no sign-up and no watermarks.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="shield-check"></i></span>
+          <strong data-i18n="home.whyPrivateT">100% Private</strong>
+          <small data-i18n="home.whyPrivateD">Files are processed on your device and never uploaded to a server.</small>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="zap"></i></span>
+          <strong data-i18n="home.whyFastT">Fast &amp; Free</strong>
+          <small data-i18n="home.whyFastD">No account, no payment and no waiting - results appear instantly.</small>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><i data-lucide="smartphone"></i></span>
+          <strong data-i18n="home.whyMobileT">Works Everywhere</strong>
+          <small data-i18n="home.whyMobileD">Designed for phones, tablets and desktop browsers.</small>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== HOME CATEGORY CARDS ==================== -->
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
@@ -3270,6 +3300,13 @@ line two</textarea></label>
           <p data-i18n="premium.footerNote">No server uploads. No paid APIs. Everything runs in your browser.</p>
           <p class="footer-copy" data-i18n="footer.rights">© 2026 FreeToolsPro. Built for privacy.</p></div>
       </div>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="privacy/" data-i18n="footer.privacyPolicy">Privacy Policy</a>
+        <a href="about/" data-i18n="footer.aboutUs">About Us</a>
+        <a href="contact/" data-i18n="footer.contactUs">Contact Us</a>
+        <a href="terms/" data-i18n="footer.terms">Terms of Service</a>
+        <a href="disclaimer/" data-i18n="footer.disclaimer">Disclaimer</a>
+      </nav>
     </div>
   </footer>
 
