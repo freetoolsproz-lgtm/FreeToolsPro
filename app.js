@@ -250,10 +250,10 @@ const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key]
 
 /* Mobile bottom-navigation strings (merged into the main dictionaries). */
 const BN_I18N = {
-  en: { 'bn.home': 'Home', 'bn.tools': 'All Tools', 'bn.categories': 'Categories', 'bn.search': 'Search', 'bn.searchPlaceholder': 'Search all tools…', 'bn.noResults': 'No tools found', 'bn.close': 'Close', 'bn.nav': 'Mobile navigation' },
-  hi: { 'bn.home': 'होम', 'bn.tools': 'सभी टूल्स', 'bn.categories': 'श्रेणियाँ', 'bn.search': 'खोजें', 'bn.searchPlaceholder': 'सभी टूल्स खोजें…', 'bn.noResults': 'कोई टूल नहीं मिला', 'bn.close': 'बंद करें', 'bn.nav': 'मोबाइल नेविगेशन' },
-  ur: { 'bn.home': 'ہوم', 'bn.tools': 'تمام ٹولز', 'bn.categories': 'زمرے', 'bn.search': 'تلاش', 'bn.searchPlaceholder': 'تمام ٹولز تلاش کریں…', 'bn.noResults': 'کوئی ٹول نہیں ملا', 'bn.close': 'بند کریں', 'bn.nav': 'موبائل نیویگیشن' },
-  ar: { 'bn.home': 'الرئيسية', 'bn.tools': 'كل الأدوات', 'bn.categories': 'الفئات', 'bn.search': 'بحث', 'bn.searchPlaceholder': 'ابحث في كل الأدوات…', 'bn.noResults': 'لا توجد أدوات', 'bn.close': 'إغلاق', 'bn.nav': 'التنقل للجوال' },
+  en: { 'find.searchAll': 'Search all tools', 'bn.home': 'Home', 'bn.tools': 'All Tools', 'bn.categories': 'Categories', 'bn.search': 'Search', 'bn.searchPlaceholder': 'Search all tools…', 'bn.noResults': 'No tools found', 'bn.close': 'Close', 'bn.nav': 'Mobile navigation' },
+  hi: { 'find.searchAll': 'सभी टूल्स खोजें', 'bn.home': 'होम', 'bn.tools': 'सभी टूल्स', 'bn.categories': 'श्रेणियाँ', 'bn.search': 'खोजें', 'bn.searchPlaceholder': 'सभी टूल्स खोजें…', 'bn.noResults': 'कोई टूल नहीं मिला', 'bn.close': 'बंद करें', 'bn.nav': 'मोबाइल नेविगेशन' },
+  ur: { 'find.searchAll': 'تمام ٹولز تلاش کریں', 'bn.home': 'ہوم', 'bn.tools': 'تمام ٹولز', 'bn.categories': 'زمرے', 'bn.search': 'تلاش', 'bn.searchPlaceholder': 'تمام ٹولز تلاش کریں…', 'bn.noResults': 'کوئی ٹول نہیں ملا', 'bn.close': 'بند کریں', 'bn.nav': 'موبائل نیویگیشن' },
+  ar: { 'find.searchAll': 'ابحث في كل الأدوات', 'bn.home': 'الرئيسية', 'bn.tools': 'كل الأدوات', 'bn.categories': 'الفئات', 'bn.search': 'بحث', 'bn.searchPlaceholder': 'ابحث في كل الأدوات…', 'bn.noResults': 'لا توجد أدوات', 'bn.close': 'إغلاق', 'bn.nav': 'التنقل للجوال' },
 };
 Object.keys(BN_I18N).forEach((l) => { if (I18N[l]) Object.assign(I18N[l], BN_I18N[l]); });
 
@@ -2121,6 +2121,132 @@ function initBottomNav() {
   setActive(null);
 }
 
+/* ===================== SEARCH ALL TOOLS DROPDOWN ===================== */
+function initToolSearchDropdown() {
+  const wrap = document.getElementById('tool-search-wrap');
+  const input = document.getElementById('tool-search');
+  if (!wrap || !input || document.getElementById('tool-search-dd')) return;
+
+  const dd = document.createElement('div');
+  dd.id = 'tool-search-dd';
+  dd.className = 'tool-search-dd';
+  dd.setAttribute('role', 'listbox');
+  dd.hidden = true;
+  wrap.appendChild(dd);
+
+  const BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>';
+  const catLabel = (key) => {
+    const def = CATEGORY_DEFS.find((c) => c.key === key);
+    return def ? t(def.i18n) : key;
+  };
+  let items = [];
+  let hl = -1;
+
+  const collect = () => [...document.querySelectorAll('.tab-btn[data-route]')].map((b) => {
+    const slug = b.dataset.route;
+    const labelEl = b.querySelector('[data-i18n]');
+    const key = labelEl && labelEl.dataset.i18n;
+    const subKey = TOOL_SUB_KEYS[slug];
+    const dict = I18N[currentLang] || I18N.en;
+    const iconSvg = b.querySelector('svg');
+    return {
+      slug,
+      title: (labelEl && labelEl.textContent) || slug,
+      desc: (subKey && (dict[subKey] || I18N.en[subKey])) || '',
+      cat: b.dataset.category || 'daily',
+      iconSvg: iconSvg ? iconSvg.cloneNode(true) : null,
+      haystack: ((labelEl && labelEl.textContent) || slug) + ' ' + ((subKey && (dict[subKey] || I18N.en[subKey])) || '') + ' ' + catLabel(b.dataset.category) + ' ' + slug,
+    };
+  }).map((x) => ({ ...x, hay: x.haystack.toLowerCase() }));
+
+  const render = () => {
+    items = collect();
+    const q = (input.value || '').trim().toLowerCase();
+    const matches = q ? items.filter((x) => x.hay.includes(q)) : items;
+    dd.innerHTML = '';
+    let count = 0;
+    CATEGORY_DEFS.forEach((def) => {
+      const group = matches.filter((x) => x.cat === def.key);
+      if (!group.length) return;
+      const head = document.createElement('div');
+      head.className = 'tsd-cat';
+      head.textContent = catLabel(def.key);
+      dd.appendChild(head);
+      group.forEach((x) => {
+        const row = document.createElement('div');
+        row.className = 'tsd-item';
+        row.dataset.slug = x.slug;
+        row.setAttribute('role', 'option');
+        const link = document.createElement('a');
+        link.className = 'tsd-open';
+        link.href = (window.PF_ROOT || '') + 'tools/' + x.slug + '/';
+        const ico = document.createElement('span');
+        ico.className = 'tsd-ico';
+        if (x.iconSvg) ico.appendChild(x.iconSvg); else ico.innerHTML = '<i data-lucide="wrench"></i>';
+        const body = document.createElement('span');
+        body.className = 'tsd-body';
+        const title = document.createElement('span');
+        title.className = 'tsd-title'; title.textContent = x.title;
+        const desc = document.createElement('span');
+        desc.className = 'tsd-desc'; desc.textContent = x.desc || catLabel(x.cat);
+        body.appendChild(title); body.appendChild(desc);
+        link.appendChild(ico); link.appendChild(body);
+        const fav = document.createElement('button');
+        fav.type = 'button';
+        fav.className = 'tsd-fav' + (favorites.has(x.slug) ? ' is-fav' : '');
+        fav.setAttribute('aria-label', t('fav.pin') + ': ' + x.title);
+        fav.innerHTML = BOOKMARK;
+        fav.firstChild.setAttribute('fill', favorites.has(x.slug) ? 'currentColor' : 'none');
+        fav.addEventListener('click', (e) => {
+          e.preventDefault(); e.stopPropagation();
+          toggleFavorite(x.slug);
+          render();
+        });
+        row.appendChild(link); row.appendChild(fav);
+        dd.appendChild(row);
+        count++;
+      });
+    });
+    if (!count) {
+      const empty = document.createElement('div');
+      empty.className = 'tsd-empty';
+      empty.textContent = t('bn.noResults');
+      dd.appendChild(empty);
+    }
+    hl = -1;
+  };
+
+  const rows = () => [...dd.querySelectorAll('.tsd-item')];
+  const highlight = (i) => {
+    const all = rows();
+    if (!all.length) return;
+    hl = (i + all.length) % all.length;
+    all.forEach((r, k) => r.classList.toggle('hl', k === hl));
+    if (all[hl].scrollIntoView) all[hl].scrollIntoView({ block: 'nearest' });
+  };
+  const open = () => {
+    render();
+    dd.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+  const close = () => {
+    dd.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    hl = -1;
+  };
+
+  input.addEventListener('focus', open);
+  input.addEventListener('click', open);
+  input.addEventListener('input', () => { if (dd.hidden) open(); else render(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (dd.hidden) open(); highlight(hl + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(hl - 1); }
+    else if (e.key === 'Enter' && !dd.hidden && hl >= 0) { e.preventDefault(); rows()[hl].querySelector('.tsd-open').click(); }
+    else if (e.key === 'Escape') { close(); input.blur(); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (!wrap.contains(e.target)) close(); });
+}
+
 let currentToolId = null;
 function showTool(id) {
   id = resolveTool(id);
@@ -2274,6 +2400,7 @@ async function init() {
   if (typeof initPremiumUI === 'function') initPremiumUI();
   if (typeof initToolLibrary === 'function') initToolLibrary();
   initBottomNav();
+  initToolSearchDropdown();
 
   initFavorites();
   addDropzoneBadges();
