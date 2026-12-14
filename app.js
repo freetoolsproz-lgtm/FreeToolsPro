@@ -1913,9 +1913,12 @@ function initBottomNav() {
     setActive(null);
   };
   const syncCatCounts = () => {
+    const cur = (/#\/category\/([^/?#]+)/.exec(window.location.hash || '') || [])[1] || '';
+    const curKey = cur.replace(/-tools$/, '');
     catList.querySelectorAll('.bn-cat').forEach((a) => {
       const pill = document.querySelector('#category-pills .cat-pill[data-cat="' + a.dataset.cat + '"] .cat-count');
       a.querySelector('.bn-cat-count').textContent = pill ? pill.textContent : '';
+      a.classList.toggle('active', !!curKey && a.dataset.cat === curKey);
     });
   };
   const openSheet = (name) => {

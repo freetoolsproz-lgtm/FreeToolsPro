@@ -1547,6 +1547,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
     display: flex;
     flex-direction: column;
     overscroll-behavior: contain;
+    overflow: hidden;
   }
   .bn-sheet.open .bn-panel { transform: translateY(0); }
   .bn-grabber { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 6px auto 10px; flex: 0 0 auto; }
@@ -1564,7 +1565,11 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
     gap: 8px;
     overflow-y: auto;
     padding: 2px 0 4px;
+    flex: 1 1 auto;
+    min-height: 0;
   }
+  @media (max-width: 380px) { .bn-cat-list { grid-template-columns: 1fr; } }
+  .bn-cat.active { background: var(--primary-soft); color: var(--primary); outline: 2px solid var(--primary); }
   .bn-cat {
     display: flex;
     align-items: center;
@@ -1602,7 +1607,7 @@ a.tool-card { text-decoration: none; color: inherit; -webkit-tap-highlight-color
     font-size: 16px; /* prevents iOS zoom on focus */
     outline: none;
   }
-  .bn-search-list { margin-top: 8px; overflow-y: auto; min-height: 80px; }
+  .bn-search-list { margin-top: 8px; overflow-y: auto; min-height: 80px; flex: 1 1 auto; }
   .bn-result {
     display: flex;
     align-items: center;
@@ -3548,9 +3553,12 @@ function initBottomNav() {
     setActive(null);
   };
   const syncCatCounts = () => {
+    const cur = (/#\/category\/([^/?#]+)/.exec(window.location.hash || '') || [])[1] || '';
+    const curKey = cur.replace(/-tools$/, '');
     catList.querySelectorAll('.bn-cat').forEach((a) => {
       const pill = document.querySelector('#category-pills .cat-pill[data-cat="' + a.dataset.cat + '"] .cat-count');
       a.querySelector('.bn-cat-count').textContent = pill ? pill.textContent : '';
+      a.classList.toggle('active', !!curKey && a.dataset.cat === curKey);
     });
   };
   const openSheet = (name) => {
