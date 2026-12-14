@@ -1201,6 +1201,7 @@ body[data-view="tool"] .workspace-bar { position: sticky; top: 62px; z-index: 20
 /* Category page: a dedicated page view (only the category header + its tools) */
 body[data-view="category"] .hero,
 body[data-view="category"] #home-categories,
+body[data-view="category"] #about-intro,
 body[data-view="category"] .tool-finder { display: none !important; }
 body[data-view="category"] #library-bar { margin-top: 16px; }
 
@@ -1291,6 +1292,7 @@ table { max-width: 100%; }
 
 /* All-tools (library) view: a dedicated page as well */
 body[data-view="all"] .hero,
+body[data-view="all"] #about-intro,
 body[data-view="all"] #home-categories { display: none !important; }
 body[data-view="all"] #library-bar { margin-top: 16px; }
 
@@ -1658,7 +1660,7 @@ html.dark .tsd-item:hover, html.dark .tsd-item.hl { background: var(--primary-so
 }
 
 /* ===================== Home intro + why choose + legal footer ===================== */
-.home-intro { padding-top: 20px; padding-bottom: 4px; }
+.home-intro { padding-top: 28px; padding-bottom: 20px; }
 .home-intro-copy { max-width: 780px; margin: 0 auto 16px; text-align: center; }
 .home-intro-copy h2 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: -.01em; }
 .home-intro-copy p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.75; }

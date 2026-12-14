@@ -60,7 +60,7 @@
   <!-- ===================== App styles ===================== -->
   <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
   <script src="supabase-config.js?v=20261213u"></script>
-  <link rel="stylesheet" href="style.css?v=20261214a" />
+  <link rel="stylesheet" href="style.css?v=20261214b" />
 
   <!-- ===================== Client-side libraries =====================
        Loaded from CDN as requested. app.js contains a local fallback from
@@ -256,7 +256,17 @@
       <div class="fav-row"></div>
     </div>
 
-    <!-- ==================== INTRO + WHY CHOOSE ==================== -->
+
+    <!-- ==================== HOME CATEGORY CARDS ==================== -->
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
+      <div class="home-cat-head our-tools-head">
+        <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
+        <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
+      </div>
+      <div class="home-cat-grid" id="home-cat-grid"></div>
+    </section>
+
+<!-- ==================== INTRO + WHY CHOOSE ==================== -->
     <section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
       <div class="home-intro-copy">
         <h2 id="home-intro-title" data-i18n="home.introTitle">What is FreeToolsPro?</h2>
@@ -279,15 +289,6 @@
           <small data-i18n="home.whyMobileD">Designed for phones, tablets and desktop browsers.</small>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== HOME CATEGORY CARDS ==================== -->
-    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
-      <div class="home-cat-head our-tools-head">
-        <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
-        <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
-      </div>
-      <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
 
     <!-- Tool tabs remain as a hidden data source (routing/search/favorites) -->
