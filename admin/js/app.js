@@ -38,7 +38,7 @@
     if (typeof createClient === 'function') {
       supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
     } else {
-      var mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+      var mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
       supabase = mod.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
     }
     return supabase;

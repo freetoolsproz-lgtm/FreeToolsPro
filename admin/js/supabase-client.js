@@ -8,7 +8,7 @@
     if (typeof createClient === 'function') {
       window.supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
     } else {
-      const mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+      const mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
       window.supabase = mod.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
     }
   }
