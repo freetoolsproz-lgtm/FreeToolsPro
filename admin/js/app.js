@@ -472,6 +472,9 @@
       errEl.hidden = true;
       doLogin(email, password).then(function (r) {
         if (!r.ok) { errEl.textContent = r.error || 'Login failed.'; errEl.hidden = false; }
+      }).catch(function (e) {
+        errEl.textContent = (e && e.message) || 'Login failed. Check your internet connection and try again.';
+        errEl.hidden = false;
       });
     });
   }
