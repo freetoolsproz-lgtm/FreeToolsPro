@@ -2578,6 +2578,84 @@ const TOOL_CONFIGS = [
   { id: 'split-pdf', accept: isPdf, max: 1, thumbType: 'pdf', reorder: false, process: procSplitPdf },
 ];
 
+async function applyCmsSettings() {
+  try {
+    if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY || String(window.SUPABASE_URL).indexOf('YOUR_') >= 0) return;
+    const base = String(window.SUPABASE_URL).replace(/\/+$/, '');
+    const headers = { apikey: window.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + window.SUPABASE_ANON_KEY };
+    async function fetchRows(path) {
+      const ctrl = new AbortController();
+      const to = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const r = await fetch(base + '/rest/v1/' + path, { headers, signal: ctrl.signal });
+        clearTimeout(to);
+        return r.ok ? await r.json() : null;
+      } catch (e) { clearTimeout(to); return null; }
+    }
+    const results = await Promise.all([
+      fetchRows('cms_settings?select=key,value'),
+      fetchRows('tool_settings?select=slug,enabled&enabled=eq.false'),
+      fetchRows('seo_overrides?select=page_key,meta_title,meta_description,canonical_url,robots')
+    ]);
+    const kv = {};
+    (results[0] || []).forEach((r) => { kv[r.key] = r.value; });
+    const ap = kv.appearance || {};
+    if (ap.color && /^#[0-9a-f]{6}$/i.test(String(ap.color))) document.documentElement.style.setProperty('--primary', ap.color);
+    if (ap.font && /^[a-zA-Z][a-zA-Z\s-]{0,40}$/.test(String(ap.font))) document.body.style.fontFamily = "'" + ap.font + "', system-ui, sans-serif";
+    const secs = kv.homepage_sections || {};
+    Object.keys(secs).forEach((id) => { if (secs[id] === false) { const el = document.getElementById(id); if (el) el.style.display = 'none'; } });
+    const maint = kv.maintenance || {};
+    if (maint.enabled && !document.getElementById('cms-maintenance')) {
+      const ov = document.createElement('div');
+      ov.id = 'cms-maintenance';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.94);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;font-size:18px';
+      ov.textContent = maint.message || 'We will be back shortly.';
+      document.body.appendChild(ov);
+    }
+    const langs = kv.languages || {};
+    if (langs.enabled) {
+      Object.keys(langs.enabled).forEach((code) => {
+        if (code !== 'en' && langs.enabled[code] === false) {
+          document.querySelectorAll('[data-lang="' + code + '"]').forEach((b) => { b.style.display = 'none'; });
+          document.querySelectorAll('#lang-more option[value="' + code + '"]').forEach((o) => { o.hidden = true; });
+        }
+      });
+    }
+    if (langs.default && I18N[langs.default] && !localStorage.getItem('pf-lang') && typeof setLang === 'function') setLang(langs.default, false);
+    const disabled = new Set((results[1] || []).map((r) => r.slug));
+    if (disabled.size) {
+      document.querySelectorAll('.tab-btn[data-route]').forEach((b) => { if (disabled.has(b.dataset.route)) b.style.display = 'none'; });
+      document.querySelectorAll('.tool-card').forEach((c) => { if (disabled.has(c.dataset.card)) c.style.display = 'none'; });
+    }
+    const menus = kv.menus || {};
+    function appendMenuLinks(navSel, items, tag) {
+      if (!items || !items.length || document.querySelector('[data-cms-menu="' + tag + '"]')) return;
+      const nav = document.querySelector(navSel);
+      if (!nav) return;
+      items.forEach((it) => {
+        const href = String((it && it.url) || '');
+        if (!it || !it.label || !(/^https:\/\//.test(href) || href.charAt(0) === '/')) return;
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = String(it.label).slice(0, 60);
+        a.setAttribute('data-cms-menu', tag);
+        nav.appendChild(a);
+      });
+    }
+    appendMenuLinks('header nav', menus.header, 'header');
+    appendMenuLinks('footer nav', menus.footer, 'footer');
+    const slug0 = (typeof PF_TOOL_SLUG !== 'undefined' && PF_TOOL_SLUG) ? PF_TOOL_SLUG : '';
+    const pageKey = slug0 ? 'tool:' + slug0 : 'home';
+    const seo = (results[2] || []).find((r) => r.page_key === pageKey);
+    if (seo) {
+      if (seo.meta_title) document.title = seo.meta_title;
+      if (seo.meta_description) { const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', seo.meta_description); }
+      if (seo.robots) { let mr = document.querySelector('meta[name="robots"]'); if (!mr) { mr = document.createElement('meta'); mr.name = 'robots'; document.head.appendChild(mr); } mr.setAttribute('content', seo.robots); }
+      if (seo.canonical_url && String(seo.canonical_url).indexOf('https://freetoolspro.app/') === 0) { const canon = document.querySelector('link[rel="canonical"]'); if (canon) canon.setAttribute('href', seo.canonical_url); }
+    }
+  } catch (e) { /* CMS settings are additive; the site works without them. */ }
+}
+
 async function init() {
   // Theme: saved choice, else OS preference.
   const savedTheme = localStorage.getItem('pf-theme');
@@ -2656,6 +2734,7 @@ async function init() {
   initFavorites();
   addDropzoneBadges();
   buildToolGrid();
+  applyCmsSettings();
   bindWorkspaceBar();
   initPalette();
   registerPWA();

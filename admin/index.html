@@ -40,31 +40,75 @@
         </div>
       </div>
       <nav class="sidebar-nav">
+        <div class="nav-group">General</div>
         <button class="nav-item active" data-nav="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
-        <button class="nav-item" data-nav="locations"><i data-lucide="map-pin"></i><span>Visitor Locations</span></button>
-        <button class="nav-item" data-nav="tools"><i data-lucide="wrench"></i><span>Tool Usage</span></button>
-        <button class="nav-item" data-nav="reports"><i data-lucide="file-text"></i><span>Reports</span></button>
-        <button class="nav-item" data-nav="activity"><i data-lucide="activity"></i><span>Activity</span></button>
-        <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog Manager</span></button>
-        <button class="nav-item" data-nav="resources"><i data-lucide="package"></i><span>Resources</span></button>
-        <button class="nav-item" data-nav="seo"><i data-lucide="search-check"></i><span>SEO</span></button>
-        <button class="nav-item" data-nav="ads"><i data-lucide="megaphone"></i><span>Advertisements</span></button>
-        <button class="nav-item" data-nav="settings"><i data-lucide="settings"></i><span>Website Settings</span></button>
+        <button class="nav-item" data-nav="analytics"><i data-lucide="trending-up"></i><span>Analytics &amp; Reports</span></button>
+        <div class="nav-group">Content</div>
+        <button class="nav-item" data-nav="toolmgmt" data-roles="super_admin,administrator"><i data-lucide="wrench"></i><span>Tools Management</span></button>
+        <button class="nav-item" data-nav="categories" data-roles="super_admin,administrator"><i data-lucide="folder-tree"></i><span>Categories</span></button>
+        <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog / Posts</span></button>
+        <button class="nav-item" data-nav="pages"><i data-lucide="file-text"></i><span>Pages</span></button>
+        <button class="nav-item" data-nav="media"><i data-lucide="image"></i><span>Media Library</span></button>
+        <button class="nav-item" data-nav="resources"><i data-lucide="package"></i><span>Free Resources</span></button>
         <button class="nav-item" data-nav="ai"><i data-lucide="sparkles"></i><span>AI Tools</span></button>
+        <div class="nav-group">Manage</div>
+        <button class="nav-item" data-nav="users" data-roles="super_admin"><i data-lucide="users"></i><span>Users &amp; Roles</span></button>
+        <button class="nav-item" data-nav="seo"><i data-lucide="search-check"></i><span>SEO Management</span></button>
+        <button class="nav-item" data-nav="languages"><i data-lucide="languages"></i><span>Languages</span></button>
+        <button class="nav-item" data-nav="ads" data-roles="super_admin,administrator"><i data-lucide="megaphone"></i><span>Advertisements</span></button>
+        <button class="nav-item" data-nav="feedback" data-roles="super_admin,administrator,editor"><i data-lucide="message-square"></i><span>Feedback &amp; Reviews</span></button>
+        <div class="nav-group">System</div>
+        <button class="nav-item" data-nav="appearance" data-roles="super_admin,administrator"><i data-lucide="palette"></i><span>Appearance</span></button>
+        <button class="nav-item" data-nav="menus" data-roles="super_admin,administrator"><i data-lucide="menu"></i><span>Menus</span></button>
+        <button class="nav-item" data-nav="activity"><i data-lucide="shield-check"></i><span>Security &amp; Activity</span></button>
+        <button class="nav-item" data-nav="backup" data-roles="super_admin,administrator"><i data-lucide="database"></i><span>Backup &amp; Restore</span></button>
+        <button class="nav-item" data-nav="settings" data-roles="super_admin,administrator"><i data-lucide="settings"></i><span>Website Settings</span></button>
       </nav>
       <div class="sidebar-foot">
+        <button class="nav-item" id="sidebar-collapse" title="Collapse sidebar"><i data-lucide="chevrons-left"></i><span>Collapse</span></button>
         <button class="nav-item" id="logout-btn"><i data-lucide="log-out"></i><span>Log out</span></button>
       </div>
     </aside>
 
     <div class="main">
       <header class="topbar">
-        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-left">
+          <button type="button" class="btn btn-ghost btn-sm only-mobile" id="m-toggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div>
+            <div class="topbar-title" id="topbar-title">Dashboard</div>
+            <nav class="crumb" id="crumb">Dashboard <span aria-hidden="true">›</span> <span id="crumb-current">Home</span></nav>
+          </div>
+        </div>
+        <div class="admin-search-wrap">
+          <i data-lucide="search"></i>
+          <input type="search" id="admin-search" placeholder="Search tools, posts, pages, media…" autocomplete="off" />
+          <div id="admin-search-results" class="search-results" hidden></div>
+        </div>
         <div class="topbar-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="theme-toggle"><i data-lucide="moon"></i><span>Dark</span></button>
-          <button type="button" class="btn btn-ghost btn-sm" id="profile-btn"><i data-lucide="user"></i><span>Profile</span></button>
+          <button type="button" class="btn btn-ghost btn-sm hide-mobile" data-nav="blog" title="New post"><i data-lucide="plus"></i><span>Post</span></button>
+          <button type="button" class="btn btn-ghost btn-sm hide-mobile" data-nav="pages" title="New page"><i data-lucide="file-plus-2"></i><span>Page</span></button>
+          <a class="btn btn-ghost btn-sm hide-mobile" href="../" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span>Visit Site</span></a>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" id="notif-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="notif-badge" id="notif-badge" hidden>0</span></button>
+            <div class="notif-panel" id="notif-panel" hidden>
+              <div class="notif-head">Notifications</div>
+              <div id="notif-list"><p class="muted">Loading…</p></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="theme-toggle"><i data-lucide="moon"></i><span class="hide-sm">Dark</span></button>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" id="user-menu-btn" aria-label="Account menu"><i data-lucide="circle-user-round"></i></button>
+            <div class="notif-panel user-menu" id="user-menu" hidden>
+              <div class="notif-head" id="pm-email">—</div>
+              <div class="pm-role muted" id="pm-role">Role: …</div>
+              <button type="button" class="menu-row" id="pm-profile"><i data-lucide="user"></i> My Profile</button>
+              <button type="button" class="menu-row" id="pm-password"><i data-lucide="key-round"></i> Change Password</button>
+              <button type="button" class="menu-row" id="pm-logout"><i data-lucide="log-out"></i> Log out</button>
+            </div>
+          </div>
         </div>
       </header>
+      <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
       <main class="content">
 
         <section id="view-dashboard" class="view active">
@@ -153,7 +197,13 @@
           </div>
         </section>
 
-        <section id="view-activity" class="view">
+                <section id="view-activity" class="view">
+          <div class="card table-card" id="security-card">
+            <h3>Security &amp; Session</h3>
+            <div id="sec-info" class="muted">Loading session info…</div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="sec-change-pw">Change Password</button></p>
+            <p class="muted">Access is enforced by Supabase Auth + Row Level Security. Role permissions: Super Admin (full), Administrator (settings/content), Editor (content), Author (own content), Viewer (read-only). Activity log below records admin sign-ins and password changes.</p>
+          </div>
           <h2 class="view-title">Activity</h2>
           <div class="two-col">
             <div class="card table-card">
@@ -270,6 +320,191 @@
             <p class="muted">English · Urdu · Hindi · Arabic — 4 languages. Full tool mirrors for 132 tools; the 10 newest tools currently have English pages with localized UI strings (mirror pages pending). Language switching, RTL (ur/ar) and hreflang are active sitewide.</p>
           </div>
         </section>
+        <section id="view-toolmgmt" class="view">
+          <h2 class="view-title">Tools Management</h2>
+          <div class="card table-card">
+            <div class="toolbar-row">
+              <input type="search" id="tm-search" placeholder="Search tools…" />
+              <select id="tm-cat"><option value="">All categories</option></select>
+              <button type="button" class="btn btn-ghost btn-sm" id="tm-refresh">Refresh</button>
+            </div>
+            <p id="tm-msg" class="login-error" hidden></p>
+            <p class="muted">Enable/disable, feature, homepage visibility and SEO fields are saved to the database. Disabling a tool hides it on the public site — its page and code stay untouched.</p>
+            <div class="table-wrap"><table class="cms-table"><thead><tr><th>Tool</th><th>Category</th><th>Uses</th><th>Enabled</th><th>Featured</th><th>Home</th><th>Custom title</th><th>SEO title</th><th>SEO description</th><th></th></tr></thead><tbody id="tm-body"><tr><td colspan="10" class="muted">Loading…</td></tr></tbody></table></div>
+          </div>
+        </section>
+        <section id="view-categories" class="view">
+          <h2 class="view-title">Categories Management</h2>
+          <div class="card table-card">
+            <p id="cat-msg" class="login-error" hidden></p>
+            <div id="cat-list"><p class="muted">Loading…</p></div>
+            <p><button type="button" class="btn btn-primary" id="cat-save">Save categories</button></p>
+            <p class="muted">Labels, order and visibility are stored in the database (cms_settings) and applied by the public site. Tool counts are live from the tool index.</p>
+          </div>
+        </section>
+        <section id="view-pages" class="view">
+          <h2 class="view-title">Pages Management</h2>
+          <div class="card table-card">
+            <h3>All Pages</h3>
+            <div id="pages-list" class="table-wrap"><p class="muted">Loading…</p></div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="pages-refresh">Refresh</button> <button type="button" class="btn btn-ghost btn-sm" id="pages-export">Export pages-data.json</button> <button type="button" class="btn btn-primary btn-sm" id="pages-new">New Page</button></p>
+            <p class="muted">Workflow: create/edit here → Export JSON → replace pages-data.json in the repo → run <code>python3 build-pages.py</code> → commit/push. Pages publish at <code>/pages/&lt;slug&gt;/</code>.</p>
+          </div>
+          <div class="card blog-form">
+            <h3 id="pg-form-title">New / Edit Page</h3>
+            <p id="pg-msg" class="login-error" hidden></p>
+            <label>Title<input type="text" id="pg-title" /></label>
+            <label>Slug (URL)<input type="text" id="pg-slug" placeholder="my-page" /></label>
+            <label>Featured image URL<input type="text" id="pg-image" placeholder="https://…" /></label>
+            <div id="pg-toolbar" class="editor-toolbar"></div>
+            <label>Body (HTML)<textarea id="pg-body" rows="12"></textarea></label>
+            <label>SEO title<input type="text" id="pg-seo-title" /></label>
+            <label>SEO description<textarea id="pg-seo-desc" rows="2"></textarea></label>
+            <label>Status<select id="pg-status"><option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option></select></label>
+            <label>Publish at<input type="datetime-local" id="pg-publish-at" /></label>
+            <label><input type="checkbox" id="pg-featured" /> Featured</label>
+            <p>
+              <button type="button" class="btn btn-ghost" id="pg-draft">Save Draft</button>
+              <button type="button" class="btn btn-primary" id="pg-publish">Publish</button>
+              <button type="button" class="btn btn-ghost" id="pg-schedule">Schedule</button>
+              <button type="button" class="btn btn-ghost" id="pg-preview">Preview</button>
+              <button type="button" class="btn btn-ghost danger" id="pg-delete">Delete</button>
+            </p>
+          </div>
+        </section>
+        <section id="view-media" class="view">
+          <h2 class="view-title">Media Library</h2>
+          <div class="card table-card">
+            <p id="media-msg" class="login-error" hidden></p>
+            <div class="toolbar-row">
+              <input type="file" id="media-files" multiple accept="image/*,.pdf,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip" />
+              <button type="button" class="btn btn-primary btn-sm" id="media-upload-btn">Upload</button>
+              <select id="media-type"><option value="">All types</option><option value="image">Images</option><option value="pdf">PDFs</option><option value="doc">Documents</option><option value="other">Other</option></select>
+              <input type="search" id="media-search" placeholder="Search files…" />
+            </div>
+            <div id="media-grid" class="media-grid"><p class="muted">Loading…</p></div>
+          </div>
+        </section>
+        <section id="view-users" class="view">
+          <h2 class="view-title">Users &amp; Roles</h2>
+          <div class="card table-card">
+            <div id="users-current" class="muted">Checking your role…</div>
+          </div>
+          <div class="card blog-form" data-roles="super_admin">
+            <h3>Add / Change User Role</h3>
+            <p id="ur-msg" class="login-error" hidden></p>
+            <label>Email<input type="text" id="ur-email" placeholder="user@example.com" /></label>
+            <label>Role<select id="ur-role">
+              <option value="super_admin">Super Admin (full control)</option>
+              <option value="administrator">Administrator</option>
+              <option value="editor" selected>Editor</option>
+              <option value="author">Author (own content only)</option>
+              <option value="viewer">Viewer (read-only)</option>
+            </select></label>
+            <p><button type="button" class="btn btn-primary" id="ur-add">Save Role</button></p>
+            <p class="muted">The person must first exist in Supabase → Authentication → Users (create them there). This panel only assigns their dashboard role. Super Admins are managed via admin_users and keep full access.</p>
+          </div>
+          <div class="card table-card">
+            <h3>Dashboard Users</h3>
+            <div id="users-list" class="table-wrap"><p class="muted">Loading…</p></div>
+          </div>
+        </section>
+        <section id="view-analytics" class="view">
+          <h2 class="view-title">Analytics &amp; Reports</h2>
+          <div class="toolbar-row">
+            <label class="inline-label">Range
+              <select id="an-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="locations">Visitor Locations</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="tools">Tool Usage</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="reports">Export Reports</button>
+          </div>
+          <div class="stat-grid" id="an-cards"></div>
+          <div class="chart-grid">
+            <div class="card chart-card"><h3>Most Visited Tools</h3><div id="an-tools" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card chart-card"><h3>Most Downloaded Resources</h3><div id="an-downloads" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card chart-card"><h3>Popular Blog Posts</h3><div id="an-posts" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card chart-card"><h3>Traffic Sources</h3><div id="an-sources" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card chart-card"><h3>Countries</h3><div id="an-countries" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card chart-card"><h3>Devices</h3><p class="muted">Device breakdown is not tracked by the current analytics schema (no device column is stored), so it is not shown here rather than inventing numbers.</p></div>
+          </div>
+        </section>
+        <section id="view-languages" class="view">
+          <h2 class="view-title">Languages &amp; Translations</h2>
+          <div class="card table-card">
+            <h3>Translation Coverage (live from app.js)</h3>
+            <div id="lang-body"><p class="muted">Loading…</p></div>
+            <p class="muted" id="lang-mirrors"></p>
+          </div>
+          <div class="card blog-form">
+            <h3>Language Switcher</h3>
+            <p id="lang-msg" class="login-error" hidden></p>
+            <label><input type="checkbox" class="lang-enabled" data-lang-code="en" checked disabled /> English (always on)</label>
+            <label><input type="checkbox" class="lang-enabled" data-lang-code="ur" checked /> Urdu (RTL)</label>
+            <label><input type="checkbox" class="lang-enabled" data-lang-code="hi" checked /> Hindi</label>
+            <label><input type="checkbox" class="lang-enabled" data-lang-code="ar" checked /> Arabic (RTL)</label>
+            <label>Default language for new visitors<select id="lang-default"><option value="">Browser detect</option><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option></select></label>
+            <p><button type="button" class="btn btn-primary" id="lang-save">Save languages</button></p>
+          </div>
+        </section>
+        <section id="view-appearance" class="view">
+          <h2 class="view-title">Appearance &amp; Themes</h2>
+          <div class="card blog-form">
+            <p id="ap-msg" class="login-error" hidden></p>
+            <label>Primary color<input type="color" id="ap-color" value="#4f46e5" /> <input type="text" id="ap-color-text" placeholder="#4f46e5" /></label>
+            <label>Font<select id="ap-font"><option value="">Default</option><option>Inter</option><option>Poppins</option><option>Roboto</option><option>Georgia</option><option>system-ui</option></select></label>
+            <label>Logo URL<input type="text" id="ap-logo" placeholder="https://…/logo.png" /></label>
+            <p><input type="file" id="ap-logo-file" accept="image/*" /> <span class="muted">Upload logo to Media Library (fills URL above).</span></p>
+            <label>Favicon URL<input type="text" id="ap-favicon" placeholder="https://…/favicon.ico" /></label>
+            <p><input type="file" id="ap-favicon-file" accept="image/*,.ico" /> <span class="muted">Upload favicon to Media Library.</span></p>
+            <h3>Homepage Sections</h3>
+            <div id="ap-sections"></div>
+            <h3>Maintenance Mode</h3>
+            <label><input type="checkbox" id="ap-maint" /> Enable maintenance overlay on the public site</label>
+            <label>Maintenance message<input type="text" id="ap-maint-msg-input" placeholder="We will be back shortly." /></label>
+            <p><button type="button" class="btn btn-primary" id="ap-save">Save appearance</button></p>
+          </div>
+        </section>
+        <section id="view-menus" class="view">
+          <h2 class="view-title">Menus &amp; Navigation</h2>
+          <div class="card blog-form">
+            <p id="menu-msg" class="login-error" hidden></p>
+            <h3>Header Menu (additional links)</h3>
+            <div id="menu-header-rows"></div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="menu-add-header">+ Add header link</button></p>
+            <h3>Footer Menu (additional links)</h3>
+            <div id="menu-footer-rows"></div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="menu-add-footer">+ Add footer link</button></p>
+            <p><button type="button" class="btn btn-primary" id="menu-save">Save menus</button></p>
+            <p class="muted">Saved links are appended to the public site header/footer navigation by the site script. Built-in links stay untouched.</p>
+          </div>
+        </section>
+        <section id="view-feedback" class="view">
+          <h2 class="view-title">Feedback &amp; Reviews</h2>
+          <div class="toolbar-row">
+            <select id="fb-filter"><option value="">All statuses</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option><option value="archived">Archived</option></select>
+            <span id="fb-avg" class="muted"></span>
+          </div>
+          <p id="fb-msg" class="login-error" hidden></p>
+          <div id="fb-list"><p class="muted">Loading…</p></div>
+        </section>
+        <section id="view-backup" class="view">
+          <h2 class="view-title">Backup &amp; Restore</h2>
+          <div class="card table-card">
+            <p id="bk-msg" class="login-error" hidden></p>
+            <p><button type="button" class="btn btn-primary" id="bk-export-db">Export Database Backup (JSON)</button>
+            <button type="button" class="btn btn-ghost" id="bk-export-config">Export Site Config Only</button></p>
+            <label>Restore from backup file<input type="file" id="bk-import-file" accept="application/json,.json" /></label>
+            <p><button type="button" class="btn btn-ghost danger" id="bk-import">Restore (upsert all rows)</button></p>
+            <div id="bk-result" class="muted"></div>
+            <h3>What is covered</h3>
+            <ul class="muted">
+              <li>Database content: posts, pages, resources metadata, settings, SEO, tools, roles, feedback, media metadata.</li>
+              <li>Uploaded files in Storage (media + resources buckets) are NOT inside the JSON — download them from the Media/Resources panels or the Supabase Storage dashboard.</li>
+              <li>Website source files/static assets are backed up via GitHub + the project ZIP.</li>
+            </ul>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -300,5 +535,8 @@
   <script src="js/resources-admin.js"></script>
   <script src="js/ai-admin.js"></script>
   <script src="js/admin-extras.js"></script>
+  <script src="js/cms-shell.js"></script>
+  <script src="js/cms-content.js"></script>
+  <script src="js/cms-system.js"></script>
 </body>
 </html>
