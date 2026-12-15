@@ -1,0 +1,388 @@
+[
+ {
+  "slug": "resume-template",
+  "title": "Resume Template (Printable HTML)",
+  "description": "A clean, editable one-page resume template you can open, fill in and print to PDF from any browser.",
+  "category": "resume-templates",
+  "file": "resume-template.html",
+  "format": "HTML",
+  "size": "1 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "resume"
+  ]
+ },
+ {
+  "slug": "cover-letter-format",
+  "title": "Cover Letter Format (Text)",
+  "description": "A ready-to-edit job application cover letter format in plain text — replace the brackets and send.",
+  "category": "resume-templates",
+  "file": "cover-letter-format.txt",
+  "format": "TXT",
+  "size": "0 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "resume"
+  ]
+ },
+ {
+  "slug": "resume-template-docx",
+  "title": "Resume Template (DOCX)",
+  "description": "The same clean resume as an editable Word document — headings and sections ready to fill in.",
+  "category": "resume-templates",
+  "file": "resume-template.docx",
+  "format": "DOCX",
+  "size": "3 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "resume"
+  ]
+ },
+ {
+  "slug": "invoice-template",
+  "title": "Invoice Template (Printable HTML)",
+  "description": "A simple invoice layout you can edit in any browser and print or save as PDF.",
+  "category": "invoice-templates",
+  "file": "invoice-template.html",
+  "format": "HTML",
+  "size": "0 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "invoice-generator"
+  ]
+ },
+ {
+  "slug": "invoice-template-pdf",
+  "title": "Invoice Template (PDF)",
+  "description": "A ready-to-use PDF invoice with branded header, item table, tax and total rows.",
+  "category": "invoice-templates",
+  "file": "invoice-template.pdf",
+  "format": "PDF",
+  "size": "2 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "invoice-generator"
+  ]
+ },
+ {
+  "slug": "invoice-template-xlsx",
+  "title": "Invoice Template (Excel)",
+  "description": "An editable invoice spreadsheet — description, quantity, rate and amount columns.",
+  "category": "invoice-templates",
+  "file": "invoice-template.xlsx",
+  "format": "XLSX",
+  "size": "4 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "invoice-generator"
+  ]
+ },
+ {
+  "slug": "agreement-format",
+  "title": "Simple Agreement Format (Text)",
+  "description": "A plain-language service agreement format you can adapt — parties, scope, payment and signatures.",
+  "category": "pdf-templates",
+  "file": "agreement-format.txt",
+  "format": "TXT",
+  "size": "0 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "agreement-generator"
+  ]
+ },
+ {
+  "slug": "service-agreement-pdf",
+  "title": "Service Agreement (PDF)",
+  "description": "The same agreement as a print-ready PDF with wrapped, readable paragraphs.",
+  "category": "pdf-templates",
+  "file": "service-agreement.pdf",
+  "format": "PDF",
+  "size": "1 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "agreement-generator"
+  ]
+ },
+ {
+  "slug": "letterhead-template-pdf",
+  "title": "Letterhead Template (PDF)",
+  "description": "Company letterhead with colored header band, address line and ruled body area.",
+  "category": "letterhead-templates",
+  "file": "letterhead-template.pdf",
+  "format": "PDF",
+  "size": "1 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "agreement-generator"
+  ]
+ },
+ {
+  "slug": "letterhead-template-docx",
+  "title": "Letterhead Template (DOCX)",
+  "description": "Editable Word letterhead with the same header layout for everyday letters.",
+  "category": "letterhead-templates",
+  "file": "letterhead-template.docx",
+  "format": "DOCX",
+  "size": "2 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "agreement-generator"
+  ]
+ },
+ {
+  "slug": "certificate-template",
+  "title": "Certificate Template (PDF)",
+  "description": "An elegant landscape achievement certificate with borders, name line and signature area.",
+  "category": "certificate-templates",
+  "file": "certificate-template.pdf",
+  "format": "PDF",
+  "size": "1 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": []
+ },
+ {
+  "slug": "study-planner",
+  "title": "Weekly Study Planner (Printable HTML)",
+  "description": "A one-week study planner grid for subjects, goals and revision slots — print and pin it up.",
+  "category": "calendar-templates",
+  "file": "study-planner.html",
+  "format": "HTML",
+  "size": "1 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "study-hours-calculator"
+  ]
+ },
+ {
+  "slug": "calendar-2026",
+  "title": "Calendar 2026 (PDF, 12 Months)",
+  "description": "A full-year 2026 wall calendar — one landscape page per month, Monday-start grids.",
+  "category": "calendar-templates",
+  "file": "calendar-2026.pdf",
+  "format": "PDF",
+  "size": "16 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "calendar-converter"
+  ]
+ },
+ {
+  "slug": "monthly-budget-sheet",
+  "title": "Monthly Budget Sheet (CSV)",
+  "description": "A one-page monthly budget tracker in CSV that opens in Excel or Google Sheets.",
+  "category": "excel-templates",
+  "file": "monthly-budget-sheet.csv",
+  "format": "CSV",
+  "size": "0 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "income-tax"
+  ]
+ },
+ {
+  "slug": "monthly-budget-xlsx",
+  "title": "Monthly Budget (Excel)",
+  "description": "The same budget tracker as a native Excel workbook, ready for formulas.",
+  "category": "excel-templates",
+  "file": "monthly-budget.xlsx",
+  "format": "XLSX",
+  "size": "4 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "income-tax"
+  ]
+ },
+ {
+  "slug": "expense-tracker-xlsx",
+  "title": "Expense Tracker (Excel)",
+  "description": "A simple dated expense log spreadsheet with category and amount columns.",
+  "category": "excel-templates",
+  "file": "expense-tracker.xlsx",
+  "format": "XLSX",
+  "size": "3 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "income-tax"
+  ]
+ },
+ {
+  "slug": "pitch-deck-template",
+  "title": "Pitch Deck Template (PPTX)",
+  "description": "A five-slide startup pitch deck — title, problem, solution, market and thank-you slides.",
+  "category": "presentation-templates",
+  "file": "pitch-deck.pptx",
+  "format": "PPTX",
+  "size": "7 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "quote-card"
+  ]
+ },
+ {
+  "slug": "instagram-post-template",
+  "title": "Instagram Post Template (PNG)",
+  "description": "A bold 1080×1080 gradient post design with a call-to-action button — add your text.",
+  "category": "social-media-templates",
+  "file": "instagram-post-template.png",
+  "format": "PNG",
+  "size": "33 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "facebook-cover-template",
+  "title": "Facebook Cover Template (PNG)",
+  "description": "A 1640×924 cover photo design with space for your brand name and tagline.",
+  "category": "social-media-templates",
+  "file": "facebook-cover-template.png",
+  "format": "PNG",
+  "size": "33 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "youtube-thumbnail-template",
+  "title": "YouTube Thumbnail Template (PNG)",
+  "description": "A high-contrast 1280×720 thumbnail layout that stays readable at small sizes.",
+  "category": "social-media-templates",
+  "file": "youtube-thumbnail-template.png",
+  "format": "PNG",
+  "size": "23 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "youtube-thumbnail-resizer"
+  ]
+ },
+ {
+  "slug": "business-card-modern",
+  "title": "Business Card – Modern (PNG)",
+  "description": "A bright modern business card front (1050×600) — name, title and contact lines.",
+  "category": "business-card-templates",
+  "file": "business-card-modern.png",
+  "format": "PNG",
+  "size": "24 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": true,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "business-card-minimal",
+  "title": "Business Card – Minimal Dark (PNG)",
+  "description": "A minimal dark business card with a single accent bar and centered contact details.",
+  "category": "business-card-templates",
+  "file": "business-card-minimal.png",
+  "format": "PNG",
+  "size": "14 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "sale-poster-template",
+  "title": "Sale Poster Template (PNG)",
+  "description": "A big-type sale poster (1275×1650) with offer hierarchy and call-to-action button.",
+  "category": "poster-templates",
+  "file": "sale-poster-template.png",
+  "format": "PNG",
+  "size": "41 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "event-poster-template",
+  "title": "Event Poster Template (PNG)",
+  "description": "A clean community-event poster with date and venue lines ready to customize.",
+  "category": "poster-templates",
+  "file": "event-poster-template.png",
+  "format": "PNG",
+  "size": "36 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "wedding-invitation-template",
+  "title": "Wedding Invitation Template (PNG)",
+  "description": "An elegant portrait wedding invitation with double gold border and classic typography.",
+  "category": "invitation-card-templates",
+  "file": "wedding-invitation-template.png",
+  "format": "PNG",
+  "size": "45 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "birthday-card-template",
+  "title": "Birthday Card Template (PNG)",
+  "description": "A cheerful birthday card design with balloons and celebration wording.",
+  "category": "invitation-card-templates",
+  "file": "birthday-card-template.png",
+  "format": "PNG",
+  "size": "24 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": [
+   "photo-editor"
+  ]
+ },
+ {
+  "slug": "icon-pack-svg",
+  "title": "Free SVG Icon Pack (12 Icons, ZIP)",
+  "description": "Twelve original outline icons (home, star, heart, mail, phone, calendar and more) as individual SVG files.",
+  "category": "free-icons",
+  "file": "icon-pack.zip",
+  "format": "ZIP",
+  "size": "5 KB",
+  "license": "Original FreeToolsPro template — free for personal and commercial use.",
+  "featured": false,
+  "tools": []
+ },
+ {
+  "slug": "urdu-arabic-typography-fonts",
+  "title": "Urdu & Arabic Fonts Pack (ZIP)",
+  "description": "Noto Nastaliq Urdu and Amiri font files (SIL OFL) — perfect for Urdu/Arabic documents and web.",
+  "category": "free-fonts",
+  "file": "urdu-arabic-fonts.zip",
+  "format": "ZIP",
+  "size": "754 KB",
+  "license": "SIL Open Font License 1.1 (see OFL-LICENSE.txt inside the ZIP).",
+  "featured": false,
+  "tools": []
+ }
+]

@@ -18,7 +18,10 @@ Disallow: /TOOL_TEST_REPORT.md
 Disallow: /blog-data.json
 Disallow: /build-blog.py
 Disallow: /SEO_IMPLEMENTATION_REPORT.md
+Disallow: /RESOURCES_IMPLEMENTATION_REPORT.md
 Disallow: /BLOG_IMPLEMENTATION_REPORT.md
+Disallow: /resources-data.json
+Disallow: /build-resources.py
 
 User-agent: Googlebot
 Allow: /

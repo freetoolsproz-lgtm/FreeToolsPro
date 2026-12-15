@@ -46,6 +46,7 @@
         <button class="nav-item" data-nav="reports"><i data-lucide="file-text"></i><span>Reports</span></button>
         <button class="nav-item" data-nav="activity"><i data-lucide="activity"></i><span>Activity</span></button>
         <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog Manager</span></button>
+        <button class="nav-item" data-nav="resources"><i data-lucide="package"></i><span>Resources</span></button>
       </nav>
       <div class="sidebar-foot">
         <button class="nav-item" id="logout-btn"><i data-lucide="log-out"></i><span>Log out</span></button>
@@ -195,6 +196,34 @@
             <p><button type="button" class="btn btn-primary" id="blog-save">Save post</button> <button type="button" class="btn btn-ghost" id="blog-new">New post</button></p>
           </div>
         </section>
+        <section id="view-resources" class="view">
+          <h2 class="view-title">Resources Manager</h2>
+          <div class="card table-card">
+            <h3>Downloadable Resources</h3>
+            <div id="res-list" class="table-wrap"><p class="muted">Loading…</p></div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="res-refresh">Refresh list</button> <button type="button" class="btn btn-ghost btn-sm" id="res-export">Export resources-data.json</button></p>
+            <p class="muted">Workflow: edit &amp; save here (upload replaces the file in Storage) → Export JSON → place files in <code>resources/files/</code> → run <code>python3 build-resources.py</code> → commit/push.</p>
+          </div>
+          <div class="card blog-form">
+            <h3>New / Edit Resource</h3>
+            <p id="res-msg" class="login-error" hidden></p>
+            <label>Title<input type="text" id="res-title" /></label>
+            <label>Slug (URL)<input type="text" id="res-slug" placeholder="my-template" /></label>
+            <label>Category<select id="res-category">
+              <option value="pdf-templates">Free PDF Templates</option><option value="resume-templates">Resume Templates</option><option value="invoice-templates">Invoice Templates</option><option value="social-media-templates">Social Media Templates</option><option value="free-icons">Free Icons</option><option value="free-fonts">Free Fonts</option><option value="business-card-templates">Business Card Templates</option><option value="letterhead-templates">Letterhead Templates</option><option value="certificate-templates">Certificate Templates</option><option value="poster-templates">Poster Templates</option><option value="presentation-templates">Presentation Templates</option><option value="excel-templates">Excel Templates</option><option value="invitation-card-templates">Invitation Card Templates</option><option value="calendar-templates">Calendar Templates</option>
+            </select></label>
+            <label>Description<textarea id="res-desc" rows="3"></textarea></label>
+            <label>Upload file (optional — stores in Supabase Storage)<input type="file" id="res-upload" /></label>
+            <label>File name<input type="text" id="res-file-name" /></label>
+            <label>File URL<input type="text" id="res-file-url" /></label>
+            <label>Format<input type="text" id="res-format" placeholder="PDF" /></label>
+            <label>Size label<input type="text" id="res-size" placeholder="120 KB" /></label>
+            <label>License<input type="text" id="res-license" /></label>
+            <label>Related tool slugs (comma separated)<input type="text" id="res-tools" /></label>
+            <label><input type="checkbox" id="res-featured" /> Featured</label>
+            <p><button type="button" class="btn btn-primary" id="res-save">Save resource</button> <button type="button" class="btn btn-ghost" id="res-new">New resource</button></p>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -221,5 +250,6 @@
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>
   <script src="js/blog-admin.js"></script>
+  <script src="js/resources-admin.js"></script>
 </body>
 </html>

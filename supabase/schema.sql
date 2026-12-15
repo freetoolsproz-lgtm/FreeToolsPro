@@ -122,3 +122,35 @@ create policy "public can read published due posts"
   on public.blog_posts for select to anon using (status = 'published' and (publish_at is null or publish_at <= now()));
 create policy "admin can manage blog posts"
   on public.blog_posts for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Resources library (managed in Admin > Resources Manager; static pages are
+-- generated from resources-data.json by build-resources.py. Run this section
+-- in the Supabase SQL editor once to enable the Resources Manager.)
+create table if not exists public.resources (
+  slug text primary key,
+  title text not null,
+  description text not null default '',
+  category text not null default 'pdf-templates',
+  file_name text not null default '',
+  file_url text not null default '',
+  format text not null default '',
+  size_label text not null default '',
+  license text not null default '',
+  tools text[] not null default '{}',
+  featured boolean not null default false,
+  downloads int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists resources_category_idx on public.resources (category, featured desc);
+alter table public.resources enable row level security;
+create policy "public can read resources"
+  on public.resources for select to anon using (true);
+create policy "admin can manage resources"
+  on public.resources for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- Storage bucket for downloadable files (public read, admin write)
+insert into storage.buckets (id, name, public) values ('resources', 'resources', true) on conflict (id) do nothing;
+create policy "public read resource files"
+  on storage.objects for select to anon using (bucket_id = 'resources');
+create policy "admin write resource files"
+  on storage.objects for all to authenticated using (bucket_id = 'resources' and public.is_admin()) with check (bucket_id = 'resources' and public.is_admin());
