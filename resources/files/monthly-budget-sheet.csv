@@ -1,0 +1,12 @@
+Category,Item,Planned (Rs),Actual (Rs)
+Income,Salary,,
+Income,Other,,
+Expense,Rent,,
+Expense,Food,,
+Expense,Travel,,
+Expense,Bills & Utilities,,
+Expense,Study/Books,,
+Expense,Misc,,
+Summary,Total Income,=SUM(B2:B3),=SUM(C2:C3)
+Summary,Total Expense,=SUM(B4:B8),=SUM(C4:C8)
+Summary,Savings,=B9-B10,=C9-C10

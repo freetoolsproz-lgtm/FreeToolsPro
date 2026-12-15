@@ -1,0 +1,20 @@
+Your Name
+Street Address
+City, State PIN
+Phone · Email
+
+Date: __________
+
+Hiring Manager
+Company Name
+City
+
+Subject: Application for the post of [Job Title]
+
+Respected Sir/Madam,
+I am writing to apply for the position of [Job Title] at [Company]. With [X years] of experience in [field], I believe I can contribute effectively to your team.
+
+I would welcome the opportunity to discuss how my skills match your requirements. Thank you for your time and consideration.
+
+Sincerely,
+[Your Full Name]

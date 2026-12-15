@@ -1,0 +1,18 @@
+SERVICE AGREEMENT
+
+This Agreement is made on [date] between:
+
+1. [Party A Name], address: [address] ("Client")
+2. [Party B Name], address: [address] ("Provider")
+
+Scope of Work:
+[Describe the service in 2-4 lines.]
+
+Payment:
+Total fee: [amount]. Payment schedule: [advance/balance terms].
+
+Term: [start date] to [end date].
+
+Signatures:
+Client: __________  Date: ______
+Provider: __________  Date: ______
