@@ -168,3 +168,31 @@ create policy "public can read ai config"
   on public.ai_tools_config for select to anon using (true);
 create policy "admin can manage ai config"
   on public.ai_tools_config for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Advertisement settings (Admin > Advertisements; single row id=1)
+create table if not exists public.ads_settings (
+  id int primary key check (id = 1),
+  publisher_id text not null default '',
+  ads_enabled boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+alter table public.ads_settings enable row level security;
+create policy "public can read ads settings"
+  on public.ads_settings for select to anon using (true);
+create policy "admin can manage ads settings"
+  on public.ads_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Website settings (Admin > Website Settings; single row id=1)
+create table if not exists public.website_settings (
+  id int primary key check (id = 1),
+  site_name text not null default 'FreeToolsPro',
+  contact_email text not null default '',
+  github_url text not null default '',
+  x_url text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.website_settings enable row level security;
+create policy "public can read website settings"
+  on public.website_settings for select to anon using (true);
+create policy "admin can manage website settings"
+  on public.website_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());

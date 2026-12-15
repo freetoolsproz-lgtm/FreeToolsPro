@@ -1929,3 +1929,13 @@ body[data-view="all"] .hero-inner-wrap { padding-top: 18px !important; padding-b
 @supports (overflow: clip) {
   body { overflow-x: clip; }
 }
+
+/* Phase 7 homepage sections + smart search extras */
+.recent-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.recent-list a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:600}
+.recent-list a:hover{border-color:var(--primary)}
+.recent-date{color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap}
+.tsd-recents{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border)}
+.tsd-recents button{padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--primary-soft);color:var(--primary);font-weight:600;cursor:pointer}
+.tsd-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tsd-suggest a{padding:5px 11px;border-radius:999px;border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:600}

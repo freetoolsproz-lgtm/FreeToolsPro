@@ -20,6 +20,8 @@ Disallow: /build-blog.py
 Disallow: /SEO_IMPLEMENTATION_REPORT.md
 Disallow: /RESOURCES_IMPLEMENTATION_REPORT.md
 Disallow: /AI_TOOLS_IMPLEMENTATION_REPORT.md
+Disallow: /HOMEPAGE_ADMIN_REPORT.md
+Disallow: /broken-links.json
 Disallow: /build-resources.py
 Disallow: /BLOG_IMPLEMENTATION_REPORT.md
 Disallow: /resources-data.json

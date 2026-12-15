@@ -47,6 +47,9 @@
         <button class="nav-item" data-nav="activity"><i data-lucide="activity"></i><span>Activity</span></button>
         <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog Manager</span></button>
         <button class="nav-item" data-nav="resources"><i data-lucide="package"></i><span>Resources</span></button>
+        <button class="nav-item" data-nav="seo"><i data-lucide="search-check"></i><span>SEO</span></button>
+        <button class="nav-item" data-nav="ads"><i data-lucide="megaphone"></i><span>Advertisements</span></button>
+        <button class="nav-item" data-nav="settings"><i data-lucide="settings"></i><span>Website Settings</span></button>
         <button class="nav-item" data-nav="ai"><i data-lucide="sparkles"></i><span>AI Tools</span></button>
       </nav>
       <div class="sidebar-foot">
@@ -234,6 +237,39 @@
             <p class="muted">Set availability per tool (active / maintenance / off) and featured flags. Statuses sync to the <code>ai_tools_config</code> table when it exists; the static sitemap/directory pages always reflect the shipped build, so also update the directory page content when you change a tool's nature (on-device vs API).</p>
           </div>
         </section>
+        <section id="view-seo" class="view">
+          <h2 class="view-title">SEO Management</h2>
+          <div class="two-col">
+            <div class="card table-card"><h3>Sitemap</h3><div id="seo-sitemap" class="muted">Checking…</div></div>
+            <div class="card table-card"><h3>robots.txt</h3><div id="seo-robots" class="muted">Checking…</div></div>
+            <div class="card table-card"><h3>Broken Links Report</h3><div id="seo-broken" class="table-wrap">Loading…</div></div>
+          </div>
+        </section>
+        <section id="view-ads" class="view">
+          <h2 class="view-title">Advertisement Management</h2>
+          <div class="card blog-form">
+            <p id="ads-msg" class="login-error" hidden></p>
+            <label>AdSense Publisher ID<input type="text" id="ads-pub" placeholder="pub-XXXXXXXXXXXXXXXX" /></label>
+            <label><input type="checkbox" id="ads-enabled" /> Ads enabled (applies after ads.txt + head snippets are updated in the repo)</label>
+            <p><button type="button" class="btn btn-primary" id="ads-save">Save ad settings</button></p>
+            <p class="muted">After saving: update <code>ads.txt</code> with <code>google.com, YOUR-ID, DIRECT, f08c47fec0942fa0</code> and uncomment the AdSense snippet in index.html/tool.html heads, then commit/push.</p>
+          </div>
+        </section>
+        <section id="view-settings" class="view">
+          <h2 class="view-title">Website Settings</h2>
+          <div class="card blog-form">
+            <p id="set-msg" class="login-error" hidden></p>
+            <label>Site name<input type="text" id="set-name" /></label>
+            <label>Contact email<input type="text" id="set-email" /></label>
+            <label>GitHub URL<input type="text" id="set-github" /></label>
+            <label>X (Twitter) URL<input type="text" id="set-x" /></label>
+            <p><button type="button" class="btn btn-primary" id="set-save">Save settings</button></p>
+          </div>
+          <div class="card table-card">
+            <h3>Language Coverage</h3>
+            <p class="muted">English · Urdu · Hindi · Arabic — 4 languages. Full tool mirrors for 132 tools; the 10 newest tools currently have English pages with localized UI strings (mirror pages pending). Language switching, RTL (ur/ar) and hreflang are active sitewide.</p>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -262,5 +298,6 @@
   <script src="js/blog-admin.js"></script>
   <script src="js/resources-admin.js"></script>
   <script src="js/ai-admin.js"></script>
+  <script src="js/admin-extras.js"></script>
 </body>
 </html>

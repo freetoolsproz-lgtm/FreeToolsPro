@@ -252,6 +252,11 @@ Object.assign(I18N.en, { 'nav.ai-writing-assistant': 'AI Writing', 'ai-writing-a
 Object.assign(I18N.hi, { 'nav.ai-writing-assistant': 'AI Writing', 'ai-writing-assistant.title': 'AI تحریری معاون', 'ai-writing-assistant.desc': 'ای میل، خطوط اور پیراگراف کے لیے تیار ڈرافٹ — مقامی طور پر بنائے جاتے ہیں۔', 'ai-writing-assistant.out': 'ڈرافٹ تیار', 'nav.ai-summarizer': 'AI Summarizer', 'ai-summarizer.title': 'AI خلاصہ ساز', 'ai-summarizer.desc': 'لمبے متن کو اہم جملوں میں خلاصہ کریں — براؤزر میں ہی چلتا ہے۔', 'ai-summarizer.out': 'خلاصہ تیار', 'nav.ai-translator': 'AI Translator', 'ai-translator.title': 'AI مترجم', 'ai-translator.desc': 'انگریزی، اردو، ہندی، عربی اور مزید کے درمیان لائیو ترجمہ۔', 'ai-translator.out': 'ترجمہ تیار', 'nav.ai-grammar-checker': 'AI Grammar', 'ai-grammar-checker.title': 'AI گرامر چیکر', 'ai-grammar-checker.desc': 'اصلاح شدہ متن کے ساتھ گرامر اور وقفہ چیک — فوری اور نجی۔', 'ai-grammar-checker.out': 'چیک مکمل', 'nav.ai-content-rewriter': 'AI Rewriter', 'ai-content-rewriter.title': 'AI دوبارہ تحریر', 'ai-content-rewriter.desc': 'رسمی، سادہ یا مترادف انداز میں متن دوبارہ لکھیں — مکمل آپ کے آلے پر۔', 'ai-content-rewriter.out': 'دوبارہ تحریر تیار', 'nav.ai-image-generator': 'AI Image Gen', 'ai-image-generator.title': 'AI تصویر جنریٹر', 'ai-image-generator.desc': 'مفت AI سروس سے متن سے تصویر بنائیں اور ڈاؤن لوڈ کریں۔', 'ai-image-generator.out': 'تصویر نتیجہ', 'nav.ai-logo-generator': 'AI Logo Maker', 'ai-logo-generator.title': 'AI لوگو جنریٹر', 'ai-logo-generator.desc': 'اپنے برانڈ نام سے ڈیزائن کردہ لوگو بنائیں — PNG یا SVG ڈاؤن لوڈ کریں۔', 'ai-logo-generator.out': 'لوگو تیار', 'nav.ai-resume-assistant': 'AI Resume', 'ai-resume-assistant.title': 'AI ریزیومے معاون', 'ai-resume-assistant.desc': 'اپنے ریزیومے کا ملازمت کی تفصیل سے سکور اور گم شدہ مطلوبہ الفاظ معلوم کریں۔', 'ai-resume-assistant.out': 'تجزیہ مکمل' });
 Object.assign(I18N.ur, { 'nav.ai-writing-assistant': 'AI Writing', 'ai-writing-assistant.title': 'AI تحریری معاون', 'ai-writing-assistant.desc': 'ای میل، خطوط اور پیراگراف کے لیے تیار ڈرافٹ — مقامی طور پر بنائے جاتے ہیں۔', 'ai-writing-assistant.out': 'ڈرافٹ تیار', 'nav.ai-summarizer': 'AI Summarizer', 'ai-summarizer.title': 'AI خلاصہ ساز', 'ai-summarizer.desc': 'لمبے متن کو اہم جملوں میں خلاصہ کریں — براؤزر میں ہی چلتا ہے۔', 'ai-summarizer.out': 'خلاصہ تیار', 'nav.ai-translator': 'AI Translator', 'ai-translator.title': 'AI مترجم', 'ai-translator.desc': 'انگریزی، اردو، ہندی، عربی اور مزید کے درمیان لائیو ترجمہ۔', 'ai-translator.out': 'ترجمہ تیار', 'nav.ai-grammar-checker': 'AI Grammar', 'ai-grammar-checker.title': 'AI گرامر چیکر', 'ai-grammar-checker.desc': 'اصلاح شدہ متن کے ساتھ گرامر اور وقفہ چیک — فوری اور نجی۔', 'ai-grammar-checker.out': 'چیک مکمل', 'nav.ai-content-rewriter': 'AI Rewriter', 'ai-content-rewriter.title': 'AI دوبارہ تحریر', 'ai-content-rewriter.desc': 'رسمی، سادہ یا مترادف انداز میں متن دوبارہ لکھیں — مکمل آپ کے آلے پر۔', 'ai-content-rewriter.out': 'دوبارہ تحریر تیار', 'nav.ai-image-generator': 'AI Image Gen', 'ai-image-generator.title': 'AI تصویر جنریٹر', 'ai-image-generator.desc': 'مفت AI سروس سے متن سے تصویر بنائیں اور ڈاؤن لوڈ کریں۔', 'ai-image-generator.out': 'تصویر نتیجہ', 'nav.ai-logo-generator': 'AI Logo Maker', 'ai-logo-generator.title': 'AI لوگو جنریٹر', 'ai-logo-generator.desc': 'اپنے برانڈ نام سے ڈیزائن کردہ لوگو بنائیں — PNG یا SVG ڈاؤن لوڈ کریں۔', 'ai-logo-generator.out': 'لوگو تیار', 'nav.ai-resume-assistant': 'AI Resume', 'ai-resume-assistant.title': 'AI ریزیومے معاون', 'ai-resume-assistant.desc': 'اپنے ریزیومے کا ملازمت کی تفصیل سے سکور اور گم شدہ مطلوبہ الفاظ معلوم کریں۔', 'ai-resume-assistant.out': 'تجزیہ مکمل' });
 Object.assign(I18N.ar, { 'nav.ai-writing-assistant': 'AI Writing', 'ai-writing-assistant.title': 'مساعد الكتابة الذكية', 'ai-writing-assistant.desc': 'مسودات منظمة للبريد والرسائل والفقرات — تُنشأ محلياً في متصفحك.', 'ai-writing-assistant.out': 'المسودة جاهزة', 'nav.ai-summarizer': 'AI Summarizer', 'ai-summarizer.title': 'ملخص النص بالذكاء الاصطناعي', 'ai-summarizer.desc': 'لخّص النصوص الطويلة إلى جمل مفتاحية — يعمل بالكامل في متصفحك.', 'ai-summarizer.out': 'الملخص جاهز', 'nav.ai-translator': 'AI Translator', 'ai-translator.title': 'مترجم الذكاء الاصطناعي', 'ai-translator.desc': 'ترجم بين الإنجليزية والأردية والهندية والعربية وأكثر بترجمة آلية حية.', 'ai-translator.out': 'الترجمة جاهزة', 'nav.ai-grammar-checker': 'AI Grammar', 'ai-grammar-checker.title': 'مدقق قواعد الذكاء الاصطناعي', 'ai-grammar-checker.desc': 'فحص القواعد وعلامات الترقيم مع نص مصحح — فوري وخاص.', 'ai-grammar-checker.out': 'اكتمل الفحص', 'nav.ai-content-rewriter': 'AI Rewriter', 'ai-content-rewriter.title': 'إعادة صياغة المحتوى', 'ai-content-rewriter.desc': 'أعد صياغة النص بأسلوب رسمي أو بسيط أو بتبديل المرادفات — على جهازك بالكامل.', 'ai-content-rewriter.out': 'إعادة الصياغة جاهزة', 'nav.ai-image-generator': 'AI Image Gen', 'ai-image-generator.title': 'مولّد صور الذكاء الاصطناعي', 'ai-image-generator.desc': 'أنشئ صوراً من وصف نصي بخدمة صور ذكاء اصطناعي مجانية ثم نزّلها.', 'ai-image-generator.out': 'نتيجة الصورة', 'nav.ai-logo-generator': 'AI Logo Maker', 'ai-logo-generator.title': 'مولّد شعارات الذكاء الاصطناعي', 'ai-logo-generator.desc': 'أنشئ شعارات مصممة من اسم علامتك — نزّلها PNG أو SVG.', 'ai-logo-generator.out': 'الشعار جاهز', 'nav.ai-resume-assistant': 'AI Resume', 'ai-resume-assistant.title': 'مساعد السيرة الذاتية', 'ai-resume-assistant.desc': 'قيّم سيرتك مقابل وصف الوظيفة واكتشف الكلمات المفتاحية الناقصة محلياً.', 'ai-resume-assistant.out': 'اكتمل التحليل' });
+/* Smart search labels */
+Object.assign(I18N.en, { 'smart.categories': 'Categories', 'smart.blog': 'Blog', 'smart.resources': 'Free Resources', 'smart.recent': 'Recent searches' });
+Object.assign(I18N.hi, { 'smart.categories': 'श्रेणियाँ', 'smart.blog': 'ब्लॉग', 'smart.resources': 'मुफ़्त संसाधन', 'smart.recent': 'हाल की खोजें' });
+Object.assign(I18N.ur, { 'smart.categories': 'زمرے', 'smart.blog': 'بلاگ', 'smart.resources': 'مفت وسائل', 'smart.recent': 'حالیہ تلاشیں' });
+Object.assign(I18N.ar, { 'smart.categories': 'الفئات', 'smart.blog': 'المدونة', 'smart.resources': 'الموارد المجانية', 'smart.recent': 'عمليات بحث سابقة' });
 let currentLang = 'en';
 /* Nested tool pages live at /tools/<slug>/ : shared assets are two levels up. */
 const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.dataset.toolPage) || '';
@@ -2082,6 +2087,13 @@ function setView(mode) {
   on('home-categories', mode === 'home');
   on('featured-section', mode === 'home');
   on('trust-strip', mode === 'home');
+  on('popular-section', mode === 'home');
+  on('home-ai', mode === 'home');
+  on('home-resources', mode === 'home');
+  on('home-trending', mode === 'home');
+  on('home-added', mode === 'home');
+  on('home-blog', mode === 'home');
+  on('home-downloads', mode === 'home');
   on('library-bar', mode === 'category' || mode === 'all');
   on('tool-grid-section', mode === 'category' || mode === 'all');
   on('workspace', mode === 'tool');
@@ -2337,6 +2349,7 @@ function initBottomNav() {
 }
 
 /* ===================== SEARCH ALL TOOLS DROPDOWN ===================== */
+const SMART_INDEX=[{"g": "__cat", "t": "Image Tools", "s": "Category · 27 tools", "h": "categories/image/"}, {"g": "__cat", "t": "PDF Tools", "s": "Category · 19 tools", "h": "categories/pdf/"}, {"g": "__cat", "t": "Video & Audio Tools", "s": "Category · 7 tools", "h": "categories/media/"}, {"g": "__cat", "t": "Finance & Business Tools", "s": "Category · 17 tools", "h": "categories/finance/"}, {"g": "__cat", "t": "Student & Education Tools", "s": "Category · 8 tools", "h": "categories/education/"}, {"g": "__cat", "t": "Text & Writing Tools", "s": "Category · 20 tools", "h": "categories/text/"}, {"g": "__cat", "t": "Design & Social Media Tools", "s": "Category · 14 tools", "h": "categories/design/"}, {"g": "__cat", "t": "Documents & Office Tools", "s": "Category · 9 tools", "h": "categories/docs/"}, {"g": "__cat", "t": "Developer & SEO Tools", "s": "Category · 19 tools", "h": "categories/dev/"}, {"g": "__cat", "t": "Daily Utility Tools", "s": "Category · 10 tools", "h": "categories/daily/"}, {"g": "__cat", "t": "AI Tools", "s": "Category · 13 AI tools", "h": "categories/ai-tools/"}, {"g": "__blog", "t": "How to Compress a PDF Without Losing Quality", "s": "Blog · Pdf Tutorials", "h": "blog/how-to-compress-pdf-without-losing-quality/"}, {"g": "__blog", "t": "Merge PDF Files Online – Free Guide", "s": "Blog · Pdf Tutorials", "h": "blog/merge-pdf-files-online-guide/"}, {"g": "__blog", "t": "OCR: Image to Text Guide", "s": "Blog · Ai Tutorials", "h": "blog/ocr-image-to-text-guide/"}, {"g": "__blog", "t": "How to Reduce Image Size for Email and Forms", "s": "Blog · Image Editing", "h": "blog/reduce-image-size-for-email/"}, {"g": "__blog", "t": "AI Background Remover Guide", "s": "Blog · Ai Tutorials", "h": "blog/ai-background-remover-guide/"}, {"g": "__blog", "t": "Photo Editor Complete Guide", "s": "Blog · Image Editing", "h": "blog/photo-editor-complete-guide/"}, {"g": "__blog", "t": "Website Speed Test: What the Scores Mean", "s": "Blog · Seo Guides", "h": "blog/website-speed-test-explained/"}, {"g": "__blog", "t": "PDF to Word vs PDF to JPG", "s": "Blog · Pdf Tutorials", "h": "blog/pdf-to-word-vs-pdf-to-jpg/"}, {"g": "__blog", "t": "MP4 to MP3: Extract Audio Guide", "s": "Blog · Video Editing", "h": "blog/mp4-to-mp3-quality-guide/"}, {"g": "__blog", "t": "QR Scanner Safety: Scan Codes Without Risk", "s": "Blog · Technology", "h": "blog/qr-scanner-safely/"}, {"g": "__blog", "t": "Income Tax Calculator India Guide", "s": "Blog · Tips And Tricks", "h": "blog/income-tax-calculator-india-guide/"}, {"g": "__blog", "t": "Scientific Calculator Trig Guide", "s": "Blog · Online Tools Tutorials", "h": "blog/scientific-calculator-trig-guide/"}, {"g": "__res", "t": "Resume Template (Printable HTML)", "s": "Resource · HTML", "h": "resources/resume-template/"}, {"g": "__res", "t": "Cover Letter Format (Text)", "s": "Resource · TXT", "h": "resources/cover-letter-format/"}, {"g": "__res", "t": "Resume Template (DOCX)", "s": "Resource · DOCX", "h": "resources/resume-template-docx/"}, {"g": "__res", "t": "Invoice Template (Printable HTML)", "s": "Resource · HTML", "h": "resources/invoice-template/"}, {"g": "__res", "t": "Invoice Template (PDF)", "s": "Resource · PDF", "h": "resources/invoice-template-pdf/"}, {"g": "__res", "t": "Invoice Template (Excel)", "s": "Resource · XLSX", "h": "resources/invoice-template-xlsx/"}, {"g": "__res", "t": "Simple Agreement Format (Text)", "s": "Resource · TXT", "h": "resources/agreement-format/"}, {"g": "__res", "t": "Service Agreement (PDF)", "s": "Resource · PDF", "h": "resources/service-agreement-pdf/"}, {"g": "__res", "t": "Letterhead Template (PDF)", "s": "Resource · PDF", "h": "resources/letterhead-template-pdf/"}, {"g": "__res", "t": "Letterhead Template (DOCX)", "s": "Resource · DOCX", "h": "resources/letterhead-template-docx/"}, {"g": "__res", "t": "Certificate Template (PDF)", "s": "Resource · PDF", "h": "resources/certificate-template/"}, {"g": "__res", "t": "Weekly Study Planner (Printable HTML)", "s": "Resource · HTML", "h": "resources/study-planner/"}, {"g": "__res", "t": "Calendar 2026 (PDF, 12 Months)", "s": "Resource · PDF", "h": "resources/calendar-2026/"}, {"g": "__res", "t": "Monthly Budget Sheet (CSV)", "s": "Resource · CSV", "h": "resources/monthly-budget-sheet/"}, {"g": "__res", "t": "Monthly Budget (Excel)", "s": "Resource · XLSX", "h": "resources/monthly-budget-xlsx/"}, {"g": "__res", "t": "Expense Tracker (Excel)", "s": "Resource · XLSX", "h": "resources/expense-tracker-xlsx/"}, {"g": "__res", "t": "Pitch Deck Template (PPTX)", "s": "Resource · PPTX", "h": "resources/pitch-deck-template/"}, {"g": "__res", "t": "Instagram Post Template (PNG)", "s": "Resource · PNG", "h": "resources/instagram-post-template/"}, {"g": "__res", "t": "Facebook Cover Template (PNG)", "s": "Resource · PNG", "h": "resources/facebook-cover-template/"}, {"g": "__res", "t": "YouTube Thumbnail Template (PNG)", "s": "Resource · PNG", "h": "resources/youtube-thumbnail-template/"}, {"g": "__res", "t": "Business Card – Modern (PNG)", "s": "Resource · PNG", "h": "resources/business-card-modern/"}, {"g": "__res", "t": "Business Card – Minimal Dark (PNG)", "s": "Resource · PNG", "h": "resources/business-card-minimal/"}, {"g": "__res", "t": "Sale Poster Template (PNG)", "s": "Resource · PNG", "h": "resources/sale-poster-template/"}, {"g": "__res", "t": "Event Poster Template (PNG)", "s": "Resource · PNG", "h": "resources/event-poster-template/"}, {"g": "__res", "t": "Wedding Invitation Template (PNG)", "s": "Resource · PNG", "h": "resources/wedding-invitation-template/"}, {"g": "__res", "t": "Birthday Card Template (PNG)", "s": "Resource · PNG", "h": "resources/birthday-card-template/"}, {"g": "__res", "t": "Free SVG Icon Pack (12 Icons, ZIP)", "s": "Resource · ZIP", "h": "resources/icon-pack-svg/"}, {"g": "__res", "t": "Urdu & Arabic Fonts Pack (ZIP)", "s": "Resource · ZIP", "h": "resources/urdu-arabic-typography-fonts/"}];
 function initToolSearchDropdown() {
   const wrap = document.getElementById('tool-search-wrap');
   const input = document.getElementById('tool-search');
@@ -2372,7 +2385,8 @@ function initToolSearchDropdown() {
       iconSvg: iconSvg ? iconSvg.cloneNode(true) : null,
       haystack: ((labelEl && labelEl.textContent) || slug) + ' ' + ((subKey && (dict[subKey] || I18N.en[subKey])) || '') + ' ' + catLabel(b.dataset.category) + ' ' + slug,
     };
-  }).map((x) => ({ ...x, hay: x.haystack.toLowerCase() }));
+  }).map((x) => ({ ...x, hay: x.haystack.toLowerCase(), isTool: true }))
+    .concat(SMART_INDEX.map((e) => ({ slug: '__x', title: e.t, desc: e.s, cat: e.g, href: e.h, iconSvg: null, isTool: false, hay: (e.t + ' ' + e.s + ' ' + e.g).toLowerCase() })));
 
   const render = () => {
     items = collect();
@@ -2380,12 +2394,12 @@ function initToolSearchDropdown() {
     const matches = q ? items.filter((x) => x.hay.includes(q)) : items;
     dd.innerHTML = '';
     let count = 0;
-    CATEGORY_DEFS.forEach((def) => {
+    CATEGORY_DEFS.concat([{ key: '__cat', label: (window.I18N && I18N[currentLang] && I18N[currentLang]['smart.categories']) || 'Categories' }, { key: '__blog', label: (window.I18N && I18N[currentLang] && I18N[currentLang]['smart.blog']) || 'Blog' }, { key: '__res', label: (window.I18N && I18N[currentLang] && I18N[currentLang]['smart.resources']) || 'Free Resources' }]).forEach((def) => {
       const group = matches.filter((x) => x.cat === def.key);
       if (!group.length) return;
       const head = document.createElement('div');
       head.className = 'tsd-cat';
-      head.textContent = catLabel(def.key);
+      head.textContent = def.label || catLabel(def.key);
       dd.appendChild(head);
       group.forEach((x) => {
         const row = document.createElement('div');
@@ -2394,7 +2408,7 @@ function initToolSearchDropdown() {
         row.setAttribute('role', 'option');
         const link = document.createElement('a');
         link.className = 'tsd-open';
-        link.href = (window.PF_ROOT || '') + 'tools/' + x.slug + '/';
+        link.href = (window.PF_ROOT || '') + (x.href || 'tools/' + x.slug + '/');
         const ico = document.createElement('span');
         ico.className = 'tsd-ico';
         if (x.iconSvg) ico.appendChild(x.iconSvg); else ico.innerHTML = '<i data-lucide="wrench"></i>';
@@ -2417,7 +2431,7 @@ function initToolSearchDropdown() {
           toggleFavorite(x.slug);
           render();
         });
-        row.appendChild(link); row.appendChild(fav);
+        row.appendChild(link); if (x.isTool) row.appendChild(fav);
         dd.appendChild(row);
         count++;
       });
@@ -2426,7 +2440,26 @@ function initToolSearchDropdown() {
       const empty = document.createElement('div');
       empty.className = 'tsd-empty';
       empty.textContent = t('bn.noResults');
+      const sug = document.createElement('div'); sug.className = 'tsd-suggest';
+      ['converter', 'merge-pdf', 'ocr', 'pdf-to-word'].forEach((sl) => {
+        const a = document.createElement('a'); a.href = (window.PF_ROOT || '') + 'tools/' + sl + '/'; a.textContent = sl.replace(/-/g, ' '); sug.appendChild(a);
+      });
+      empty.appendChild(sug);
       dd.appendChild(empty);
+    }
+    if (!q) {
+      let recs = [];
+      try { recs = JSON.parse(localStorage.getItem('pf-recent-searches') || '[]'); } catch (e) { recs = []; }
+      if (recs.length) {
+        const bar = document.createElement('div'); bar.className = 'tsd-recents';
+        const lbl = document.createElement('span'); lbl.textContent = t('smart.recent') || 'Recent searches'; lbl.style.cssText = 'font-size:12px;color:var(--muted);align-self:center'; bar.appendChild(lbl);
+        recs.forEach((term) => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = term;
+          b.addEventListener('click', () => { input.value = term; render(); });
+          bar.appendChild(b);
+        });
+        dd.insertBefore(bar, dd.firstChild);
+      }
     }
     hl = -1;
   };
@@ -2456,7 +2489,7 @@ function initToolSearchDropdown() {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (dd.hidden) open(); highlight(hl + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(hl - 1); }
-    else if (e.key === 'Enter' && !dd.hidden && hl >= 0) { e.preventDefault(); rows()[hl].querySelector('.tsd-open').click(); }
+    else if (e.key === 'Enter') { const qq = (input.value || '').trim(); if (qq) { try { const cur = JSON.parse(localStorage.getItem('pf-recent-searches') || '[]').filter((x) => x !== qq); cur.unshift(qq); localStorage.setItem('pf-recent-searches', JSON.stringify(cur.slice(0, 6))); } catch (e2) {} } if (!dd.hidden && hl >= 0) { e.preventDefault(); rows()[hl].querySelector('.tsd-open').click(); } }
     else if (e.key === 'Escape') { close(); input.blur(); }
   });
   document.addEventListener('pointerdown', (e) => { if (!wrap.contains(e.target)) close(); });

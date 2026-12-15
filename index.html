@@ -63,7 +63,7 @@
   <!-- ===================== App styles ===================== -->
   <!-- Analytics (Supabase tracking config; safe to omit when unset) -->
   <script src="supabase-config.js?v=20261213u"></script>
-  <link rel="stylesheet" href="style.css?v=20261214h" />
+  <link rel="stylesheet" href="style.css?v=20261214i" />
 
   <!-- ===================== Client-side libraries =====================
        Loaded from CDN as requested. app.js contains a local fallback from
@@ -75,7 +75,7 @@
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
   <script src="analytics.js?v=20261213u" defer></script>
-  <script src="app.js?v=20261214l" defer></script>
+  <script src="app.js?v=20261214m" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
   <script src="tools-extra.js?v=20261215x1" defer></script>
   <script src="tools-daily.js?v=20261215d1" defer></script>
@@ -254,9 +254,7 @@
         </div>
       </div>
     </section>
-
-    <!-- ==================== SEARCH + CATEGORY FILTER ================== -->
-    <div class="tool-finder mx-auto max-w-7xl px-4 pt-5 sm:px-6">
+<div class="tool-finder mx-auto max-w-7xl px-4 pt-5 sm:px-6">
       <div class="finder-row">
         <div class="tool-search-wrap" id="tool-search-wrap">
           <label class="search-box">
@@ -290,25 +288,22 @@
       </div>
       <p class="finder-empty" id="finder-empty" hidden data-i18n="find.noResults">No tools match your search.</p>
     </div>
-
-    <!-- ========================= FAVORITES ============================ -->
-    <div class="favorites-bar mx-auto max-w-7xl px-4 sm:px-6" id="favorites-bar" hidden>
+<div class="favorites-bar mx-auto max-w-7xl px-4 sm:px-6" id="favorites-bar" hidden>
       <div class="fav-heading"><i data-lucide="star" class="h-3.5 w-3.5"></i><span data-i18n="fav.title">Favorites</span></div>
       <div class="fav-row"></div>
     </div>
-
-
-    <!-- ==================== HOME CATEGORY CARDS ==================== -->
-    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="popular-section">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="flame"></i></span><div><h2>Popular Tools</h2><p>The most-used free tools on FreeToolsPro — curated picks, no downloads needed.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="tools/converter/"><span class="mini-ico"><i data-lucide="image"></i></span><span class="mini-label">Convert</span></a><a class="mini-card" href="tools/compressor/"><span class="mini-ico"><i data-lucide="minimize-2"></i></span><span class="mini-label">Compress</span></a><a class="mini-card" href="tools/merge-pdf/"><span class="mini-ico"><i data-lucide="combine"></i></span><span class="mini-label">Merge PDF</span></a><a class="mini-card" href="tools/ocr/"><span class="mini-ico"><i data-lucide="text-cursor-input"></i></span><span class="mini-label">OCR Text</span></a><a class="mini-card" href="tools/qr-generator/"><span class="mini-ico"><i data-lucide="qr-code"></i></span><span class="mini-label">QR Code</span></a><a class="mini-card" href="tools/image-to-pdf/"><span class="mini-ico"><i data-lucide="images"></i></span><span class="mini-label">Images → PDF</span></a><a class="mini-card" href="tools/pdf-to-word/"><span class="mini-ico"><i data-lucide="file-text"></i></span><span class="mini-label">PDF to Word</span></a><a class="mini-card" href="tools/bg-remove/"><span class="mini-ico"><i data-lucide="wand-2"></i></span><span class="mini-label">bg-remove</span></a></div>
+    </section>
+<section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-categories">
       <div class="home-cat-head our-tools-head">
         <span class="our-tools-ico"><i data-lucide="layout-grid"></i></span>
         <div><h2 data-i18n="ourTools.title">Our Tools</h2><p data-i18n="ourTools.sub">Powerful tools at your fingertips</p></div>
       </div>
       <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
-
-<!-- ==================== INTRO + WHY CHOOSE ==================== -->
-    <section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
+<section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
       <div class="home-intro-copy">
         <h2 id="home-intro-title" data-i18n="home.introTitle">What is FreeToolsPro?</h2>
         <p data-i18n="home.introText">FreeToolsPro is a collection of 100+ free online tools for images, PDFs, video and audio, finance, education, text, design, documents, developers and everyday tasks. Every tool runs entirely in your browser, so your files never leave your device - no uploads, no sign-up and no watermarks.</p>
@@ -331,9 +326,71 @@
         </div>
       </div>
     </section>
-
-    <!-- Tool tabs remain as a hidden data source (routing/search/favorites) -->
-    <nav class="tool-tabs" id="tab-source" hidden aria-hidden="true">
+<section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="featured-section">
+      <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.featuredKicker">Editor's picks</span><h2 data-i18n="premium.featuredTitle">Featured tools</h2></div>
+        <a class="view-all" href="#library"><span data-i18n="lib.viewAll">View all tools</span><i data-lucide="arrow-right"></i></a></div>
+      <div class="mini-grid" id="featured-grid"></div>
+    </section>
+<section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="recent-section" hidden>
+      <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.recentKicker">Jump back in</span><h2 data-i18n="premium.recentTitle">Recently used</h2></div></div>
+      <div class="mini-grid" id="recent-grid"></div>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-ai">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="sparkles"></i></span><div><h2>AI Tools</h2><p>Smart tools that run in your browser — on-device where possible, clearly labeled when a free service is used.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="tools/ai-summarizer/"><span class="mini-ico"><i data-lucide="align-left"></i></span><span class="mini-label">AI Summarizer</span></a><a class="mini-card" href="tools/ai-translator/"><span class="mini-ico"><i data-lucide="languages"></i></span><span class="mini-label">AI Translator</span></a><a class="mini-card" href="tools/ai-image-generator/"><span class="mini-ico"><i data-lucide="image-plus"></i></span><span class="mini-label">AI Image Gen</span></a><a class="mini-card" href="tools/ai-grammar-checker/"><span class="mini-ico"><i data-lucide="spell-check"></i></span><span class="mini-label">AI Grammar</span></a><a class="mini-card" href="tools/bg-remove/"><span class="mini-ico"><i data-lucide="wand-2"></i></span><span class="mini-label">bg-remove</span></a><a class="mini-card" href="tools/ocr/"><span class="mini-ico"><i data-lucide="text-cursor-input"></i></span><span class="mini-label">OCR Text</span></a></div><p style="margin-top:10px"><a href="categories/ai-tools/">View all AI tools →</a></p>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-resources">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="package"></i></span><div><h2>Free Resources</h2><p>Original templates you can download free — resumes, invoices, posters, icons, fonts and more.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="resources/resume-template-docx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">resume-template-docx</span></a><a class="mini-card" href="resources/invoice-template-pdf/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">invoice-template-pdf</span></a><a class="mini-card" href="resources/calendar-2026/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">calendar-2026</span></a><a class="mini-card" href="resources/icon-pack-svg/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">icon-pack-svg</span></a><a class="mini-card" href="resources/business-card-modern/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">business-card-modern</span></a><a class="mini-card" href="resources/pitch-deck-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">pitch-deck-template</span></a></div><p style="margin-top:10px"><a href="resources/">Browse the Free Resources Library →</a></p>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-trending">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="trending-up"></i></span><div><h2>Trending Tools</h2><p>Freshest additions our visitors are exploring right now.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="tools/ai-image-generator/"><span class="mini-ico"><i data-lucide="image-plus"></i></span><span class="mini-label">AI Image Gen</span></a><a class="mini-card" href="tools/photo-editor/"><span class="mini-ico"><i data-lucide="sliders-horizontal"></i></span><span class="mini-label">Photo Editor</span></a><a class="mini-card" href="tools/income-tax/"><span class="mini-ico"><i data-lucide="landmark"></i></span><span class="mini-label">Income Tax</span></a><a class="mini-card" href="tools/currency-converter/"><span class="mini-ico"><i data-lucide="coins"></i></span><span class="mini-label">Currency</span></a><a class="mini-card" href="tools/qr-scanner/"><span class="mini-ico"><i data-lucide="scan-line"></i></span><span class="mini-label">QR Scanner</span></a><a class="mini-card" href="tools/speed-test/"><span class="mini-ico"><i data-lucide="gauge"></i></span><span class="mini-label">Speed Test</span></a><a class="mini-card" href="tools/mp4-to-mp3/"><span class="mini-ico"><i data-lucide="music"></i></span><span class="mini-label">MP4 to MP3</span></a><a class="mini-card" href="tools/pdf-to-word/"><span class="mini-ico"><i data-lucide="file-text"></i></span><span class="mini-label">PDF to Word</span></a></div>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-added">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="clock"></i></span><div><h2>Recently Added</h2><p>The newest tools, resources and guides just published on FreeToolsPro.</p></div></div>
+      <ul class="recent-list"><li><a href="tools/ai-image-generator/"><span>AI Image Generator</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/photo-editor/"><span>Photo Editor</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="resources/calendar-2026/"><span>Calendar 2026 PDF (Resource)</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/income-tax/"><span>Income Tax Calculator</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="blog/website-speed-test-explained/"><span>Website Speed Test Explained (Blog)</span><span class="recent-date">Dec 11, 2026</span></a></li><li><a href="resources/pitch-deck-template/"><span>Pitch Deck Template (Resource)</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/currency-converter/"><span>Currency Converter</span><span class="recent-date">Dec 14, 2026</span></a></li><li><a href="blog/how-to-compress-pdf-without-losing-quality/"><span>How to Compress a PDF (Blog)</span><span class="recent-date">Dec 1, 2026</span></a></li></ul>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-blog">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="newspaper"></i></span><div><h2>Latest Blog Articles</h2><p>Practical guides paired with the exact free tool that solves it.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="blog/photo-editor-complete-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Photo Editor Complete Guide</span></a><a class="mini-card" href="blog/website-speed-test-explained/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Website Speed Test Explained</span></a><a class="mini-card" href="blog/pdf-to-word-vs-pdf-to-jpg/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">PDF to Word vs PDF to JPG</span></a><a class="mini-card" href="blog/ai-background-remover-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">AI Background Remover Guide</span></a></div><p style="margin-top:10px"><a href="blog/">Read the blog →</a></p>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-downloads">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="download"></i></span><div><h2>Featured Downloads</h2><p>Hand-picked templates from the Free Resources Library — original files, free to use.</p></div></div>
+      <div class="mini-grid"><a class="mini-card" href="resources/calendar-2026/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">calendar-2026</span></a><a class="mini-card" href="resources/resume-template-docx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">resume-template-docx</span></a><a class="mini-card" href="resources/icon-pack-svg/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">icon-pack-svg</span></a><a class="mini-card" href="resources/instagram-post-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">instagram-post-template</span></a><a class="mini-card" href="resources/certificate-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">certificate-template</span></a><a class="mini-card" href="resources/monthly-budget-xlsx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">monthly-budget-xlsx</span></a></div><p style="margin-top:10px"><a href="resources/">All free resources →</a></p>
+    </section>
+<section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">
+      <div class="trust-strip">
+        <span class="trust-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <div class="trust-item"><span class="trust-ico green"><i data-lucide="shield-check"></i></span><span><strong data-i18n="trust.privateT">100% Private</strong><small data-i18n="trust.privateD">On your device</small></span></div>
+        <div class="trust-item"><span class="trust-ico violet"><i data-lucide="zap"></i></span><span><strong data-i18n="trust.fastT">Ultra Fast</strong><small data-i18n="trust.fastD">In Your Browser</small></span></div>
+        <div class="trust-item"><span class="trust-ico pink"><i data-lucide="heart"></i></span><span><strong data-i18n="trust.lovedT">Trusted by Users</strong><small data-i18n="trust.lovedD">Around the world</small></span></div>
+        <div class="trust-item"><span class="trust-ico amber"><i data-lucide="star"></i></span><span><strong data-i18n="trust.toolsT">100+ Pro Tools</strong><small data-i18n="trust.toolsD">And growing</small></span></div>
+      </div>
+    </section>
+<div class="library-bar mx-auto max-w-7xl px-4 sm:px-6" id="library-bar" hidden>
+      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allCategories">All Categories</span></button>
+      <nav class="lib-crumb" aria-label="Breadcrumb"><a href="#/" data-i18n="lib.home">Home</a><span class="sep">/</span><b id="library-crumb"></b></nav>
+      <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
+      <span class="grid-count" id="library-count"></span>
+      <label class="lib-search"><i data-lucide="search"></i><input type="search" id="category-search" data-i18n-placeholder="lib.searchIn" placeholder="Search in this category…" /></label>
+    </div>
+<section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section">
+      <div class="grid-heading">
+        <div><span class="grid-kicker" data-i18n="grid.kicker">Tool library</span><h2 data-i18n="grid.title">Everything you need, one tap away</h2></div>
+        <div class="grid-tools"><span class="grid-count" id="grid-count"></span>
+          <label class="sort-select"><i data-lucide="arrow-down-up"></i><select id="tool-sort" aria-label="Sort tools">
+            <option value="default" data-i18n="premium.sortDefault">Featured</option>
+            <option value="az" data-i18n="premium.sortAz">Name A–Z</option>
+            <option value="za" data-i18n="premium.sortZa">Name Z–A</option>
+            <option value="category" data-i18n="premium.sortCat">By category</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="tool-grid" id="tool-grid"></div>
+      <div class="load-more-wrap"><button class="btn btn-ghost" id="load-more" hidden><i data-lucide="chevron-down" class="btn-ico"></i><span data-i18n="lib.loadMore">Load more tools</span></button><span class="load-count" id="load-count"></span></div>
+    </section>
+<nav class="tool-tabs" id="tab-source" hidden aria-hidden="true">
       <div class="tabs-scroll flex gap-1.5 overflow-x-auto pb-1" id="tab-bar">
         <button class="tab-btn" data-route="converter" data-category="image"><i data-lucide="image" class="tab-ico"></i><span data-i18n="nav.converter">Convert</span></button>
         <button class="tab-btn" data-route="compressor" data-category="image"><i data-lucide="minimize-2" class="tab-ico"></i><span data-i18n="nav.compressor">Compress</span></button>
@@ -487,58 +544,7 @@
         <button class="tab-btn" data-route="ai-resume-assistant" data-category="docs" data-search="ai resume checker ats score keywords"><i data-lucide="briefcase" class="tab-ico"></i><span data-i18n="nav.ai-resume-assistant">AI Resume</span></button>
         </div>
     </nav>
-
-    <!-- ======================= LIBRARY BAR ========================== -->
-    <div class="library-bar mx-auto max-w-7xl px-4 sm:px-6" id="library-bar" hidden>
-      <button type="button" class="back-btn" id="library-back"><i data-lucide="arrow-left"></i><span data-i18n="lib.allCategories">All Categories</span></button>
-      <nav class="lib-crumb" aria-label="Breadcrumb"><a href="#/" data-i18n="lib.home">Home</a><span class="sep">/</span><b id="library-crumb"></b></nav>
-      <div class="library-title"><span class="ws-dot"></span><strong id="library-title"></strong></div>
-      <span class="grid-count" id="library-count"></span>
-      <label class="lib-search"><i data-lucide="search"></i><input type="search" id="category-search" data-i18n-placeholder="lib.searchIn" placeholder="Search in this category…" /></label>
-    </div>
-
-    <!-- ========================= TRUST STRIP ======================== -->
-    <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">
-      <div class="trust-strip">
-        <span class="trust-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
-        <div class="trust-item"><span class="trust-ico green"><i data-lucide="shield-check"></i></span><span><strong data-i18n="trust.privateT">100% Private</strong><small data-i18n="trust.privateD">On your device</small></span></div>
-        <div class="trust-item"><span class="trust-ico violet"><i data-lucide="zap"></i></span><span><strong data-i18n="trust.fastT">Ultra Fast</strong><small data-i18n="trust.fastD">In Your Browser</small></span></div>
-        <div class="trust-item"><span class="trust-ico pink"><i data-lucide="heart"></i></span><span><strong data-i18n="trust.lovedT">Trusted by Users</strong><small data-i18n="trust.lovedD">Around the world</small></span></div>
-        <div class="trust-item"><span class="trust-ico amber"><i data-lucide="star"></i></span><span><strong data-i18n="trust.toolsT">100+ Pro Tools</strong><small data-i18n="trust.toolsD">And growing</small></span></div>
-      </div>
-    </section>
-
-    <!-- ======================= TOOL CARD GRID ====================== -->
-    <section class="tool-grid-section mx-auto max-w-7xl px-4 sm:px-6" id="tool-grid-section">
-      <div class="grid-heading">
-        <div><span class="grid-kicker" data-i18n="grid.kicker">Tool library</span><h2 data-i18n="grid.title">Everything you need, one tap away</h2></div>
-        <div class="grid-tools"><span class="grid-count" id="grid-count"></span>
-          <label class="sort-select"><i data-lucide="arrow-down-up"></i><select id="tool-sort" aria-label="Sort tools">
-            <option value="default" data-i18n="premium.sortDefault">Featured</option>
-            <option value="az" data-i18n="premium.sortAz">Name A–Z</option>
-            <option value="za" data-i18n="premium.sortZa">Name Z–A</option>
-            <option value="category" data-i18n="premium.sortCat">By category</option>
-          </select></label>
-        </div>
-      </div>
-      <div class="tool-grid" id="tool-grid"></div>
-      <div class="load-more-wrap"><button class="btn btn-ghost" id="load-more" hidden><i data-lucide="chevron-down" class="btn-ico"></i><span data-i18n="lib.loadMore">Load more tools</span></button><span class="load-count" id="load-count"></span></div>
-    </section>
-
-    <!-- ================= FEATURED / POPULAR / RECENT ================ -->
-    <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="featured-section">
-      <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.featuredKicker">Editor's picks</span><h2 data-i18n="premium.featuredTitle">Featured tools</h2></div>
-        <a class="view-all" href="#library"><span data-i18n="lib.viewAll">View all tools</span><i data-lucide="arrow-right"></i></a></div>
-      <div class="mini-grid" id="featured-grid"></div>
-    </section>
-    
-    <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="recent-section" hidden>
-      <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.recentKicker">Jump back in</span><h2 data-i18n="premium.recentTitle">Recently used</h2></div></div>
-      <div class="mini-grid" id="recent-grid"></div>
-    </section>
-
-    <!-- ======================= WORKSPACE ========================== -->
-    <div class="workspace-shell mx-auto max-w-7xl px-4 pb-8 sm:px-6" id="workspace" hidden>
+<div class="workspace-shell mx-auto max-w-7xl px-4 pb-8 sm:px-6" id="workspace" hidden>
       <div class="workspace-bar" id="workspace-bar">
         <button type="button" class="back-btn" id="workspace-back"><i data-lucide="arrow-left"></i><span data-i18n="grid.back">All tools</span></button>
         <div class="workspace-title"><span class="ws-dot"></span><strong id="workspace-title"></strong></div>
@@ -3157,108 +3163,7 @@ line two</textarea></label>
         <div class="result-big"><span data-i18n="ai-resume-assistant.out">Analysis complete</span><strong data-ai-resume-assistant-out>—</strong></div>
       </section>
       </div>
-
-      <!-- 38. IMAGE FILTERS -->
-      
-
-      <!-- 39. FLIP ROTATE -->
-      
-
-      <!-- 40. FAVICON GENERATOR -->
-      
-
-      <!-- 41. COLLAGE MAKER -->
-      
-
-      <!-- 42. PIXELATE / BLUR -->
-      
-
-      <!-- 43. PDF METADATA -->
-      
-
-      <!-- 44. REVERSE PDF -->
-      
-
-      <!-- 45. GRAYSCALE PDF -->
-      
-
-      <!-- 46. HTML TABLE TO CSV -->
-      
-
-      <!-- 47. FANCY UNICODE -->
-      
-
-      <!-- 48. TTS -->
-      
-
-      <!-- 49. STT -->
-      
-
-      <!-- 50. LOREM -->
-      
-
-      <!-- 51. NUMBER TO WORDS -->
-      
-
-      <!-- 52. BMI -->
-      
-
-      <!-- 53. TIP SPLIT -->
-      
-
-      <!-- 54. ASPECT / DPI -->
-      
-
-      <!-- 55. CSS GENERATOR -->
-      
-
-      <!-- 56. CODE FORMAT -->
-      
-
-      <!-- 57. BASE64 / MORSE -->
-      
-
-      <!-- 58. PDF REDACT -->
-      
-
-      <!-- 59. PDF ANNOTATOR -->
-      
-
-      <!-- 60. PDF COMPARE -->
-      
-
-      <!-- 61. BATES NUMBERING -->
-      
-
-      <!-- 62. BACKGROUND REMOVER -->
-      
-
-      <!-- 63. UPSCALER -->
-      
-
-      <!-- 64. PASSPORT SHEET -->
-      
-
-      <!-- 65. VECTOR TRACER -->
-      
-
-      <!-- 66. VIDEO COMPRESSOR / GIF -->
-      
-
-      <!-- 67. AUDIO CUTTER -->
-      
-
-      <!-- 68. RESUME BUILDER -->
-      
-
-      <!-- 69. BULK QR / BARCODE -->
-      
-
-      <!-- 70. SCHEMA / META GENERATOR -->
-      
-
-    <!-- ======================= PROMO BANNER ======================== -->
-    <section class="promo-wrap mx-auto max-w-7xl px-4 sm:px-6" aria-label="FreeToolsPro">
+<section class="promo-wrap mx-auto max-w-7xl px-4 sm:px-6" aria-label="FreeToolsPro">
       <div class="promo-banner reveal">
         <div class="promo-copy">
           <h2 data-i18n="promo.title">Powerful Online Tools for Everyone</h2>
@@ -3279,65 +3184,7 @@ line two</textarea></label>
         </div>
       </div>
     </section>
-
-      <!-- 71. EMI CALCULATOR -->
-      
-
-      <!-- 72. GST & DISCOUNT CALCULATOR -->
-      
-
-      <!-- 73. SIP CALCULATOR -->
-      
-
-      <!-- 74. WHATSAPP DIRECT -->
-      
-
-      <!-- 75. CIRCLE DP MAKER -->
-      
-
-      <!-- 76. MEME GENERATOR -->
-      
-
-      <!-- 77. IMAGE COLOR PICKER -->
-      
-
-      <!-- 78. TYPING SPEED TEST -->
-      
-
-      <!-- 79. AUTO-SAVE NOTEPAD -->
-      
-
-      <!-- 80. LIST CLEANER & SORTER -->
-      
-
-      <!-- 81. EXAM PHOTO & SIGNATURE RESIZER -->
-      
-
-      <!-- 82. PHOTO + NAME & DATE MAKER -->
-      
-
-      <!-- 83. BIODATA MAKER -->
-      
-
-      <!-- 84. APPLICATION & RENT AGREEMENT -->
-      
-
-      <!-- 85. LAND AREA CONVERTER -->
-      
-      <!-- 86. CONSTRUCTION MATERIAL CALCULATOR -->
-      
-
-      <!-- 87. GOLD PRICE & MAKING CHARGE -->
-      
-
-      <!-- 88. REELS / SHORTS SAFE-ZONE CHECKER -->
-      
-
-      <!-- 89. AD / BS / HIJRI DATE CONVERTER -->
-      
-
-    <!-- ======================= HOW IT WORKS ======================== -->
-    <section class="info-section" id="how-it-works">
+<section class="info-section" id="how-it-works">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
         <div class="section-head text-center">
           <span class="section-kicker"><i data-lucide="list-ordered" class="h-4 w-4"></i><span data-i18n="how.kicker">Simple by design</span></span>
@@ -3372,9 +3219,7 @@ line two</textarea></label>
         </div>
       </div>
     </section>
-
-    <!-- ==================== PRIVACY / SECURITY ===================== -->
-    <section class="info-section security-section" id="privacy-security">
+<section class="info-section security-section" id="privacy-security">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
         <div class="section-head text-center"><span class="section-kicker"><i data-lucide="shield-check" class="h-4 w-4"></i><span data-i18n="premium.securityKicker">Privacy first</span></span>
           <h2 class="section-title" data-i18n="premium.securityTitle">Your files never leave your device</h2>
@@ -3386,9 +3231,7 @@ line two</textarea></label>
         </div>
       </div>
     </section>
-
-    <!-- ======================== TESTIMONIALS ======================== -->
-    <section class="info-section testimonials-section" id="testimonials">
+<section class="info-section testimonials-section" id="testimonials">
       <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="section-head text-center">
           <span class="section-kicker"><i data-lucide="heart" class="h-4 w-4"></i><span data-i18n="testi.kicker">Loved worldwide</span></span>
@@ -3401,9 +3244,7 @@ line two</textarea></label>
         </div>
       </div>
     </section>
-
-    <!-- =========================== FAQ ============================= -->
-    <section class="info-section faq-section" id="faq">
+<section class="info-section faq-section" id="faq">
       <div class="mx-auto max-w-3xl px-4 sm:px-6">
         <div class="section-head text-center">
           <span class="section-kicker"><i data-lucide="circle-help" class="h-4 w-4"></i><span data-i18n="faq.kicker">Good to know</span></span>
