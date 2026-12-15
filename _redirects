@@ -1,0 +1,18 @@
+# Legacy URL redirects (Cloudflare Pages) — old duplicate/directory paths
+/tools/pdf-gray/*          /tools/pdf-to-grayscale/          301
+/en/pdf-gray/*             /en/pdf-to-grayscale/             301
+/hi/pdf-gray/*             /hi/pdf-to-grayscale/             301
+/ur/pdf-gray/*             /ur/pdf-to-grayscale/             301
+/ar/pdf-gray/*             /ar/pdf-to-grayscale/             301
+/tools/image-metadata-editor/*  /tools/exif-viewer/          301
+/en/image-metadata-editor/*     /en/exif-viewer/             301
+/hi/image-metadata-editor/*     /hi/exif-viewer/             301
+/ur/image-metadata-editor/*     /ur/exif-viewer/             301
+/ar/image-metadata-editor/*     /ar/exif-viewer/             301
+/privacy/*                 /privacy-policy.html              301
+/about/*                   /about.html                       301
+/contact/*                 /contact.html                     301
+/terms/*                   /terms.html                       301
+/disclaimer/*              /disclaimer.html                  301
+/standalone.html           /                                 301
+/FreeToolsPro-All-in-One.html  /                             301

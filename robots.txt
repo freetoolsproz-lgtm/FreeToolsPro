@@ -19,6 +19,10 @@ Disallow: /blog-data.json
 Disallow: /build-blog.py
 Disallow: /SEO_IMPLEMENTATION_REPORT.md
 Disallow: /RESOURCES_IMPLEMENTATION_REPORT.md
+Disallow: /FINAL_SEO_REPORT.md
+Disallow: /FINAL_SECURITY_REPORT.md
+Disallow: /FINAL_PERFORMANCE_REPORT.md
+Disallow: /FINAL_DEPLOYMENT_REPORT.md
 Disallow: /AI_TOOLS_IMPLEMENTATION_REPORT.md
 Disallow: /HOMEPAGE_ADMIN_REPORT.md
 Disallow: /broken-links.json
