@@ -45,6 +45,7 @@
         <button class="nav-item" data-nav="tools"><i data-lucide="wrench"></i><span>Tool Usage</span></button>
         <button class="nav-item" data-nav="reports"><i data-lucide="file-text"></i><span>Reports</span></button>
         <button class="nav-item" data-nav="activity"><i data-lucide="activity"></i><span>Activity</span></button>
+        <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog Manager</span></button>
       </nav>
       <div class="sidebar-foot">
         <button class="nav-item" id="logout-btn"><i data-lucide="log-out"></i><span>Log out</span></button>
@@ -164,6 +165,36 @@
             </div>
           </div>
         </section>
+        <section id="view-blog" class="view">
+          <h2 class="view-title">Blog Manager</h2>
+          <div class="card table-card">
+            <h3>Posts</h3>
+            <div id="blog-list" class="table-wrap"><p class="muted">Loading…</p></div>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="blog-refresh">Refresh list</button> <button type="button" class="btn btn-ghost btn-sm" id="blog-export">Export blog-data.json</button></p>
+            <p class="muted">Workflow: edit &amp; save here → Export JSON → replace blog-data.json in the repo → run <code>python3 build-blog.py</code> → commit/push to publish.</p>
+          </div>
+          <div class="card blog-form">
+            <h3 id="blog-form-title">New / Edit Post</h3>
+            <p id="blog-msg" class="login-error" hidden></p>
+            <label>Title<input type="text" id="blog-title" /></label>
+            <label>Slug (URL)<input type="text" id="blog-slug" placeholder="my-article-slug" /></label>
+            <label>Category<select id="blog-category">
+              <option value="technology">Technology</option><option value="ai-tutorials">AI Tutorials</option><option value="pdf-tutorials">PDF Tutorials</option><option value="image-editing">Image Editing</option><option value="video-editing">Video Editing</option><option value="seo-guides">SEO Guides</option><option value="online-tools-tutorials">Online Tools Tutorials</option><option value="tips-and-tricks" selected>Tips and Tricks</option>
+            </select></label>
+            <label>Tags (comma separated)<input type="text" id="blog-tags" /></label>
+            <label>Meta description<textarea id="blog-desc" rows="3"></textarea></label>
+            <label>Featured image path<input type="text" id="blog-image" placeholder="blog/images/my-post.png" /></label>
+            <label>Related tool slugs (comma separated)<input type="text" id="blog-tools" placeholder="ocr, word-counter" /></label>
+            <label>Body (HTML)<textarea id="blog-body" rows="12"></textarea></label>
+            <label>FAQs (JSON array of [question, answer])<textarea id="blog-faqs" rows="4">[]</textarea></label>
+            <label>Status<select id="blog-status"><option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option></select></label>
+            <label>Publish at<input type="datetime-local" id="blog-publish-at" /></label>
+            <label><input type="checkbox" id="blog-featured" /> Featured</label>
+            <label><input type="checkbox" id="blog-trending" /> Trending</label>
+            <label>Popular rank (0 = none)<input type="number" id="blog-popular" value="0" min="0" /></label>
+            <p><button type="button" class="btn btn-primary" id="blog-save">Save post</button> <button type="button" class="btn btn-ghost" id="blog-new">New post</button></p>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -189,5 +220,6 @@
   <script src="js/supabase-client.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/blog-admin.js"></script>
 </body>
 </html>

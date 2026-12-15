@@ -91,3 +91,34 @@ create policy "admin can insert admin_activity"
   on public.admin_activity for insert to authenticated using (public.is_admin());
 create policy "admin can select admin_users"
   on public.admin_users for select using (public.is_admin());
+
+-- Blog posts (managed in Admin > Blog Manager; static pages are generated
+-- from blog-data.json by build-blog.py. Run this section in the Supabase
+-- SQL editor once to enable the Blog Manager.)
+create table if not exists public.blog_posts (
+  slug text primary key,
+  title text not null,
+  description text not null default '',
+  category text not null default 'tips-and-tricks',
+  tags text[] not null default '{}',
+  body_html text not null default '',
+  faqs jsonb not null default '[]'::jsonb,
+  tools text[] not null default '{}',
+  image_path text not null default '',
+  seo_title text not null default '',
+  seo_description text not null default '',
+  author text not null default 'FreeToolsPro Editorial Team',
+  status text not null default 'draft' check (status in ('draft','published','scheduled')),
+  publish_at timestamptz,
+  featured boolean not null default false,
+  trending boolean not null default false,
+  popular_rank int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists blog_posts_status_publish_idx on public.blog_posts (status, publish_at desc);
+alter table public.blog_posts enable row level security;
+create policy "public can read published due posts"
+  on public.blog_posts for select to anon using (status = 'published' and (publish_at is null or publish_at <= now()));
+create policy "admin can manage blog posts"
+  on public.blog_posts for all to authenticated using (public.is_admin()) with check (public.is_admin());

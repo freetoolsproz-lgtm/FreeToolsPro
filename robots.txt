@@ -15,7 +15,10 @@ Disallow: /SECURITY_AUDIT.md
 Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
 Disallow: /IMPLEMENTATION_ROADMAP.md
 Disallow: /TOOL_TEST_REPORT.md
+Disallow: /blog-data.json
+Disallow: /build-blog.py
 Disallow: /SEO_IMPLEMENTATION_REPORT.md
+Disallow: /BLOG_IMPLEMENTATION_REPORT.md
 
 User-agent: Googlebot
 Allow: /

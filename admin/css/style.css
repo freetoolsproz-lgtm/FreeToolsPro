@@ -114,3 +114,9 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
 .hrow-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hrow-val { font-weight: 700; color: var(--muted); }
 .muted { color: var(--muted); font-size: 13px; }
+
+/* Blog manager */
+.blog-form label{display:block;margin:10px 0;font-size:13px;font-weight:600}
+.blog-form input[type=text],.blog-form input[type=number],.blog-form input[type=datetime-local],.blog-form select,.blog-form textarea{width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.blog-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--border)}
+.blog-row .btn-sm{white-space:nowrap}
