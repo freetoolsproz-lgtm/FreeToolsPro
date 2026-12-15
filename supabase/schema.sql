@@ -96,7 +96,7 @@ create policy "admin can select admin_activity"
   on public.admin_activity for select using (public.is_admin());
 drop policy if exists "admin can insert admin_activity" on public.admin_activity;
 create policy "admin can insert admin_activity"
-  on public.admin_activity for insert to authenticated using (public.is_admin());
+  on public.admin_activity for insert to authenticated with check (public.is_admin());
 drop policy if exists "admin can select admin_users" on public.admin_users;
 create policy "admin can select admin_users"
   on public.admin_users for select using (public.is_admin());
