@@ -31,16 +31,31 @@
   }
 
   /* ---------------- supabase bootstrap ---------------- */
+  function loginTimeoutFetch(input, init) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    var opts = Object.assign({}, init, { signal: ctrl.signal });
+    return fetch(input, opts).finally(function () { clearTimeout(timer); });
+  }
   async function ensureSupabase() {
     if (supabase) return supabase;
     if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) throw new Error('Supabase config missing');
-    if (window.supabase) { supabase = window.supabase; return supabase; }
+    var opts = { global: { fetch: loginTimeoutFetch } };
+    // window.supabase may be the UMD FACTORY ({ createClient }) rather than a
+    // client instance ({ auth, from, ... }). Normalize instead of returning it.
+    if (window.supabase && window.supabase.auth) { supabase = window.supabase; return supabase; }
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, opts);
+      window.supabase = supabase;
+      return supabase;
+    }
     if (typeof createClient === 'function') {
-      supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+      supabase = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, opts);
     } else {
       var mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-      supabase = mod.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+      supabase = mod.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, opts);
     }
+    window.supabase = supabase;
     return supabase;
   }
 
@@ -469,14 +484,32 @@
       var email = $('login-email').value.trim();
       var password = $('login-password').value;
       var errEl = $('login-error');
-      errEl.hidden = true;
+      errEl.style.color = '#64748b';
+      errEl.textContent = 'Signing in…';
+      errEl.hidden = false;
       doLogin(email, password).then(function (r) {
-        if (!r.ok) { errEl.textContent = r.error || 'Login failed.'; errEl.hidden = false; }
+        if (!r.ok) { errEl.style.color = '#dc2626'; errEl.textContent = r.error || 'Login failed.'; errEl.hidden = false; }
       }).catch(function (e) {
+        errEl.style.color = '#dc2626';
         errEl.textContent = (e && e.message) || 'Login failed. Check your internet connection and try again.';
         errEl.hidden = false;
       });
     });
+    var loginStatus = $('login-status');
+    if (loginStatus && window.SUPABASE_URL && window.SUPABASE_ANON_KEY && String(window.SUPABASE_URL).indexOf('YOUR_') < 0) {
+      loginStatus.textContent = 'Checking Supabase connection…';
+      var pingCtrl = new AbortController();
+      var pingTimer = setTimeout(function () { pingCtrl.abort(); }, 10000);
+      fetch(window.SUPABASE_URL + '/auth/v1/health', { headers: { apikey: window.SUPABASE_ANON_KEY }, signal: pingCtrl.signal })
+        .then(function (r) {
+          clearTimeout(pingTimer);
+          loginStatus.textContent = r.ok ? 'Supabase connected ✓' : ('Supabase returned HTTP ' + r.status);
+        })
+        .catch(function () {
+          clearTimeout(pingTimer);
+          loginStatus.textContent = 'Supabase not reachable — check internet connection';
+        });
+    }
   }
 
   if (document.readyState === 'loading') {
