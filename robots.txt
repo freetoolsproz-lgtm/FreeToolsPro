@@ -19,6 +19,8 @@ Disallow: /blog-data.json
 Disallow: /build-blog.py
 Disallow: /SEO_IMPLEMENTATION_REPORT.md
 Disallow: /RESOURCES_IMPLEMENTATION_REPORT.md
+Disallow: /AI_TOOLS_IMPLEMENTATION_REPORT.md
+Disallow: /build-resources.py
 Disallow: /BLOG_IMPLEMENTATION_REPORT.md
 Disallow: /resources-data.json
 Disallow: /build-resources.py

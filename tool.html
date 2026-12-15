@@ -76,7 +76,7 @@
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
   <script src="analytics.js?v=20261213u" defer></script>
-  <script src="app.js?v=20261214k" defer></script>
+  <script src="app.js?v=20261214l" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
   <script src="tools-extra.js?v=20261215x1" defer></script>
   <script src="tools-daily.js?v=20261215d1" defer></script>
@@ -478,6 +478,14 @@
         <button class="tab-btn" data-route="speed-test" data-category="dev" data-search="website speed test pagespeed cwvs"><i data-lucide="gauge" class="tab-ico"></i><span data-i18n="nav.speed-test">Speed Test</span></button>
         <button class="tab-btn" data-route="income-tax" data-category="finance" data-search="income tax calculator india usa slabs"><i data-lucide="landmark" class="tab-ico"></i><span data-i18n="nav.income-tax">Income Tax</span></button>
         <button class="tab-btn" data-route="photo-editor" data-category="image" data-search="photo editor crop filters adjust"><i data-lucide="sliders-horizontal" class="tab-ico"></i><span data-i18n="nav.photo-editor">Photo Editor</span></button>
+        <button class="tab-btn" data-route="ai-writing-assistant" data-category="text" data-search="ai writing assistant letter email draft generator"><i data-lucide="pen-line" class="tab-ico"></i><span data-i18n="nav.ai-writing-assistant">AI Writing</span></button>
+        <button class="tab-btn" data-route="ai-summarizer" data-category="text" data-search="ai summarize text paragraph summary"><i data-lucide="align-left" class="tab-ico"></i><span data-i18n="nav.ai-summarizer">AI Summarizer</span></button>
+        <button class="tab-btn" data-route="ai-translator" data-category="text" data-search="ai translate english urdu hindi arabic free"><i data-lucide="languages" class="tab-ico"></i><span data-i18n="nav.ai-translator">AI Translator</span></button>
+        <button class="tab-btn" data-route="ai-grammar-checker" data-category="text" data-search="ai grammar check spelling corrector"><i data-lucide="spell-check" class="tab-ico"></i><span data-i18n="nav.ai-grammar-checker">AI Grammar</span></button>
+        <button class="tab-btn" data-route="ai-content-rewriter" data-category="text" data-search="ai rewrite paraphrase synonyms formal"><i data-lucide="refresh-ccw" class="tab-ico"></i><span data-i18n="nav.ai-content-rewriter">AI Rewriter</span></button>
+        <button class="tab-btn" data-route="ai-image-generator" data-category="image" data-search="ai image generator text to image prompt"><i data-lucide="image-plus" class="tab-ico"></i><span data-i18n="nav.ai-image-generator">AI Image Gen</span></button>
+        <button class="tab-btn" data-route="ai-logo-generator" data-category="design" data-search="ai logo generator maker brand"><i data-lucide="shapes" class="tab-ico"></i><span data-i18n="nav.ai-logo-generator">AI Logo Maker</span></button>
+        <button class="tab-btn" data-route="ai-resume-assistant" data-category="docs" data-search="ai resume checker ats score keywords"><i data-lucide="briefcase" class="tab-ico"></i><span data-i18n="nav.ai-resume-assistant">AI Resume</span></button>
         </div>
     </nav>
 
@@ -3061,6 +3069,93 @@ line two</textarea></label>
         </div>
         <div class="panel-actions"><button type="button" class="btn" data-pe-rot>Rotate 90°</button><button type="button" class="btn" data-pe-fliph>Flip horizontal</button><button type="button" class="btn" data-pe-flipv>Flip vertical</button><button type="button" class="btn" data-pe-reset>Reset</button><button type="button" class="btn btn-primary" data-pe-dl>Download image</button></div>
         <div class="result-big"><span data-i18n="photo-editor.out">Status</span><strong data-photo-editor-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-writing-assistant" data-tool="ai-writing-assistant" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="pen-line" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-writing-assistant.title">AI Writing Assistant</h2><p class="panel-desc" data-i18n="ai-writing-assistant.desc">Guided drafts for emails, letters and paragraphs — structured templates filled with your topic, generated locally.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Topic / purpose</span><input type="text" class="input" data-opt="aiTopic" placeholder="e.g. requesting attendance certificate" /></label>
+            <div class="field"><span class="field-label">Document type</span><div class="segmented" data-seg="aiDocType"><button type="button" class="seg-btn active" data-value="email">Email</button><button type="button" class="seg-btn" data-value="letter">Letter</button><button type="button" class="seg-btn" data-value="paragraph">Paragraph</button></div></div>
+            <div class="field"><span class="field-label">Tone</span><div class="segmented" data-seg="aiTone"><button type="button" class="seg-btn active" data-value="professional">Professional</button><button type="button" class="seg-btn" data-value="formal">Formal</button><button type="button" class="seg-btn" data-value="friendly">Friendly</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-aiw-run>Generate draft</button><button type="button" class="btn" data-aiw-copy>Copy draft</button></div>
+        <label class="field"><span class="field-label">Your draft</span><textarea class="input" data-opt="aiOut" rows="9" readonly></textarea></label>
+        <div class="result-big"><span data-i18n="ai-writing-assistant.out">Draft ready</span><strong data-ai-writing-assistant-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-summarizer" data-tool="ai-summarizer" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="align-left" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-summarizer.title">AI Text Summarizer</h2><p class="panel-desc" data-i18n="ai-summarizer.desc">Summarize long articles and documents into key sentences — extractive AI that runs 100% in your browser.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Text to summarize</span><textarea class="input" data-opt="aiSumIn" rows="8" placeholder="Paste a long article or document here…"></textarea></label>
+            <div class="field"><span class="field-label">Summary length</span><div class="segmented" data-seg="aiSumLen"><button type="button" class="seg-btn active" data-value="2">2 sentences</button><button type="button" class="seg-btn" data-value="3">3 sentences</button><button type="button" class="seg-btn" data-value="5">5 sentences</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-ais-run>Summarize</button><button type="button" class="btn" data-ais-copy>Copy summary</button></div>
+        <label class="field"><span class="field-label">Summary</span><textarea class="input" data-opt="aiSumOut" rows="6" readonly></textarea></label>
+        <div class="result-big"><span data-i18n="ai-summarizer.out">Summary ready</span><strong data-ai-summarizer-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-translator" data-tool="ai-translator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="languages" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-translator.title">AI Translator</h2><p class="panel-desc" data-i18n="ai-translator.desc">Translate between English, Urdu, Hindi, Arabic and more with a live translation service — results show the source and timestamp.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Text to translate</span><textarea class="input" data-opt="aiTrIn" rows="5" placeholder="Type or paste text…"></textarea></label>
+            <label class="field"><span class="field-label">From</span><select class="select" data-opt="aiTrFrom"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option></select></label>
+            <label class="field"><span class="field-label">To</span><select class="select" data-opt="aiTrTo"><option value="ur">Urdu</option><option value="en">English</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option></select></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-ait-run>Translate</button><button type="button" class="btn" data-ait-copy>Copy translation</button></div>
+        <label class="field"><span class="field-label">Translation</span><textarea class="input" data-opt="aiTrOut" rows="5" readonly></textarea></label>
+        <p class="field-hint" data-ai-meta>Powered by MyMemory (free machine translation). Daily anonymous quota applies; long texts are sent paragraph-by-paragraph only when you press Translate.</p>
+        <div class="result-big"><span data-i18n="ai-translator.out">Translation ready</span><strong data-ai-translator-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-grammar-checker" data-tool="ai-grammar-checker" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="spell-check" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-grammar-checker.title">AI Grammar Checker</h2><p class="panel-desc" data-i18n="ai-grammar-checker.desc">Rule-based grammar, spelling-pattern and punctuation checks with corrected text — instant and private.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Text to check</span><textarea class="input" data-opt="aiGrIn" rows="7" placeholder="Paste your text here…"></textarea></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-aig-run>Check grammar</button><button type="button" class="btn" data-aig-copy>Copy corrected text</button></div>
+        <div data-ai-issues class="field-hint"></div>
+        <label class="field"><span class="field-label">Corrected text</span><textarea class="input" data-opt="aiGrOut" rows="6" readonly></textarea></label>
+        <div class="result-big"><span data-i18n="ai-grammar-checker.out">Check complete</span><strong data-ai-grammar-checker-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-content-rewriter" data-tool="ai-content-rewriter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="refresh-ccw" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-content-rewriter.title">AI Content Rewriter</h2><p class="panel-desc" data-i18n="ai-content-rewriter.desc">Rewrite sentences in formal, simple or synonym-swapped style — great for polishing drafts and paraphrasing practice.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Original text</span><textarea class="input" data-opt="aiRwIn" rows="6" placeholder="Paste text to rewrite…"></textarea></label>
+            <div class="field"><span class="field-label">Rewrite style</span><div class="segmented" data-seg="aiRwMode"><button type="button" class="seg-btn active" data-value="synonym">Synonym swap</button><button type="button" class="seg-btn" data-value="formal">Formal</button><button type="button" class="seg-btn" data-value="simple">Simple words</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-air-run>Rewrite</button><button type="button" class="btn" data-air-copy>Copy rewrite</button></div>
+        <label class="field"><span class="field-label">Rewritten text</span><textarea class="input" data-opt="aiRwOut" rows="6" readonly></textarea></label>
+        <div class="result-big"><span data-i18n="ai-content-rewriter.out">Rewrite ready</span><strong data-ai-content-rewriter-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-image-generator" data-tool="ai-image-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="image-plus" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-image-generator.title">AI Image Generator</h2><p class="panel-desc" data-i18n="ai-image-generator.desc">Generate images from a text prompt with a free AI image service — preview here, then download the full image.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Describe the image</span><input type="text" class="input" data-opt="aiImgPrompt" placeholder="e.g. a red apple on a wooden table, studio light" /></label>
+            <div class="field"><span class="field-label">Style</span><div class="segmented" data-seg="aiImgStyle"><button type="button" class="seg-btn active" data-value="photo">Photograph</button><button type="button" class="seg-btn" data-value="art">Digital art</button><button type="button" class="seg-btn" data-value="anime">Anime</button><button type="button" class="seg-btn" data-value="3d">3D render</button></div></div>
+            <div class="field"><span class="field-label">Size</span><div class="segmented" data-seg="aiImgSize"><button type="button" class="seg-btn active" data-value="1024x1024">Square 1024</button><button type="button" class="seg-btn" data-value="1344x768">Landscape</button><button type="button" class="seg-btn" data-value="768x1344">Portrait</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-aii-run>Generate image</button><button type="button" class="btn" data-aii-dl>Download image</button></div>
+        <img data-ai-img alt="Generated image preview" style="width:100%;border-radius:14px;background:var(--surface-2)" />
+        <p class="field-hint">Images are generated by the free Pollinations AI service. Your prompt text is sent to that service when you press Generate — do not enter private information.</p>
+        <div class="result-big"><span data-i18n="ai-image-generator.out">Image result</span><strong data-ai-image-generator-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-logo-generator" data-tool="ai-logo-generator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="shapes" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-logo-generator.title">AI Logo Generator</h2><p class="panel-desc" data-i18n="ai-logo-generator.desc">Type your brand name and get designed logo marks instantly — shapes, colors and wordmarks you can download as PNG or SVG.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Brand / name</span><input type="text" class="input" data-opt="lgName" placeholder="e.g. Nova Crafts" /></label>
+            <label class="field"><span class="field-label">Tagline (optional)</span><input type="text" class="input" data-opt="lgTag" placeholder="e.g. Handmade with love" /></label>
+            <div class="field"><span class="field-label">Style</span><div class="segmented" data-seg="lgStyle"><button type="button" class="seg-btn active" data-value="modern">Modern</button><button type="button" class="seg-btn" data-value="classic">Classic</button><button type="button" class="seg-btn" data-value="playful">Playful</button><button type="button" class="seg-btn" data-value="minimal">Minimal</button></div></div>            <div class="field"><span class="field-label">Color</span><div class="segmented" data-seg="lgColor"><button type="button" class="seg-btn active" data-value="violet">Violet</button><button type="button" class="seg-btn" data-value="blue">Blue</button><button type="button" class="seg-btn" data-value="green">Green</button><button type="button" class="seg-btn" data-value="orange">Orange</button><button type="button" class="seg-btn" data-value="mono">Mono</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-lg-run>Generate logo</button><button type="button" class="btn" data-lg-png>Download PNG</button><button type="button" class="btn" data-lg-svg>Download SVG</button></div>
+        <div data-lg-preview style="display:grid;place-items:center;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2)"></div>
+        <div class="result-big"><span data-i18n="ai-logo-generator.out">Logo ready</span><strong data-ai-logo-generator-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-ai-resume-assistant" data-tool="ai-resume-assistant" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="briefcase" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="ai-resume-assistant.title">AI Resume Assistant</h2><p class="panel-desc" data-i18n="ai-resume-assistant.desc">Score your resume against a job description: keyword match, missing skills and concrete improvement tips.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Your resume text</span><textarea class="input" data-opt="raText" rows="7" placeholder="Paste your resume text…"></textarea></label>
+            <label class="field"><span class="field-label">Job description</span><textarea class="input" data-opt="raJob" rows="6" placeholder="Paste the job description…"></textarea></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-ra-run>Analyze resume</button></div>
+        <div class="stat-grid"><div class="stat-box"><span>Match score</span><strong data-ra-score>—</strong></div><div class="stat-box"><span>Keywords matched</span><strong data-ra-match>—</strong></div><div class="stat-box"><span>Missing keywords</span><strong data-ra-miss>—</strong></div></div>
+        <div data-ra-tips class="field-hint"></div>
+        <div class="result-big"><span data-i18n="ai-resume-assistant.out">Analysis complete</span><strong data-ai-resume-assistant-out>—</strong></div>
       </section>
       </div>
 

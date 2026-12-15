@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI Tools – Free Online | FreeToolsPro</title>
-<meta name="description" content="AI-powered free tools that run in your browser: background remover, OCR, image upscaler and vector tracer — private, fast and no sign-up. Works on mobile." />
+<meta name="description" content="Free AI tools that run in your browser: background remover, OCR, image generator, summarizer, translator, grammar checker and more. Private and fast." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://freetoolspro.app/categories/ai-tools/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FreeToolsPro" />
 <meta property="og:title" content="AI Tools – Free Online | FreeToolsPro" />
-<meta property="og:description" content="AI-powered free tools that run in your browser: background remover, OCR, image upscaler and vector tracer — private, fast and no sign-up. Works on mobile." />
+<meta property="og:description" content="Free AI tools that run in your browser: background remover, OCR, image generator, summarizer, translator, grammar checker and more. Private and fast." />
 <meta property="og:url" content="https://freetoolspro.app/categories/ai-tools/" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#4f46e5" />
@@ -60,13 +60,15 @@
   .site-foot-in a:hover { color: var(--primary); }
   @media (max-width: 560px) { .head-links { display: none; } article { padding: 16px; border-radius: 14px; } .legal-hero { padding: 18px 16px; } }
 
-  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:14px; }
-  .tcard { display:block; padding:14px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--border); text-decoration:none; color:var(--text); }
-  .tcard:hover { border-color:var(--primary); }
-  .tcard strong { display:block; font-size:15px; margin-bottom:3px; }
-  .tcard span { font-size:13px; color:var(--muted); }
-  .crumb a { color:var(--primary); }
-  .btn-dl { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:999px; background:var(--primary); color:#fff; font-weight:700; text-decoration:none; margin-top:10px; }
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .rcard{display:block;border-radius:16px;background:var(--bg);border:1px solid var(--border);color:var(--text);text-decoration:none;padding:16px}
+  .rcard strong{display:block;font-size:16px;margin-bottom:4px}
+  .rcard span.d{display:block;font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:700}
+  .badge.api{background:#fef3c7;color:#92400e}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:13px;cursor:pointer}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 </style>
   <link rel="alternate" hreflang="en" href="https://freetoolspro.app/categories/ai-tools/" />
   <link rel="alternate" hreflang="x-default" href="https://freetoolspro.app/categories/ai-tools/" />
@@ -75,17 +77,24 @@
 <header class="site-head"><div class="site-head-in"><a class="brand" href="../../index.html"><span class="brand-mark">⚡</span><span>FreeToolsPro</span></a><nav class="head-links" aria-label="Main"><a href="../../index.html">Home</a><a href="index.html#/library">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav></div></header>
 <main class="page">
   <div class="crumb"><a href="../../index.html">Home</a> › AI Tools</div>
-  <div class="legal-hero"><h1>AI Tools</h1><p class="lead">Smart tools that run locally in your browser — your files never leave your device.</p><p class="updated">Last updated: 15 December 2026</p></div>
+  <div class="legal-hero"><h1>AI Tools</h1><p class="lead">Smart tools that run in your browser — honest about what is on-device ML, what is algorithmic, and what uses a free external service.</p><p class="updated">Last updated: 15 December 2026</p></div>
   <article>
-<p>FreeToolsPro's AI-assisted tools use on-device intelligence where possible: background removal, OCR text recognition, image upscaling and vector tracing all run in your browser, so your files never leave your device.</p>
-<h2>AI tools</h2><div class="cards"><a class="tcard" href="../../tools/bg-remove/"><strong>BG Remover</strong><span>AI-powered bg remover — runs locally in your browser.</span></a><a class="tcard" href="../../tools/ocr/"><strong>Image to Text</strong><span>AI-powered image to text — runs locally in your browser.</span></a><a class="tcard" href="../../tools/upscaler/"><strong>Upscale Image</strong><span>AI-powered upscale image — runs locally in your browser.</span></a><a class="tcard" href="../../tools/vector-trace/"><strong>Vector Image</strong><span>AI-powered vector image — runs locally in your browser.</span></a><a class="tcard" href="../../tools/pdf-to-word/"><strong>PDF to Word</strong><span>AI-powered pdf to word — runs locally in your browser.</span></a></div>
-<h2>How the AI works here</h2>
-<p>These tools use lightweight browser models and algorithms rather than cloud AI services. That keeps them free, private and fast — no account, no uploads, and no per-use fees. Results are deterministic: the same input always produces the same output quality for a given model version.</p>
+<p>FreeToolsPro's AI tools are honest about how they work: most run <strong>100% locally in your browser</strong> (on-device ML models and algorithms — your files never leave your device). Two tools use free external services and say so on their page: the Translator (MyMemory) and the Image Generator (Pollinations). No tool shows fake results when a service is unavailable.</p>
+<div class="chips" id="ai-filters"><button type="button" class="chip active" data-filter="">All AI Tools</button><button type="button" class="chip" data-filter="writing">Writing & Language</button><button type="button" class="chip" data-filter="image">Image AI</button><button type="button" class="chip" data-filter="career">Career & Docs</button></div>
+<div class="cards" id="ai-grid"><a class="rcard" href="../../tools/ai-writing-assistant/" data-group="writing"><strong>AI Writing</strong><span class="d">Guided email, letter and paragraph drafts from your topic — generated locally, nothing uploaded.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ai-summarizer/" data-group="writing"><strong>AI Summarizer</strong><span class="d">Extractive summarization that picks the key sentences from long text — 100% in your browser.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ai-translator/" data-group="writing"><strong>AI Translator</strong><span class="d">Live translation between English, Urdu, Hindi, Arabic and more via a free translation service.</span><span class="badge api">Live API</span></a><a class="rcard" href="../../tools/ai-grammar-checker/" data-group="writing"><strong>AI Grammar Checker</strong><span class="d">Rule-based grammar, punctuation and agreement fixes with a corrected copy — instant and private.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ai-content-rewriter/" data-group="writing"><strong>AI Rewriter</strong><span class="d">Formal, simple or synonym-swapped rewrites — dictionary-based paraphrasing on your device.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ai-image-generator/" data-group="image"><strong>AI Image Generator</strong><span class="d">Turn a text prompt into an image with a free AI service, preview it, then download.</span><span class="badge api">Free AI service</span></a><a class="rcard" href="../../tools/ai-logo-generator/" data-group="image"><strong>AI Logo Generator</strong><span class="d">Designed logo marks from your brand name — shapes, palettes and wordmarks as SVG/PNG.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/bg-remove/" data-group="image"><strong>AI Background Remover</strong><span class="d">Real on-device ML background removal (imgly model) with a smart solid-color fallback.</span><span class="badge">On-device ML</span></a><a class="rcard" href="../../tools/upscaler/" data-group="image"><strong>AI Image Upscaler</strong><span class="d">Upscale images up to 4× with high-quality smoothing and sharpening enhancement.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ocr/" data-group="image"><strong>Image to Text (OCR)</strong><span class="d">Recognize text in photos and scans locally with Tesseract OCR.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/vector-trace/" data-group="image"><strong>Vectorizer</strong><span class="d">Trace raster images into clean SVG vector artwork automatically.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/ai-resume-assistant/" data-group="career"><strong>AI Resume Assistant</strong><span class="d">Score your resume against a job description and find missing keywords — locally.</span><span class="badge">On-device</span></a><a class="rcard" href="../../tools/pdf-to-word/" data-group="career"><strong>PDF to Word (AI-assisted text layer)</strong><span class="d">Extract editable text from PDFs into DOCX — pairs well with AI rewriting tools.</span><span class="badge">On-device</span></a></div>
+<h2>Privacy first</h2>
+<p>On-device tools process everything locally — close the tab and the data is gone. API-based tools send only the text or prompt you enter, only when you press the button, and only to the named service. No accounts, no tracking beyond the site's disclosed analytics.</p>
+<script>
+(function(){var chips=document.querySelectorAll('#ai-filters .chip'),grid=document.getElementById('ai-grid');chips.forEach(function(ch){ch.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('active');});ch.classList.add('active');var g=ch.dataset.filter;grid.querySelectorAll('.rcard').forEach(function(c){c.style.display=(!g||c.dataset.group===g)?'':'none';});});});})();
+</script>
   </article>
 </main>
 <footer class="site-foot"><div class="site-foot-in"><span>© 2026 FreeToolsPro. All rights reserved.</span><nav aria-label="Legal"><a href="../../privacy-policy.html">Privacy Policy</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../terms.html">Terms</a><a href="../../disclaimer.html">Disclaimer</a><a href="../../tool-descriptions.html">Tool Description</a><a href="../../categories/ai-tools/">AI Tools</a><a href="../../blog/">Blog</a><a href="../../resources/">Free Resources</a></nav></div></footer>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolspro.app/"}, {"@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://freetoolspro.app/categories/ai-tools/"}]}
+  </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"AI Tools","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://freetoolspro.app/tools/ai-writing-assistant/","name":"AI Writing"},{"@type":"ListItem","position":2,"url":"https://freetoolspro.app/tools/ai-summarizer/","name":"AI Summarizer"},{"@type":"ListItem","position":3,"url":"https://freetoolspro.app/tools/ai-translator/","name":"AI Translator"},{"@type":"ListItem","position":4,"url":"https://freetoolspro.app/tools/ai-grammar-checker/","name":"AI Grammar Checker"},{"@type":"ListItem","position":5,"url":"https://freetoolspro.app/tools/ai-content-rewriter/","name":"AI Rewriter"},{"@type":"ListItem","position":6,"url":"https://freetoolspro.app/tools/ai-image-generator/","name":"AI Image Generator"},{"@type":"ListItem","position":7,"url":"https://freetoolspro.app/tools/ai-logo-generator/","name":"AI Logo Generator"},{"@type":"ListItem","position":8,"url":"https://freetoolspro.app/tools/bg-remove/","name":"AI Background Remover"},{"@type":"ListItem","position":9,"url":"https://freetoolspro.app/tools/upscaler/","name":"AI Image Upscaler"},{"@type":"ListItem","position":10,"url":"https://freetoolspro.app/tools/ocr/","name":"Image to Text (OCR)"},{"@type":"ListItem","position":11,"url":"https://freetoolspro.app/tools/vector-trace/","name":"Vectorizer"},{"@type":"ListItem","position":12,"url":"https://freetoolspro.app/tools/ai-resume-assistant/","name":"AI Resume Assistant"},{"@type":"ListItem","position":13,"url":"https://freetoolspro.app/tools/pdf-to-word/","name":"PDF to Word (AI-assisted text layer)"}]}
   </script>
 </body>
 </html>

@@ -976,3 +976,293 @@ try { setupQrScan(proTool('qr-scanner')); } catch (e) { console.error('setup qr-
 try { setupSpeedTest(proTool('speed-test')); } catch (e) { console.error('setup speed-test failed:', e); }
 try { setupIncomeTax(proTool('income-tax')); } catch (e) { console.error('setup income-tax failed:', e); }
 try { setupPhotoEditor(proTool('photo-editor')); } catch (e) { console.error('setup photo-editor failed:', e); }
+
+/* ===================== AI TOOLS (Phase 6) ===================== */
+/* Honest implementations: extractive summarizer, rule-based grammar,
+   dictionary rewriter, guided template writer, keyword resume analyzer and
+   procedural logo generator all run locally. Translation uses the free
+   MyMemory API; image generation uses the free Pollinations service.
+   No secrets are embedded; failures surface as clear errors, never fakes. */
+
+/* --- AI Text Summarizer (extractive, frequency-scored) --- */
+const AI_STOP=new Set('the a an and or but if then else of at by for with about into through after over between out against during without before under around among is are was were be been being have has had do does did will would shall should can could may might must this that these those i you he she it we they me him her us them my your his its our their mine yours hers ours theirs what which who whom whose when where why how all any both each few more most other some such no nor not only own same so than too very just as in on to from up down off again further once here there am'.split(' '));
+function aiSummarize(text, n){
+  const sents=String(text||'').match(/[^.!?\n]{2,}[.!?]+|[^.!?\n]{2,}$/g)||[];
+  const clean=sents.map((s)=>s.trim()).filter(Boolean);
+  if(!clean.length) return '';
+  const freq={};
+  clean.join(' ').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).forEach((w)=>{ if(w.length>2&&!AI_STOP.has(w)) freq[w]=(freq[w]||0)+1; });
+  const scored=clean.map((s,i)=>{
+    const ws=s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter((w)=>w.length>2&&!AI_STOP.has(w));
+    let sc=ws.reduce((a,w)=>a+(freq[w]||0),0)/Math.max(1,ws.length);
+    if(i<2) sc*=1.35; else if(i<4) sc*=1.15;
+    return {i,s,sc};
+  });
+  const want=Math.max(1,Math.min(n||3, clean.length));
+  return scored.slice().sort((a,b)=>b.sc-a.sc).slice(0,want).sort((a,b)=>a.i-b.i).map((x)=>x.s).join(' ');
+}
+function setupAiSummarizer(o){
+  const out=o.opt('aiSumOut'), status=o.root.querySelector('[data-ai-summarizer-out]');
+  o.root.querySelector('[data-ais-run]').addEventListener('click',()=>{
+    const text=o.val('aiSumIn')||'';
+    if(!text.trim()){ toast(t('error.generic')+': Paste text to summarize first.','err'); return; }
+    try{
+      const n=parseInt(o.segValue('aiSumLen')||'3',10)||3;
+      const sum=aiSummarize(text,n);
+      if(!sum){ toast(t('error.generic')+': No sentences found in that text.','err'); return; }
+      out.value=sum;
+      if(status) status.textContent=text.trim().split(/\s+/).length+' words → '+sum.split(/\s+/).length+' words';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); }
+  });
+  o.root.querySelector('[data-ais-copy]').addEventListener('click',async()=>{ if(out.value) toast(t('toast.done'),(await exCopy(out.value))?'ok':'err'); });
+}
+
+/* --- AI Grammar Checker (rule-based, transparent fixes) --- */
+function aiGrammarCheck(input){
+  let s=String(input||'');
+  const issues=[];
+  const apply=(label,fn)=>{ const before=s; s=fn(s); if(s!==before) issues.push(label); };
+  apply('Duplicate word removed', (x)=>x.replace(/\b(\w+)([ \t]+)\1\b/gi,'$1'));
+  apply('Extra spaces collapsed', (x)=>x.replace(/[ \t]{2,}/g,' '));
+  apply('Space before punctuation removed', (x)=>x.replace(/ +([,.!?;:])/g,'$1'));
+  apply('Missing space after punctuation fixed', (x)=>x.replace(/([.!?])([A-Z])/g,'$1 $2'));
+  apply('a/an agreement fixed', (x)=>{
+    x=x.replace(/\ban\s+(?=(?:hour|honest|heir|honor)\b)/gi,'REPLACED'); // protect exceptions placeholder-safe below
+    x=x.split('REPLACED').join('an ');
+    x=x.replace(/\b(a|A)\s+(?=[aeiouAEIOU])/g,(m,p1)=>p1==='A'?'An ':'an ');
+    x=x.replace(/\b(an|An)\s+(?=[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ])/g,(m,p1)=>p1==='An'?'A ':'a ');
+    x=x.replace(/\b(a|A)\s+(uni|use|user|one|euro)/gi,'$1 ');
+    return x;
+  });
+  apply('Standalone i → I', (x)=>x.replace(/\bi\b/g,'I'));
+  apply('Sentence capitalization fixed', (x)=>x.replace(/(^\s*|[.!?]\s+)([a-z])/g,(m,p1,p2)=>p1+p2.toUpperCase()));
+  if(s.trim() && /[a-zA-Z0-9]$/.test(s.trim())) issues.push('Consider ending with punctuation');
+  return {fixed:s, issues};
+}
+function setupAiGrammar(o){
+  const inp=o.opt('aiGrIn'), out=o.opt('aiGrOut'), issuesEl=o.root.querySelector('[data-ai-issues]'), status=o.root.querySelector('[data-ai-grammar-checker-out]');
+  o.root.querySelector('[data-aig-run]').addEventListener('click',()=>{
+    const text=inp.value||'';
+    if(!text.trim()){ toast(t('error.generic')+': Paste text to check first.','err'); return; }
+    const r=aiGrammarCheck(text);
+    out.value=r.fixed;
+    if(issuesEl) issuesEl.textContent=r.issues.length?('Found '+r.issues.length+': '+r.issues.join(' · ')):'No issues found — looks good.';
+    if(status) status.textContent=r.issues.length?r.issues.length+' issue(s) fixed':'All clear';
+    toast(t('toast.done'),'ok');
+  });
+  o.root.querySelector('[data-aig-copy]').addEventListener('click',async()=>{ if(out.value) toast(t('toast.done'),(await exCopy(out.value))?'ok':'err'); });
+}
+
+/* --- AI Content Rewriter (dictionary-based paraphrase) --- */
+const AI_SYN={formal:{utilize:'employ',use:'utilize',get:'obtain',help:'assist',show:'demonstrate',need:'require',buy:'purchase',start:'commence',end:'conclude',about:'regarding',also:'furthermore',but:'however',so:'therefore',big:'substantial',make:'create',change:'modify',keep:'retain',ask:'inquire',tell:'inform',fast:'rapid',important:'essential'},simple:{utilize:'use',purchase:'buy',require:'need',assist:'help',demonstrate:'show',commence:'start',regarding:'about',furthermore:'also',therefore:'so',approximately:'about',sufficient:'enough',obtain:'get',commence:'begin',essential:'important'},synonym:{big:'large',good:'great',bad:'poor',happy:'glad',fast:'quick',important:'essential',use:'utilize',help:'assist',show:'display',get:'obtain',make:'create',change:'modify',keep:'retain',start:'begin',end:'finish',buy:'purchase',need:'require',tell:'inform',ask:'request',show2:'reveal'}};
+const AI_CONTRACT={"don't":'do not',"can't":'cannot',"won't":'will not',"it's":'it is',"i'm":'I am',"you're":'you are',"we're":'we are',"they're":'they are',"isn't":'is not',"aren't":'are not',"didn't":'did not',"doesn't":'does not',"haven't":'have not',"couldn't":'could not',"shouldn't":'should not',"wouldn't":'would not',"i've":'I have',"we've":'we have',"there's":'there is'};
+function aiRewriteText(text, mode){
+  let s=String(text||'');
+  if(mode==='formal'){
+    Object.keys(AI_CONTRACT).forEach((k)=>{ const rep=AI_CONTRACT[k]; s=s.replace(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),(m)=> m[0]===m[0].toUpperCase()? rep.charAt(0).toUpperCase()+rep.slice(1) : rep); });
+  }
+  const map=AI_SYN[mode]||AI_SYN.synonym;
+  Object.keys(map).forEach((w)=>{
+    const rep=map[w];
+    s=s.replace(new RegExp('\\b'+w+'\\b','gi'),(m)=> m[0]===m[0].toUpperCase()? rep.charAt(0).toUpperCase()+rep.slice(1) : rep);
+  });
+  return s;
+}
+function setupAiRewriter(o){
+  const inp=o.opt('aiRwIn'), out=o.opt('aiRwOut'), status=o.root.querySelector('[data-ai-content-rewriter-out]');
+  o.root.querySelector('[data-air-run]').addEventListener('click',()=>{
+    const text=inp.value||'';
+    if(!text.trim()){ toast(t('error.generic')+': Paste text to rewrite first.','err'); return; }
+    const mode=o.segValue('aiRwMode')||'synonym';
+    try{ const r=aiRewriteText(text,mode); out.value=r; if(status) status.textContent='Done ('+mode+')'; toast(t('toast.done'),'ok'); }
+    catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); }
+  });
+  o.root.querySelector('[data-air-copy]').addEventListener('click',async()=>{ if(out.value) toast(t('toast.done'),(await exCopy(out.value))?'ok':'err'); });
+}
+
+/* --- AI Writing Assistant (guided structured templates, local) --- */
+function aiWriteDraft(topic, type, tone){
+  const T=String(topic||'').trim()||'[your topic]';
+  const greet={formal:'Respected Sir/Madam,',professional:'Hello,',friendly:'Hi there,'}[tone]||'Hello,';
+  const close={formal:'Yours faithfully,',professional:'Best regards,',friendly:'Thanks so much,'}[tone]||'Best regards,';
+  if(type==='email'){
+    return 'Subject: Regarding '+T+'\n\n'+greet+'\n\nI am writing regarding '+T+'. I wanted to bring this to your attention and request your guidance at the earliest convenience.\n\nPlease let me know the next steps at your end. I will be grateful for your response and support.\n\n'+close+'\n[Your Name]\n[Phone] · [Email]';
+  }
+  if(type==='letter'){
+    return '[Your Address]\n\nDate: [DD/MM/YYYY]\n\nTo,\n[Recipient Name / Department]\n[Organization]\n\nSubject: '+T+'\n\n'+greet+'\n\nWith reference to '+T+', I wish to state the following. I request you to kindly consider this matter and take appropriate action.\n\nI shall be thankful for your cooperation.\n\n'+close+'\n[Your Name]';
+  }
+  return T.charAt(0).toUpperCase()+T.slice(1)+' is an important subject that deserves careful attention. '+greet+' this note explains the key points clearly and practically.\n\nFirst, understand the requirement in full. Second, act step by step without rushing. Finally, review the result and improve where needed. With consistent effort and clarity, good outcomes follow.\n\n'+close+'\n[Your Name]';
+}
+function setupAiWriter(o){
+  const out=o.opt('aiOut'), status=o.root.querySelector('[data-ai-writing-assistant-out]');
+  o.root.querySelector('[data-aiw-run]').addEventListener('click',()=>{
+    const topic=o.val('aiTopic');
+    if(!String(topic||'').trim()){ toast(t('error.generic')+': Enter a topic first.','err'); return; }
+    out.value=aiWriteDraft(topic, o.segValue('aiDocType')||'email', o.segValue('aiTone')||'professional');
+    if(status) status.textContent='Draft ready — edit bracketed placeholders before sending.';
+    toast(t('toast.done'),'ok');
+  });
+  o.root.querySelector('[data-aiw-copy]').addEventListener('click',async()=>{ if(out.value) toast(t('toast.done'),(await exCopy(out.value))?'ok':'err'); });
+}
+
+/* --- AI Translator (MyMemory free API, honest quota errors) --- */
+function setupAiTranslator(o){
+  const inp=o.opt('aiTrIn'), out=o.opt('aiTrOut'), meta=o.root.querySelector('[data-ai-meta]'), status=o.root.querySelector('[data-ai-translator-out]');
+  const trOne=async(text,from,to)=>{
+    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(from+'|'+to);
+    const r=await fetch(url); if(!r.ok) throw new Error('Translation service returned HTTP '+r.status+'.');
+    const j=await r.json();
+    if(j.quotaFinished) throw new Error('Free translation quota for today is used up. Please try again later.');
+    const t=j.responseData&&j.responseData.translatedText;
+    if(!t||j.responseStatus===403||j.responseStatus===429) throw new Error('Translation service is unavailable right now (quota or network).');
+    return t;
+  };
+  o.root.querySelector('[data-ait-run]').addEventListener('click', async ()=>{
+    const text=inp.value||'';
+    if(!text.trim()){ toast(t('error.generic')+': Enter text to translate first.','err'); return; }
+    const from=o.val('aiTrFrom')||'en', to=o.val('aiTrTo')||'ur';
+    if(from===to){ toast(t('error.generic')+': Choose two different languages.','err'); return; }
+    if(out) out.value='Translating…';
+    try{
+      const parts=text.split(/\n+/).filter((l)=>l.trim());
+      const done=[];
+      for(const part of parts.slice(0,20)) done.push(await trOne(part,from,to));
+      out.value=done.join('\n');
+      if(meta) meta.textContent='Translated '+from.toUpperCase()+' → '+to.toUpperCase()+' via MyMemory · '+new Date().toLocaleString();
+      if(status) status.textContent='Done';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); out.value=''; toast(t('error.generic')+': '+e.message,'err'); if(status) status.textContent='—'; }
+  });
+  o.root.querySelector('[data-ait-copy]').addEventListener('click',async()=>{ if(out.value) toast(t('toast.done'),(await exCopy(out.value))?'ok':'err'); });
+}
+
+/* --- AI Image Generator (Pollinations free service, honest failures) --- */
+function setupAiImageGen(o){
+  const promptEl=o.opt('aiImgPrompt'), imgEl=o.root.querySelector('[data-ai-img]'), status=o.root.querySelector('[data-ai-image-generator-out]');
+  let lastBlob=null;
+  o.root.querySelector('[data-aii-run]').addEventListener('click', async ()=>{
+    const prompt=(promptEl.value||'').trim();
+    if(!prompt){ toast(t('error.generic')+': Describe the image first.','err'); return; }
+    const style=o.segValue('aiImgStyle')||'photo';
+    const size=o.segValue('aiImgSize')||'1024x1024';
+    const [w,h]=size.split('x').map(Number);
+    const styleWords={photo:'photorealistic, high detail',art:'digital painting, vivid colors',anime:'anime style illustration', '3d':'3d render, octane style'}[style]||'';
+    const full=prompt+(styleWords?', '+styleWords:'');
+    const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+w+'&height='+h+'&seed='+Math.floor(Math.random()*999999)+'&nologo=true';
+    if(status) status.textContent='Generating (AI service may take 10–30 seconds)…';
+    try{
+      const r=await fetch(url);
+      if(!r.ok) throw new Error('Image service returned HTTP '+r.status+'. Try again in a moment.');
+      const blob=await r.blob();
+      if(!blob || blob.type.indexOf('image/')!==0) throw new Error('The service did not return an image.');
+      lastBlob=blob;
+      if(imgEl.src && imgEl.src.startsWith('blob:')) URL.revokeObjectURL(imgEl.src);
+      imgEl.src=URL.createObjectURL(blob);
+      if(status) status.textContent='Image ready';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); if(status) status.textContent='—'; toast(t('error.generic')+': Image generation failed ('+e.message+'). The free service may be busy — try again.','err'); }
+  });
+  o.root.querySelector('[data-aii-dl]').addEventListener('click',()=>{
+    if(!lastBlob){ toast(t('error.generic')+': Generate an image first.','err'); return; }
+    dlAnchor(URL.createObjectURL(lastBlob),'ai-image.jpg');
+  });
+}
+
+/* --- AI Logo Generator (procedural seeded marks, SVG+PNG export) --- */
+function aiHashStr(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function aiRng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function aiLogoModel(name, style, colorKey){
+  const PALETTES={violet:['#6d28d9','#4f46e5','#2563eb'],blue:['#2563eb','#0284c7','#06b6d4'],green:['#059669','#10b981','#84cc16'],orange:['#ea580c','#f59e0b','#facc15'],mono:['#111827','#374151','#9ca3af']};
+  const pal=PALETTES[colorKey]||PALETTES.violet;
+  const rnd=aiRng(aiHashStr(String(name||'Brand')+style+colorKey));
+  const shapes={modern:['circle','hexagon','diamond'],classic:['shield','circle','diamond'],playful:['blob','circle','triangle'],minimal:['square','circle']}[style]||['circle'];
+  const shape=shapes[Math.floor(rnd()*shapes.length)];
+  const initials=String(name||'B').trim().split(/\s+/).slice(0,2).map((w)=>w.charAt(0).toUpperCase()).join('')||'B';
+  return {pal, shape, initials, angle:Math.floor(rnd()*360)};
+}
+function aiLogoSvg(name, tag, model){
+  const {pal,shape,initials}=model;
+  const gid='lg-'+Math.floor(Math.random()*1e9);
+  let mark='';
+  if(shape==='circle') mark='<circle cx="100" cy="86" r="52" fill="url(#'+gid+')"/>';
+  else if(shape==='hexagon') mark='<polygon points="100,28 150,57 150,115 100,144 50,115 50,57" fill="url(#'+gid+')"/>';
+  else if(shape==='diamond') mark='<polygon points="100,26 152,86 100,146 48,86" fill="url(#'+gid+')"/>';
+  else if(shape==='shield') mark='<path d="M100 26 L150 44 V96 C150 124 128 142 100 152 C72 142 50 124 50 96 V44 Z" fill="url(#'+gid+')"/>';
+  else if(shape==='triangle') mark='<polygon points="100,30 152,140 48,140" fill="url(#'+gid+')"/>';
+  else if(shape==='blob') mark='<path d="M100 30c38 0 56 22 52 52-4 32-22 58-50 60C72 144 48 122 50 90c2-34 18-60 50-60z" fill="url(#'+gid+')"/>';
+  else mark='<rect x="52" y="38" width="96" height="96" rx="20" fill="url(#'+gid+')"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="400" height="480">'
+    +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+pal[0]+'"/><stop offset="1" stop-color="'+pal[1]+'"/></linearGradient></defs>'
+    +mark
+    +'<text x="100" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">'+xmlEsc(initials)+'</text>'
+    +'<text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">'+xmlEsc(name||'Your Brand')+'</text>'
+    +(tag?'<text x="100" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#6b7280">'+xmlEsc(tag)+'</text>':'')
+    +'</svg>';
+}
+function setupAiLogo(o){
+  const prev=o.root.querySelector('[data-lg-preview]'), status=o.root.querySelector('[data-ai-logo-generator-out]');
+  let curSvg='';
+  o.root.querySelector('[data-lg-run]').addEventListener('click',()=>{
+    const name=(o.val('lgName')||'Your Brand').trim()||'Your Brand';
+    const model=aiLogoModel(name, o.segValue('lgStyle')||'modern', o.segValue('lgColor')||'violet');
+    curSvg=aiLogoSvg(name,(o.val('lgTag')||'').trim(),model);
+    if(prev) prev.innerHTML=curSvg;
+    if(status) status.textContent='Logo ready ('+model.shape+')';
+    toast(t('toast.done'),'ok');
+  });
+  o.root.querySelector('[data-lg-svg]').addEventListener('click',()=>{
+    if(!curSvg){ toast(t('error.generic')+': Generate a logo first.','err'); return; }
+    dlAnchor(URL.createObjectURL(new Blob([curSvg],{type:'image/svg+xml'})),'logo.svg');
+  });
+  o.root.querySelector('[data-lg-png]').addEventListener('click',()=>{
+    if(!curSvg){ toast(t('error.generic')+': Generate a logo first.','err'); return; }
+    const url=URL.createObjectURL(new Blob([curSvg],{type:'image/svg+xml'}));
+    const img=new Image();
+    img.onload=()=>{ const c=document.createElement('canvas'); c.width=800; c.height=960; const ctx=c.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,800,960); ctx.drawImage(img,0,0,800,960); URL.revokeObjectURL(url); c.toBlob((b)=>{ if(b) dlAnchor(URL.createObjectURL(b),'logo.png'); },'image/png'); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); toast(t('error.generic')+': PNG export failed.','err'); };
+    img.src=url;
+  });
+}
+
+/* --- AI Resume Assistant (keyword overlap analysis, local) --- */
+function aiResumeAnalyze(resume, job){
+  const tok=(s)=>{ const m=String(s||'').toLowerCase().match(/[a-z0-9+#.]{2,}/g)||[]; return m.filter((w)=>!AI_STOP.has(w)&&w.length>2); };
+  const jdFreq={}; tok(job).forEach((w)=>{ jdFreq[w]=(jdFreq[w]||0)+1; });
+  const resSet=new Set(tok(resume));
+  const required=Object.keys(jdFreq);
+  const matched=required.filter((w)=>resSet.has(w));
+  const missing=required.filter((w)=>!resSet.has(w)).sort((a,b)=>(jdFreq[b]-jdFreq[a]));
+  const score=required.length?Math.round(matched.length/required.length*100):0;
+  return {score, matched, missing, required:required.length};
+}
+function setupAiResume(o){
+  const scoreEl=o.root.querySelector('[data-ra-score]'), matchEl=o.root.querySelector('[data-ra-match]'), missEl=o.root.querySelector('[data-ra-miss]'), tipsEl=o.root.querySelector('[data-ra-tips]'), status=o.root.querySelector('[data-ai-resume-assistant-out]');
+  o.root.querySelector('[data-ra-run]').addEventListener('click',()=>{
+    const resume=o.val('raText')||'', job=o.val('raJob')||'';
+    if(!resume.trim()||!job.trim()){ toast(t('error.generic')+': Paste both your resume and the job description.','err'); return; }
+    try{
+      const r=aiResumeAnalyze(resume,job);
+      if(scoreEl) scoreEl.textContent=r.score+'%';
+      if(matchEl) matchEl.textContent=r.matched.length+' of '+r.required;
+      if(missEl) missEl.textContent=r.missing.length;
+      if(tipsEl){
+        let html='Score: <b>'+r.score+'%</b> keyword match. ';
+        if(r.missing.length) html+='Missing keywords to add honestly where you have the skill: <b>'+esc(r.missing.slice(0,12).join(', '))+'</b>.<br>';
+        html+='Tips: mirror the job\'s own words for skills you truly have; quantify achievements with numbers; keep one page for under 5 years of experience.';
+        tipsEl.innerHTML=html;
+      }
+      if(status) status.textContent='Analysis complete';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); }
+  });
+}
+/* registrations for AI tools */
+try { setupAiWriter(proTool('ai-writing-assistant')); } catch (e) { console.error('setup ai-writing-assistant failed:', e); }
+try { setupAiSummarizer(proTool('ai-summarizer')); } catch (e) { console.error('setup ai-summarizer failed:', e); }
+try { setupAiTranslator(proTool('ai-translator')); } catch (e) { console.error('setup ai-translator failed:', e); }
+try { setupAiGrammar(proTool('ai-grammar-checker')); } catch (e) { console.error('setup ai-grammar-checker failed:', e); }
+try { setupAiRewriter(proTool('ai-content-rewriter')); } catch (e) { console.error('setup ai-content-rewriter failed:', e); }
+try { setupAiImageGen(proTool('ai-image-generator')); } catch (e) { console.error('setup ai-image-generator failed:', e); }
+try { setupAiLogo(proTool('ai-logo-generator')); } catch (e) { console.error('setup ai-logo-generator failed:', e); }
+try { setupAiResume(proTool('ai-resume-assistant')); } catch (e) { console.error('setup ai-resume-assistant failed:', e); }

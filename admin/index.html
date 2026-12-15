@@ -47,6 +47,7 @@
         <button class="nav-item" data-nav="activity"><i data-lucide="activity"></i><span>Activity</span></button>
         <button class="nav-item" data-nav="blog"><i data-lucide="newspaper"></i><span>Blog Manager</span></button>
         <button class="nav-item" data-nav="resources"><i data-lucide="package"></i><span>Resources</span></button>
+        <button class="nav-item" data-nav="ai"><i data-lucide="sparkles"></i><span>AI Tools</span></button>
       </nav>
       <div class="sidebar-foot">
         <button class="nav-item" id="logout-btn"><i data-lucide="log-out"></i><span>Log out</span></button>
@@ -224,6 +225,15 @@
             <p><button type="button" class="btn btn-primary" id="res-save">Save resource</button> <button type="button" class="btn btn-ghost" id="res-new">New resource</button></p>
           </div>
         </section>
+        <section id="view-ai" class="view">
+          <h2 class="view-title">AI Tools</h2>
+          <div class="card table-card">
+            <h3>AI Tool Registry</h3>
+            <p id="ai-msg" class="login-error" hidden></p>
+            <div id="ai-list" class="table-wrap"><p class="muted">Loading…</p></div>
+            <p class="muted">Set availability per tool (active / maintenance / off) and featured flags. Statuses sync to the <code>ai_tools_config</code> table when it exists; the static sitemap/directory pages always reflect the shipped build, so also update the directory page content when you change a tool's nature (on-device vs API).</p>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -251,5 +261,6 @@
   <script src="js/app.js"></script>
   <script src="js/blog-admin.js"></script>
   <script src="js/resources-admin.js"></script>
+  <script src="js/ai-admin.js"></script>
 </body>
 </html>

@@ -154,3 +154,17 @@ create policy "public read resource files"
   on storage.objects for select to anon using (bucket_id = 'resources');
 create policy "admin write resource files"
   on storage.objects for all to authenticated using (bucket_id = 'resources' and public.is_admin()) with check (bucket_id = 'resources' and public.is_admin());
+
+-- AI tools configuration (managed in Admin > AI Tools; run once in SQL editor)
+create table if not exists public.ai_tools_config (
+  slug text primary key,
+  status text not null default 'active' check (status in ('active','maintenance','off')),
+  featured boolean not null default false,
+  note text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.ai_tools_config enable row level security;
+create policy "public can read ai config"
+  on public.ai_tools_config for select to anon using (true);
+create policy "admin can manage ai config"
+  on public.ai_tools_config for all to authenticated using (public.is_admin()) with check (public.is_admin());
