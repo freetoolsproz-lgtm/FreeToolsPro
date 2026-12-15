@@ -21,6 +21,7 @@ html[data-theme="dark"] {
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
 .admin-body { min-height: 100vh; }
 

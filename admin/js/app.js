@@ -73,8 +73,8 @@
     var sb = await ensureSupabase();
     var res = await sb.auth.signInWithPassword({ email: email, password: password });
     if (res.error) return { ok: false, error: res.error.message };
-    var token = res.data.session.access_token;
-    if (!(await requireAdminAccess(token))) {
+    var adminChk = await sb.from('admin_users').select('email').eq('email', res.data.session.user.email).maybeSingle();
+    if (adminChk.error || !adminChk.data) {
       await sb.auth.signOut();
       return { ok: false, error: 'Access denied: administrator role required.' };
     }
@@ -327,10 +327,28 @@
   }
   function closeProfile() { $('profile-modal').hidden = true; }
   async function changePassword() {
+    var msg = $('profile-msg');
+    function showMsg(text, ok) {
+      if (!msg) return;
+      msg.textContent = text;
+      msg.style.color = ok ? '#15803d' : '#dc2626';
+      msg.hidden = false;
+    }
+    var cur = $('profile-password').value;
+    var nxt = $('profile-newpassword').value;
+    if (nxt.length < 6) { showMsg('New password must be at least 6 characters.', false); return; }
     var sb = await ensureSupabase();
-    await sb.auth.updateUser({ password: $('profile-newpassword').value });
+    if (cur && currentUser) {
+      var re = await sb.auth.signInWithPassword({ email: currentUser.email, password: cur });
+      if (re.error) { showMsg('Current password is incorrect.', false); return; }
+      if (re.data && re.data.user) currentUser = re.data.user;
+    }
+    var res = await sb.auth.updateUser({ password: nxt });
+    if (res.error) { showMsg(res.error.message, false); return; }
     await recordActivity('password change');
-    closeProfile();
+    $('profile-password').value = '';
+    $('profile-newpassword').value = '';
+    showMsg('Password changed successfully.', true);
   }
 
   /* ---------------- reports ---------------- */
