@@ -88,8 +88,7 @@
     var sb = await ensureSupabase();
     var res = await sb.auth.signInWithPassword({ email: email, password: password });
     if (res.error) return { ok: false, error: res.error.message };
-    var adminChk = await sb.from('admin_users').select('email').eq('email', res.data.session.user.email).maybeSingle();
-    if (adminChk.error || !adminChk.data) {
+    if (!(await checkAdminEmail(sb, res.data.session.user.email))) {
       await sb.auth.signOut();
       return { ok: false, error: 'Access denied: administrator role required.' };
     }
@@ -445,36 +444,18 @@
   }
 
   /* ---------------- init ---------------- */
+  async function checkAdminEmail(sb, email) {
+    var adminChk = await sb.from('admin_users').select('email').eq('email', email).maybeSingle();
+    return !adminChk.error && !!adminChk.data;
+  }
+
   async function init() {
-    try {
-      await ensureSupabase();
-    } catch (e) {
-      $('login-error').textContent = e.message || 'Supabase not configured.';
-      return;
-    }
-    var sb = supabase;
-    var sess = await sb.auth.getSession();
-    var session = sess && sess.data && sess.data.session;
-    if (!session) { showLogin(); return; }
-    if (!(await requireAdminAccess(session.access_token))) {
-      await sb.auth.signOut();
-      showLogin(); return;
-    }
-    currentUser = session.user;
-    await recordActivity('login');
-    showApp();
+    /* Bind ALL handlers FIRST. Previously the login-form handler was bound
+       only after a successful session restore, so a fresh login could never
+       work (submit did nothing). Session restore now uses the same database
+       admin check as doLogin instead of the undeployed edge function. */
     initNav();
     initTheme();
-    await loadData();
-    compute();
-    render();
-    var from = $('report-from'); var to = $('report-to');
-    if (from) from.addEventListener('change', showReportRows);
-    if (to) to.addEventListener('change', showReportRows);
-    var ds = $('report-dataset');
-    if (ds) ds.addEventListener('change', showReportRows);
-    $('export-csv').addEventListener('click', exportCSV);
-    $('export-pdf').addEventListener('click', exportPDF);
     var pf = $('profile-btn'); if (pf) pf.addEventListener('click', openProfile);
     var pc = $('profile-close'); if (pc) pc.addEventListener('click', closeProfile);
     var ps = $('profile-save'); if (ps) ps.addEventListener('click', changePassword);
@@ -510,6 +491,41 @@
           loginStatus.textContent = 'Supabase not reachable — check internet connection';
         });
     }
+
+    try {
+      await ensureSupabase();
+    } catch (e) {
+      var errEl0 = $('login-error');
+      if (errEl0) { errEl0.style.color = '#dc2626'; errEl0.textContent = e.message || 'Supabase not configured.'; errEl0.hidden = false; }
+      showLogin();
+      return;
+    }
+    var sb = supabase;
+    var session = null;
+    try {
+      var sess = await sb.auth.getSession();
+      session = sess && sess.data && sess.data.session;
+    } catch (e) { session = null; }
+    if (!session) { showLogin(); return; }
+    if (!(await checkAdminEmail(sb, session.user.email))) {
+      await sb.auth.signOut();
+      showLogin(); return;
+    }
+    currentUser = session.user;
+    await recordActivity('login');
+    showApp();
+    try {
+      await loadData();
+      compute();
+      render();
+    } catch (e) { console.error(e); }
+    var from = $('report-from'); var to = $('report-to');
+    if (from) from.addEventListener('change', showReportRows);
+    if (to) to.addEventListener('change', showReportRows);
+    var ds = $('report-dataset');
+    if (ds) ds.addEventListener('change', showReportRows);
+    var exportCsvBtn = $('export-csv'); if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportCSV);
+    var exportPdfBtn = $('export-pdf'); if (exportPdfBtn) exportPdfBtn.addEventListener('click', exportPDF);
   }
 
   if (document.readyState === 'loading') {
