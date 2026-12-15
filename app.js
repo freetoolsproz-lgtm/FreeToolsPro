@@ -2061,7 +2061,6 @@ function setView(mode) {
   on('home-categories', mode === 'home');
   on('featured-section', mode === 'home');
   on('trust-strip', mode === 'home');
-  on('popular-section', mode === 'home');
   on('library-bar', mode === 'category' || mode === 'all');
   on('tool-grid-section', mode === 'category' || mode === 'all');
   on('workspace', mode === 'tool');

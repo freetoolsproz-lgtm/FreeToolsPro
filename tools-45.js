@@ -91,11 +91,35 @@ function L_uaparser(v){
 function L_robotstxt(v){ return v.rtRules || ''; }
 function L_htaccess(v){ return v.htRules || ''; }
 function L_htmlentity(v){ const s = v.entText || ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function indentXml(xml){
+  const src=String(xml||'').replace(/>\s+</g,'><').trim();
+  if(!src) return '';
+  const toks=src.split(/(<[^>]+>)/g).filter(Boolean);
+  let depth=0; const out=[];
+  for(let i=0;i<toks.length;i++){
+    const part=toks[i];
+    if(part[0]!=='<'){
+      const t=part.trim();
+      if(t){ if(out.length) out[out.length-1]+=t; else out.push(t); }
+      continue;
+    }
+    if(part.startsWith('</')){ depth=Math.max(0,depth-1); out.push('  '.repeat(depth)+part); continue; }
+    const selfClose=/\/>$/.test(part)||part.startsWith('<?')||part.startsWith('<!');
+    // text-only element: <a>text</a> stays on one line
+    if(!selfClose && i+2<toks.length && toks[i+1][0]!== '<' && toks[i+2].startsWith('</')){
+      out.push('  '.repeat(depth)+part+toks[i+1].trim()+toks[i+2]);
+      i+=2; continue;
+    }
+    out.push('  '.repeat(depth)+part);
+    if(!selfClose) depth++;
+  }
+  return out.join('\n');
+}
 function L_xmlfmt(v){
   try {
     const d = new DOMParser().parseFromString(v.xmlInput || '', 'text/xml');
     if (d.getElementsByTagName('parsererror').length) return '—';
-    return new XMLSerializer().serializeToString(d);
+    return indentXml(new XMLSerializer().serializeToString(d));
   } catch (e) { return '—'; }
 }
 function L_sqlfmt(v){
@@ -356,15 +380,6 @@ function setupImageToExcel(o){
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       const el = o.root.querySelector('[data-image-to-excel-out]');
       if (el) el.textContent = 'Image ' + img.width + 'x' + img.height + ' exported as image-info.csv';
-    }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
-  });
-}
-function setupImageMeta(o){
-  o.opt('imeFile').addEventListener('change', function () {
-    const f = readFile(o, 'imeFile'); if (!f) return;
-    loadImage(f).then(function (img) {
-      const el = o.root.querySelector('[data-image-metadata-editor-out]');
-      if (el) el.textContent = 'Title: ' + (o.val('imeTitle') || '—') + ' · Description: ' + (o.val('imeDesc') || '—');
     }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
@@ -794,6 +809,7 @@ function setupQrScan(o){
 }
 
 /* 8. Website speed test (PageSpeed Insights, keyless-tolerant) */
+const PSI_API_KEY=''; // optional: paste a free Google PageSpeed API key here for reliable quota (otherwise keyless shared quota applies)
 function setupSpeedTest(o){
   const out=o.root.querySelector('[data-speed-test-out]');
   const metrics=o.root.querySelector('[data-st-metrics]');
@@ -807,7 +823,7 @@ function setupSpeedTest(o){
     if(out) out.textContent='Running lab test (this can take 20–60 seconds)…';
     if(metrics) metrics.textContent='Waiting for PageSpeed Insights…';
     try{
-      const api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(url)+'&strategy='+strat+'&category=performance&category=accessibility&category=best-practices&category=seo';
+      const api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(url)+'&strategy='+strat+'&category=performance&category=accessibility&category=best-practices&category=seo'+(PSI_API_KEY?'&key='+encodeURIComponent(PSI_API_KEY):'');
       const r=await fetch(api);
       if(r.status===429) throw new Error('Google PageSpeed free (keyless) quota is currently exceeded. Please try again in a few minutes.');
       if(!r.ok) throw new Error('PageSpeed request failed (HTTP '+r.status+').');

@@ -1057,7 +1057,6 @@ html[dir="rtl"] .promo-cta svg { transform: scaleX(-1); }
   .hero-chip { width: 50px; height: 50px; border-radius: 15px; }
   .hero-chip svg { width: 21px; height: 21px; }
   .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
-  #popular-section .mini-card { min-height: 128px; padding: 15px; }
   .promo-art { min-height: 210px; }
 }
 

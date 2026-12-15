@@ -519,32 +519,6 @@ async function setupPdfReverse(o) {
 }
 
 /* -------------------------- 8. GRAYSCALE PDF -------------------------------- */
-async function setupPdfGray(o) {
-  let bytes = null;
-  const input = o.root.querySelector('[data-dropzone] input[type=file]');
-  input.addEventListener('change', async () => { const f = input.files && input.files[0]; if (!f) return; bytes = new Uint8Array(await f.arrayBuffer()); o.items = [{ file: f }]; toast(t('toast.done'), 'ok'); });
-  o.process = async () => {
-    if (!bytes) throw new Error(t('error.noFiles'));
-    const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
-    const doc = await PDFLib.PDFDocument.create();
-    const scale = +o.val('pgScale') || 1.2;
-    for (let p = 1; p <= pdf.numPages; p++) {
-      const page = await pdf.getPage(p), vp = page.getViewport({ scale });
-      const c = makeCanvas(vp.width, vp.height, '#ffffff');
-      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-      const ctx = c.getContext('2d'), d = ctx.getImageData(0, 0, c.width, c.height);
-      for (let i = 0; i < d.data.length; i += 4) { const g = d.data[i] * .299 + d.data[i + 1] * .587 + d.data[i + 2] * .114; d.data[i] = d.data[i + 1] = d.data[i + 2] = g; }
-      ctx.putImageData(d, 0, 0);
-      const blob = await canvasToBlob(c, 'image/jpeg', 0.85);
-      const img = await doc.embedJpg(new Uint8Array(await blob.arrayBuffer()));
-      const pg = doc.addPage([vp.width, vp.height]); pg.drawImage(img, { x: 0, y: 0, width: vp.width, height: vp.height });
-    }
-    const saved = await doc.save();
-    downloadBlob(new Blob([saved], { type: 'application/pdf' }), 'grayscale.pdf');
-    toast(t('toast.done'), 'ok'); return [];
-  };
-  o.clear = function () { bytes = null; };
-}
 
 /* -------------------------- 9. HTML TABLE TO CSV ---------------------------- */
 function setupTableCsv(o) {
