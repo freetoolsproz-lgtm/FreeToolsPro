@@ -461,7 +461,7 @@ function setupPdfToWord(o){
         let line='';
         tc.items.forEach((it)=>{ line+=it.str; if(it.hasEOL){ paras.push(line); line=''; } });
         if(line.trim()) paras.push(line);
-        paras.push('\f');
+        if(p<pdf.numPages) paras.push('\f');
       }
       const body=paras.map((t)=> t==='\f'
         ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
