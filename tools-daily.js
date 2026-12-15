@@ -554,6 +554,7 @@ function setupVoiceRecorder(o) {
     rec.onstop = async () => {
       stopTimer();
       blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+      if (audio.src && audio.src.startsWith('blob:')) URL.revokeObjectURL(audio.src);
       audio.src = URL.createObjectURL(blob); audio.hidden = false;
       downloads.hidden = false;
       setStatus('rec.stopped');
@@ -601,6 +602,7 @@ function setupScreenRecorder(o) {
     rec.onstop = () => {
       clearInterval(tick);
       blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
+      if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
       video.src = URL.createObjectURL(blob); video.hidden = false;
       downloads.hidden = false; status.textContent = t('rec.stopped');
       if (stream) stream.getTracks().forEach((tr) => tr.stop());

@@ -14,6 +14,7 @@ Disallow: /PERFORMANCE_AUDIT.md
 Disallow: /SECURITY_AUDIT.md
 Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
 Disallow: /IMPLEMENTATION_ROADMAP.md
+Disallow: /TOOL_TEST_REPORT.md
 
 User-agent: Googlebot
 Allow: /
@@ -30,6 +31,7 @@ Disallow: /PERFORMANCE_AUDIT.md
 Disallow: /SECURITY_AUDIT.md
 Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
 Disallow: /IMPLEMENTATION_ROADMAP.md
+Disallow: /TOOL_TEST_REPORT.md
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -46,5 +48,6 @@ Disallow: /PERFORMANCE_AUDIT.md
 Disallow: /SECURITY_AUDIT.md
 Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
 Disallow: /IMPLEMENTATION_ROADMAP.md
+Disallow: /TOOL_TEST_REPORT.md
 
 Sitemap: https://freetoolspro.app/sitemap.xml

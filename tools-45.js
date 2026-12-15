@@ -39,7 +39,7 @@ function loadImage(f){
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { URL.revokeObjectURL(url); res(img); };
-    img.onerror = rej;
+    img.onerror = (e) => { URL.revokeObjectURL(url); rej(e); };
     img.src = url;
   });
 }
@@ -456,7 +456,7 @@ try { setupIpLookup(proTool('ip-lookup')); } catch (e) { console.error('ip setup
 
 /* ===================== NEW TOOLS (10 professional tools) ===================== */
 function xmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function dlAnchor(href, name){ const a=document.createElement('a'); a.href=href; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+function dlAnchor(href, name){ const a=document.createElement('a'); a.href=href; a.download=name; document.body.appendChild(a); a.click(); a.remove(); if(href.startsWith('blob:')) setTimeout(()=>URL.revokeObjectURL(href),4000); }
 
 /* 1. PDF -> DOCX (text extraction via pdf.js + minimal OpenXML via JSZip) */
 function setupPdfToWord(o){

@@ -367,6 +367,7 @@ async function setupAgreement(o) {
   if (printBtn) printBtn.addEventListener('click', async () => {
     const url = URL.createObjectURL(await makePdfBlob());
     window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   });
 }
 

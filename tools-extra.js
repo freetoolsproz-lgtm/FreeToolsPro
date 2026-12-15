@@ -339,7 +339,7 @@ function exSetupCropper(tool) {
   tool.exCropLoad = async (file) => {
     const loadRun = async () => {
     const url = URL.createObjectURL(file);
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    await new Promise((res, rej) => { img.onload = () => { URL.revokeObjectURL(url); res(); }; img.onerror = (e) => { URL.revokeObjectURL(url); rej(e); }; img.src = url; });
     st.src = img; st.natW = img.naturalWidth; st.natH = img.naturalHeight;
     if (tool.beforeUrl) URL.revokeObjectURL(tool.beforeUrl);
     tool.beforeUrl = URL.createObjectURL(file);
@@ -401,7 +401,7 @@ async function exProcCrop(tool) {
     const c0 = makeCanvas(im.naturalWidth, im.naturalHeight, jpg0 ? '#ffffff' : null);
     c0.getContext('2d').drawImage(im, 0, 0);
     const b0 = await canvasToBlob(c0, jpg0 ? 'image/jpeg' : 'image/png', 0.92);
-    if (tool.compare && tool.val('cmpOn') && tool.beforeUrl) tool.compare.show(tool.beforeUrl, URL.createObjectURL(b0));
+    if (tool.compare && tool.val('cmpOn') && tool.beforeUrl) { if (tool._cmpUrl) URL.revokeObjectURL(tool._cmpUrl); tool._cmpUrl = URL.createObjectURL(b0); tool.compare.show(tool.beforeUrl, tool._cmpUrl); }
     return [exResult(b0, 'cropped-image.' + (jpg0 ? 'jpg' : 'png'), im.naturalWidth + '×' + im.naturalHeight, true)];
   }
   const sx = st.x * st.natW / st.dw, sy = st.y * st.natH / st.dh;
@@ -411,7 +411,9 @@ async function exProcCrop(tool) {
   c.getContext('2d').drawImage(st.src, sx, sy, sw, sh, 0, 0, sw, sh);
   const blob = await canvasToBlob(c, jpg ? 'image/jpeg' : 'image/png', 0.92);
   if (tool.compare && tool.val('cmpOn') && tool.beforeUrl) {
-    tool.compare.show(tool.beforeUrl, URL.createObjectURL(blob));
+    if (tool._cmpUrl) URL.revokeObjectURL(tool._cmpUrl);
+    tool._cmpUrl = URL.createObjectURL(blob);
+    tool.compare.show(tool.beforeUrl, tool._cmpUrl);
   }
   return [exResult(blob, 'cropped-image.' + (jpg ? 'jpg' : 'png'), Math.round(sw) + '×' + Math.round(sh), true)];
 }
@@ -429,7 +431,7 @@ function exSetupB64(tool) {
     const f = exFirst(tool);
     if (!f) return;
     const url = URL.createObjectURL(f);
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    await new Promise((res, rej) => { img.onload = () => { URL.revokeObjectURL(url); res(); }; img.onerror = (e) => { URL.revokeObjectURL(url); rej(e); }; img.src = url; });
     text.value = await exFileToDataUrl(f);
     work.hidden = false;
   };
