@@ -59,7 +59,7 @@ as $$
     select 1
     from public.admin_users u
     join auth.users a on a.email = u.email
-    where a.email = auth.uid()::text
+    where a.id = auth.uid()
   );
 $$;
 
@@ -71,24 +71,33 @@ alter table public.admin_activity enable row level security;
 alter table public.admin_users enable row level security;
 
 -- Public tracking inserts (anon key is used by the tracking script).
+drop policy if exists "anon can insert visitors" on public.visitors;
 create policy "anon can insert visitors"
   on public.visitors for insert to anon with check (true);
+drop policy if exists "anon can insert page_visits" on public.page_visits;
 create policy "anon can insert page_visits"
   on public.page_visits for insert to anon with check (true);
+drop policy if exists "anon can insert tool_usage" on public.tool_usage;
 create policy "anon can insert tool_usage"
   on public.tool_usage for insert to anon with check (true);
 
 -- Admin-only reads (is_admin() checks the auth.uid() of the caller).
+drop policy if exists "admin can select visitors" on public.visitors;
 create policy "admin can select visitors"
   on public.visitors for select using (public.is_admin());
+drop policy if exists "admin can select page_visits" on public.page_visits;
 create policy "admin can select page_visits"
   on public.page_visits for select using (public.is_admin());
+drop policy if exists "admin can select tool_usage" on public.tool_usage;
 create policy "admin can select tool_usage"
   on public.tool_usage for select using (public.is_admin());
+drop policy if exists "admin can select admin_activity" on public.admin_activity;
 create policy "admin can select admin_activity"
   on public.admin_activity for select using (public.is_admin());
+drop policy if exists "admin can insert admin_activity" on public.admin_activity;
 create policy "admin can insert admin_activity"
   on public.admin_activity for insert to authenticated using (public.is_admin());
+drop policy if exists "admin can select admin_users" on public.admin_users;
 create policy "admin can select admin_users"
   on public.admin_users for select using (public.is_admin());
 
@@ -118,8 +127,10 @@ create table if not exists public.blog_posts (
 );
 create index if not exists blog_posts_status_publish_idx on public.blog_posts (status, publish_at desc);
 alter table public.blog_posts enable row level security;
+drop policy if exists "public can read published due posts" on public.blog_posts;
 create policy "public can read published due posts"
   on public.blog_posts for select to anon using (status = 'published' and (publish_at is null or publish_at <= now()));
+drop policy if exists "admin can manage blog posts" on public.blog_posts;
 create policy "admin can manage blog posts"
   on public.blog_posts for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
@@ -144,14 +155,18 @@ create table if not exists public.resources (
 );
 create index if not exists resources_category_idx on public.resources (category, featured desc);
 alter table public.resources enable row level security;
+drop policy if exists "public can read resources" on public.resources;
 create policy "public can read resources"
   on public.resources for select to anon using (true);
+drop policy if exists "admin can manage resources" on public.resources;
 create policy "admin can manage resources"
   on public.resources for all to authenticated using (public.is_admin()) with check (public.is_admin());
 -- Storage bucket for downloadable files (public read, admin write)
 insert into storage.buckets (id, name, public) values ('resources', 'resources', true) on conflict (id) do nothing;
+drop policy if exists "public read resource files" on storage.objects;
 create policy "public read resource files"
   on storage.objects for select to anon using (bucket_id = 'resources');
+drop policy if exists "admin write resource files" on storage.objects;
 create policy "admin write resource files"
   on storage.objects for all to authenticated using (bucket_id = 'resources' and public.is_admin()) with check (bucket_id = 'resources' and public.is_admin());
 
@@ -164,8 +179,10 @@ create table if not exists public.ai_tools_config (
   updated_at timestamptz not null default now()
 );
 alter table public.ai_tools_config enable row level security;
+drop policy if exists "public can read ai config" on public.ai_tools_config;
 create policy "public can read ai config"
   on public.ai_tools_config for select to anon using (true);
+drop policy if exists "admin can manage ai config" on public.ai_tools_config;
 create policy "admin can manage ai config"
   on public.ai_tools_config for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
@@ -177,8 +194,10 @@ create table if not exists public.ads_settings (
   updated_at timestamptz not null default now()
 );
 alter table public.ads_settings enable row level security;
+drop policy if exists "public can read ads settings" on public.ads_settings;
 create policy "public can read ads settings"
   on public.ads_settings for select to anon using (true);
+drop policy if exists "admin can manage ads settings" on public.ads_settings;
 create policy "admin can manage ads settings"
   on public.ads_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
@@ -192,7 +211,9 @@ create table if not exists public.website_settings (
   updated_at timestamptz not null default now()
 );
 alter table public.website_settings enable row level security;
+drop policy if exists "public can read website settings" on public.website_settings;
 create policy "public can read website settings"
   on public.website_settings for select to anon using (true);
+drop policy if exists "admin can manage website settings" on public.website_settings;
 create policy "admin can manage website settings"
   on public.website_settings for all to authenticated using (public.is_admin()) with check (public.is_admin());

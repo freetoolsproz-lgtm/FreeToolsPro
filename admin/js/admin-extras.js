@@ -25,10 +25,10 @@
   }
   function dashboardExtras() {
     var c = sb(); if (!c) return;
-    c.from('tool_usage').select('tool_slug').limit(10000).then(function (res) {
+    c.from('tool_usage').select('tool').limit(10000).then(function (res) {
       if (res.error || !res.data || !res.data.length) { addCard('dash-popular', 'Most used tool', '—'); return; }
       var counts = {};
-      res.data.forEach(function (r) { counts[r.tool_slug] = (counts[r.tool_slug] || 0) + 1; });
+      res.data.forEach(function (r) { counts[r.tool] = (counts[r.tool] || 0) + 1; });
       var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
       addCard('dash-popular', 'Most used tool', top + ' (' + counts[top] + ' uses)');
     });
