@@ -438,3 +438,525 @@ function setupIpLookup(o){
 }
 try { setupDnsLookup(proTool('dns-lookup')); } catch (e) { console.error('dns setup failed:', e); }
 try { setupIpLookup(proTool('ip-lookup')); } catch (e) { console.error('ip setup failed:', e); }
+
+/* ===================== NEW TOOLS (10 professional tools) ===================== */
+function xmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function dlAnchor(href, name){ const a=document.createElement('a'); a.href=href; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+
+/* 1. PDF -> DOCX (text extraction via pdf.js + minimal OpenXML via JSZip) */
+function setupPdfToWord(o){
+  const out=o.root.querySelector('[data-pdf-to-word-out]');
+  o.root.querySelector('[data-p2w-run]').addEventListener('click', async () => {
+    const f=readFile(o,'ptwFile'); if(!f) return;
+    try{
+      if(!window.JSZip) throw new Error(t('error.generic'));
+      if(!window.pdfjsLib) throw new Error(t('error.pdfLibs'));
+      if(out) out.textContent='Reading PDF…';
+      const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+      const paras=[];
+      for(let p=1;p<=pdf.numPages;p++){
+        if(out) out.textContent='Reading page '+p+' / '+pdf.numPages+'…';
+        const page=await pdf.getPage(p);
+        const tc=await page.getTextContent();
+        let line='';
+        tc.items.forEach((it)=>{ line+=it.str; if(it.hasEOL){ paras.push(line); line=''; } });
+        if(line.trim()) paras.push(line);
+        paras.push('\f');
+      }
+      const body=paras.map((t)=> t==='\f'
+        ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+        : '<w:p><w:r><w:t xml:space="preserve">'+xmlEsc(t)+'</w:t></w:r></w:p>').join('');
+      const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>';
+      const types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+      const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+      const zip=new JSZip(); zip.file('[Content_Types].xml',types); zip.file('_rels/.rels',rels); zip.file('word/document.xml',doc);
+      const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      dlAnchor(URL.createObjectURL(blob),'converted.docx');
+      if(out) out.textContent=pdf.numPages+' page(s) → converted.docx';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); if(out) out.textContent='—'; }
+  });
+}
+
+/* 2. DOCX -> PDF (text extraction from document.xml + pdf-lib rendering) */
+function setupWordToPdf(o){
+  const out=o.root.querySelector('[data-word-to-pdf-out]');
+  o.root.querySelector('[data-w2p-run]').addEventListener('click', async () => {
+    const f=readFile(o,'wtpFile'); if(!f) return;
+    try{
+      if(!/\.docx$/i.test(f.name)) throw new Error('Only .docx files are supported (legacy .doc is not).');
+      if(!window.JSZip || !window.PDFLib) throw new Error(t('error.pdfLibs'));
+      if(out) out.textContent='Reading document…';
+      const zip=await JSZip.loadAsync(f);
+      const xmlFile=zip.file('word/document.xml');
+      if(!xmlFile) throw new Error('Not a valid DOCX file.');
+      const xml=await xmlFile.async('string');
+      const paras=[];
+      const doc=new DOMParser().parseFromString(xml,'text/xml');
+      doc.querySelectorAll('w\\:p, p').forEach((p)=>{ const txt=[...p.getElementsByTagName('*')].filter((n)=>n.localName==='t').map((n)=>n.textContent).join(''); paras.push(txt); });
+      const lines=[];
+      paras.forEach((p)=>{ let cur=''; (p||'').split(/\s+/).forEach((w)=>{ if((cur+' '+w).trim().length>88){ lines.push(cur.trim()); cur=w; } else cur+=' '+w; }); if(cur.trim()) lines.push(cur.trim()); lines.push(''); });
+      const pdfDoc=await PDFLib.PDFDocument.create();
+      const font=await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      let page=pdfDoc.addPage([595.28,841.89]); let y=790;
+      const newPage=()=>{ page=pdfDoc.addPage([595.28,841.89]); y=790; };
+      lines.forEach((ln)=>{ if(y<60) newPage(); if(ln) page.drawText(ln,{x:50,y,size:11,font,color:PDFLib.rgb(0.05,0.05,0.1)}); y-=16; });
+      const bytes=await pdfDoc.save();
+      dlAnchor(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),'converted.pdf');
+      if(out) out.textContent=pdfDoc.getPageCount()+' page(s) → converted.pdf';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+(e.message||e),'err'); if(out) out.textContent='—'; }
+  });
+}
+
+/* 3. PDF -> JPG/PNG (per-page renders, ZIP when multi-page) */
+function setupPdfToJpg(o){
+  const out=o.root.querySelector('[data-pdf-to-jpg-out]');
+  o.root.querySelector('[data-pj-run]').addEventListener('click', async () => {
+    const f=readFile(o,'pjFile'); if(!f) return;
+    try{
+      if(!window.pdfjsLib) throw new Error(t('error.pdfLibs'));
+      const fmt=o.segValue('pjFmt')||'jpg';
+      const mime=fmt==='png'?'image/png':'image/jpeg';
+      const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+      const files=[];
+      for(let p=1;p<=pdf.numPages;p++){
+        if(out) out.textContent='Rendering page '+p+' / '+pdf.numPages+'…';
+        const page=await pdf.getPage(p); const vp=page.getViewport({scale:2});
+        const c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+        await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+        const blob=await new Promise((res)=>c.toBlob(res,mime,0.92));
+        files.push({name:'page-'+p+'.'+fmt, blob});
+      }
+      if(files.length===1){ dlAnchor(URL.createObjectURL(files[0].blob), files[0].name); }
+      else if(window.JSZip){ const zip=new JSZip(); files.forEach((x)=>zip.file(x.name,x.blob)); const zb=await zip.generateAsync({type:'blob'}); dlAnchor(URL.createObjectURL(zb),'pages.zip'); }
+      else files.forEach((x)=>dlAnchor(URL.createObjectURL(x.blob),x.name));
+      if(out) out.textContent=files.length+' image(s) ready ('+fmt.toUpperCase()+')';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); if(out) out.textContent='—'; }
+  });
+}
+
+/* 4. MP4/Video -> MP3 (WebAudio decode + lamejs MP3 encode) */
+function setupMp4ToMp3(o){
+  const out=o.root.querySelector('[data-mp4-to-mp3-out]');
+  o.root.querySelector('[data-mp3-run]').addEventListener('click', async () => {
+    const f=readFile(o,'mp3File'); if(!f) return;
+    try{
+      await loadLazy('lamejs');
+      if(!window.lamejs || !window.lamejs.Mp3Encoder) throw new Error(t('error.generic')+': MP3 encoder failed to load.');
+      if(out) out.textContent='Decoding audio…';
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) throw new Error('Web Audio is not supported in this browser.');
+      const ctx=new AC();
+      const buf=await ctx.decodeAudioData(await f.arrayBuffer());
+      const ch=Math.min(2,buf.numberOfChannels), sr=buf.sampleRate, br=+o.val('mp3Br')||192;
+      const enc=new lamejs.Mp3Encoder(ch,sr,br);
+      const left=buf.getChannelData(0), right=ch>1?buf.getChannelData(1):left;
+      const parts=[]; const block=1152;
+      for(let i=0;i<left.length;i+=block){
+        const l=left.subarray(i,i+block), r=right.subarray(i,i+block);
+        const encData=ch>1?enc.encodeBuffer(l,r):enc.encodeBuffer(l);
+        if(encData.length) parts.push(new Int8Array(encData));
+        if(out && i%(block*400)===0) out.textContent='Encoding… '+Math.round(i/left.length*100)+'%';
+      }
+      const end=enc.flush(); if(end.length) parts.push(new Int8Array(end));
+      const blob=new Blob(parts,{type:'audio/mpeg'});
+      dlAnchor(URL.createObjectURL(blob), (f.name.replace(/\.[^.]+$/,'')||'audio')+'.mp3');
+      if(out) out.textContent='MP3 ready · '+Math.round(buf.duration)+'s · '+(blob.size/1048576).toFixed(2)+' MB';
+      toast(t('toast.done'),'ok');
+      ctx.close();
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); if(out) out.textContent='—'; }
+  });
+}
+
+/* 5. Currency converter (Frankfurter live rates, ECB source) */
+function setupCurrency(o){
+  const amtEl=o.opt('ccAmt'), fromEl=o.opt('ccFrom'), toEl=o.opt('ccTo');
+  const meta=o.root.querySelector('[data-cc-meta]'), outEl=o.root.querySelector('[data-currency-converter-out]');
+  let cache=null; // {base, rates, date}
+  const MAJOR=['USD','EUR','INR','GBP','AED','SAR','PKR','BDT','NPR','LKR','JPY','AUD','CAD','CHF','CNY','SGD','MYR','QAR','KWD','OMR'];
+  const fill=(list)=>{
+    [fromEl,toEl].forEach((sel)=>{ sel.innerHTML=''; list.forEach((c)=>{ const op=document.createElement('option'); op.value=c; op.textContent=c; sel.appendChild(op); }); });
+    fromEl.value='USD'; toEl.value='INR';
+  };
+  fill(MAJOR);
+  const load=async()=>{
+    if(meta) meta.textContent='Loading live rates…';
+    try{
+      const r=await fetch('https://api.frankfurter.app/currencies'); if(!r.ok) throw new Error('rates fetch failed');
+      const curr=await r.json(); const codes=Object.keys(curr).sort();
+      if(codes.length>20) fill(codes);
+    }catch(e){ /* keep MAJOR list */ }
+    try{
+      const r=await fetch('https://api.frankfurter.app/latest?from='+fromEl.value); if(!r.ok) throw new Error('rates fetch failed');
+      const j=await r.json(); cache={base:j.base, rates:j.rates, date:j.date};
+      if(meta) meta.textContent='Rates: '+j.base+' base · updated '+j.date+' (Frankfurter / ECB)';
+    }catch(e){
+      try{
+        const r=await fetch('https://open.er-api.com/v6/latest/'+fromEl.value); if(!r.ok) throw new Error('rates fetch failed');
+        const j=await r.json(); if(j.result!=='success') throw new Error('rates fetch failed');
+        cache={base:j.base_code, rates:j.rates, date:j.time_last_update_utc};
+        if(meta) meta.textContent='Rates: '+j.base_code+' base · updated '+j.time_last_update_utc+' (ExchangeRate-API)';
+      }catch(e2){ cache=null; if(meta) meta.textContent='Could not load live rates. Check your connection, then press Refresh.'; }
+    }
+    calc();
+  };
+  const calc=()=>{
+    const amt=+amtEl.value||0;
+    if(!cache||!cache.rates){ if(outEl) outEl.textContent='—'; return; }
+    // rates are relative to cache.base; convert via base if needed
+    const toRate=cache.base===fromEl.value?cache.rates[toEl.value]:(cache.rates[toEl.value]/cache.rates[fromEl.value]);
+    if(!toRate||!isFinite(toRate)){ if(outEl) outEl.textContent='—'; return; }
+    const res=amt*toRate;
+    if(outEl) outEl.textContent=res.toLocaleString(undefined,{maximumFractionDigits:2})+' '+toEl.value;
+    if(meta&&cache) meta.textContent='1 '+fromEl.value+' = '+toRate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+toEl.value+' · rates '+cache.date+' ('+cache.base+' base)';
+  };
+  [amtEl,fromEl,toEl].forEach((el)=>el.addEventListener('input',()=>{ if(cache&&cache.base!==fromEl.value){ load(); } else calc(); }));
+  fromEl.addEventListener('change',load);
+  o.root.querySelector('[data-cc-swap]').addEventListener('click',()=>{ const t=fromEl.value; fromEl.value=toEl.value; toEl.value=t; load(); });
+  o.root.querySelector('[data-cc-refresh]').addEventListener('click',load);
+  load();
+}
+
+/* 6. Scientific calculator — safe recursive-descent evaluator (no eval) */
+function sciTokenize(s){
+  const toks=[]; let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c===' '||c==='\t'){ i++; continue; }
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const num=parseFloat(s.slice(i,j)); if(isNaN(num)) throw new Error('Invalid number'); toks.push({t:'num',v:num}); i=j; continue; }
+    if(/[a-zA-Zπ]/.test(c)){ let j=i; while(j<s.length&&/[a-zA-Z]/.test(s[j])) j++; const word=s.slice(i,j).toLowerCase(); toks.push({t:'word',v:word}); i=j; continue; }
+    if('+-*/^%(),!'.includes(c)){ toks.push({t:'op',v:c}); i++; continue; }
+    if(s.startsWith('π',i)){ toks.push({t:'num',v:Math.PI}); i++; continue; }
+    throw new Error('Unexpected character: '+c);
+  }
+  toks.push({t:'end'});
+  return toks;
+}
+function sciEval(expr, deg){
+  const toks=sciTokenize(String(expr||'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.'));
+  let pos=0;
+  const peek=()=>toks[pos], next=()=>toks[pos++];
+  const FUNCS={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,log:Math.log10,ln:Math.log,sqrt:Math.sqrt};
+  const conv=(x,isInv)=>{ if(!deg) return x; return isInv? x*180/Math.PI : x*Math.PI/180; };
+  function parseExpr(){
+    let v=parseTerm();
+    while(peek().t==='op'&&(peek().v==='+'||peek().v==='-')){ const op=next().v; const r=parseTerm(); v=op==='+'?v+r:v-r; }
+    return v;
+  }
+  function parseTerm(){
+    let v=parseUnary();
+    for(;;){
+      const p=peek();
+      if(p.t==='op'&&(p.v==='*'||p.v==='/')){ next(); const r=parseUnary(); v=p.v==='*'?v*r:v/r; }
+      else if(p.t==='num'||p.t==='word'||(p.t==='op'&&p.v==='(')){ const r=parseUnary(); v=v*r; }
+      else break;
+    }
+    return v;
+  }
+  function parseUnary(){
+    if(peek().t==='op'&&peek().v==='-'){ next(); return -parseUnary(); }
+    if(peek().t==='op'&&peek().v==='+'){ next(); return parseUnary(); }
+    return parsePower();
+  }
+  function parsePower(){
+    let v=parsePostfix();
+    if(peek().t==='op'&&peek().v==='^'){ next(); const e=parseUnary(); v=Math.pow(v,e); }
+    return v;
+  }
+  function parsePostfix(){
+    let v=parsePrimary();
+    while(peek().t==='op'&&(peek().v==='!'||peek().v==='%')){ const op=next().v; if(op==='!'){ if(v<0||Math.floor(v)!==v||v>170) throw new Error('Factorial needs a non-negative integer'); let f=1; for(let k=2;k<=v;k++) f*=k; v=f; } else v=v/100; }
+    return v;
+  }
+  function parsePrimary(){
+    const tk=next();
+    if(tk.t==='num') return tk.v;
+    if(tk.t==='op'&&tk.v==='('){ const v=parseExpr(); if(!(peek().t==='op'&&peek().v===')')) throw new Error('Missing closing bracket'); next(); return v; }
+    if(tk.t==='word'){
+      if(tk.v==='pi') return Math.PI;
+      if(tk.v==='e') return Math.E;
+      const fn=FUNCS[tk.v];
+      if(!fn) throw new Error('Unknown function: '+tk.v);
+      if(!(peek().t==='op'&&peek().v==='(')) throw new Error('Expected ( after '+tk.v);
+      next();
+      const arg=parseExpr();
+      if(!(peek().t==='op'&&peek().v===')')) throw new Error('Missing closing bracket');
+      next();
+      const isInv=tk.v.startsWith('a');
+      const isTrig=['sin','cos','tan'].includes(tk.v);
+      return isInv? conv(fn(arg),true) : isTrig? fn(conv(arg,false)) : fn(arg);
+    }
+    throw new Error('Unexpected token');
+  }
+  const result=parseExpr();
+  if(peek().t!=='end') throw new Error('Unexpected trailing input');
+  if(typeof result!=='number'||isNaN(result)) throw new Error('Invalid result');
+  if(!isFinite(result)) throw new Error('Result out of range');
+  return result;
+}
+function setupSciCalc(o){
+  const disp=o.opt('sciDisp'), out=o.root.querySelector('[data-scientific-calculator-out]');
+  const keys=[['7','8','9','÷','('],['4','5','6','×',')'],['1','2','3','-','%'],['0','.','π','+','^'],['sin','cos','tan','sqrt','LN'],['asin','log','ln','e','!'],['C','⌫','=','±','ANS']];
+  let ans=0;
+  const box=o.root.querySelector('[data-sci-keys]');
+  if(box){
+    box.innerHTML='';
+    keys.flat().forEach((k)=>{
+      const b=document.createElement('button'); b.type='button'; b.className='btn sci-key'+(k==='='?' btn-primary':''); b.textContent=k; b.dataset.sci=k;
+      b.addEventListener('click',()=>sciPress(k));
+      box.appendChild(b);
+    });
+  }
+  function sciPress(k){
+    if(k==='C'){ disp.value=''; if(out) out.textContent='—'; return; }
+    if(k==='⌫'){ disp.value=disp.value.slice(0,-1); return; }
+    if(k==='ANS'){ disp.value+=String(ans); return; }
+    if(k==='±'){ disp.value+=disp.value.startsWith('-')?disp.value.slice(1):'-'+disp.value; return; }
+    if(k==='='){ run(); return; }
+    const map={'÷':'/','×':'*','LN':'ln(','sqrt':'sqrt('};
+    disp.value+= (map[k]||k);
+    disp.focus();
+  }
+  function run(){
+    const deg=o.segValue('sciMode')!=='rad';
+    try{
+      const v=sciEval(disp.value,deg);
+      ans=v;
+      const txt=Number.isInteger(v)?String(v):String(parseFloat(v.toPrecision(12)));
+      if(out) out.textContent=txt;
+      disp.value=txt;
+    }catch(e){ if(out) out.textContent='Error: '+e.message; }
+  }
+  disp.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); run(); } });
+  disp.addEventListener('input',()=>{ try{ const v=sciEval(disp.value,o.segValue('sciMode')!=='rad'); if(out) out.textContent=String(parseFloat(v.toPrecision(12))); }catch(e){} });
+}
+
+/* 7. QR scanner (camera + image upload, jsQR lazy) */
+function setupQrScan(o){
+  const vid=o.root.querySelector('[data-qr-video]'), out=o.root.querySelector('[data-qr-scanner-out]'), res=o.root.querySelector('[data-qr-result]');
+  let stream=null, raf=0, stopped=false;
+  const show=(txt)=>{
+    if(out) out.textContent=txt;
+    if(res){
+      res.textContent='';
+      if(/^https?:\/\//i.test(txt)){
+        const a=document.createElement('a'); a.href=txt; a.textContent=txt; a.rel='noopener noreferrer'; a.target='_blank'; res.appendChild(a);
+      } else {
+        res.textContent=txt;
+        if(/^(javascript:|data:|vbscript:)/i.test(txt)) res.textContent+= '  (Shown as text only — do not open suspicious links.)';
+      }
+    }
+  };
+  const stop=()=>{ stopped=true; cancelAnimationFrame(raf); if(stream){ stream.getTracks().forEach((t)=>t.stop()); stream=null; } if(vid) vid.srcObject=null; };
+  async function decodeCanvas(canvas){
+    await loadLazy('jsqr');
+    if(!window.jsQR) throw new Error('QR decoder failed to load.');
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const r=window.jsQR(img.data,img.width,img.height);
+    return r&&r.data?r.data:null;
+  }
+  o.root.querySelector('[data-qr-start]').addEventListener('click', async ()=>{
+    try{
+      await loadLazy('jsqr');
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('Camera is not available in this browser.');
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+      vid.srcObject=stream; await vid.play();
+      stopped=false;
+      const c=document.createElement('canvas');
+      const loop=async ()=>{
+        if(stopped||!stream) return;
+        if(vid.readyState>=2){
+          c.width=vid.videoWidth; c.height=vid.videoHeight;
+          c.getContext('2d').drawImage(vid,0,0);
+          try{ const txt=await decodeCanvas(c); if(txt){ show(txt); stop(); toast(t('toast.done'),'ok'); return; } }catch(e){}
+        }
+        raf=requestAnimationFrame(loop);
+      };
+      loop();
+      if(out) out.textContent='Scanning… point the camera at a QR code.';
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+(e.name==='NotAllowedError'?'Camera permission denied. Allow camera access, or upload an image instead.':e.message),'err'); }
+  });
+  o.root.querySelector('[data-qr-stop]').addEventListener('click',()=>{ stop(); if(out) out.textContent='—'; });
+  o.opt('qrFile').addEventListener('change', async ()=>{
+    const f=o.opt('qrFile').files&&o.opt('qrFile').files[0]; if(!f) return;
+    try{
+      const img=await loadImageFromFile(f);
+      const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+      c.getContext('2d').drawImage(img,0,0);
+      const txt=await decodeCanvas(c);
+      show(txt||'No QR code found in this image.');
+      if(txt) toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); }
+  });
+  o.clear=function(){ stop(); if(out) out.textContent='—'; if(res) res.textContent=''; };
+}
+
+/* 8. Website speed test (PageSpeed Insights, keyless-tolerant) */
+function setupSpeedTest(o){
+  const out=o.root.querySelector('[data-speed-test-out]');
+  const metrics=o.root.querySelector('[data-st-metrics]');
+  const setScore=(sel,v)=>{ const el=o.root.querySelector(sel); if(el) el.textContent=(v===null||v===undefined||isNaN(v))?'—':Math.round(v*100); };
+  o.root.querySelector('[data-st-run]').addEventListener('click', async ()=>{
+    let url=(o.val('stUrl')||'').trim();
+    if(!url){ toast(t('error.generic')+': Enter a website URL first.','err'); return; }
+    if(!/^https?:\/\//i.test(url)) url='https://'+url;
+    try{ new URL(url); }catch(e){ toast(t('error.generic')+': That URL does not look valid.','err'); return; }
+    const strat=o.segValue('stStrategy')||'mobile';
+    if(out) out.textContent='Running lab test (this can take 20–60 seconds)…';
+    if(metrics) metrics.textContent='Waiting for PageSpeed Insights…';
+    try{
+      const api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(url)+'&strategy='+strat+'&category=performance&category=accessibility&category=best-practices&category=seo';
+      const r=await fetch(api);
+      if(r.status===429) throw new Error('Google PageSpeed free (keyless) quota is currently exceeded. Please try again in a few minutes.');
+      if(!r.ok) throw new Error('PageSpeed request failed (HTTP '+r.status+').');
+      const j=await r.json();
+      const cats=j.lighthouseResult&&j.lighthouseResult.categories;
+      const audits=j.lighthouseResult&&j.lighthouseResult.audits;
+      if(!cats) throw new Error('No result returned for this URL.');
+      setScore('[data-st-perf]',cats.performance&&cats.performance.score);
+      setScore('[data-st-acc]',cats.accessibility&&cats.accessibility.score);
+      setScore('[data-st-bp]',cats['best-practices']&&cats['best-practices'].score);
+      setScore('[data-st-seo]',cats.seo&&cats.seo.score);
+      const line=(id,label)=>{ const a=audits&&audits[id]; return a? label+': '+(a.displayValue||'—') : null; };
+      const parts=[line('largest-contentful-paint','LCP'),line('cumulative-layout-shift','CLS'),line('first-contentful-paint','FCP'),line('total-blocking-time','TBT'),line('interactive','Time to Interactive'),line('speed-index','Speed Index')].filter(Boolean);
+      if(metrics) metrics.textContent=parts.length?parts.join(' · '):'No metric details returned.';
+      if(out) out.textContent='Done · '+new URL(url).hostname+' ('+strat+')';
+      toast(t('toast.done'),'ok');
+    }catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); if(out) out.textContent='—'; }
+  });
+}
+
+/* 9. Income tax (India FY2025-26 new regime + USA federal 2024) */
+function indiaTaxCalc(income, extraDed, salaried){
+  const std=salaried?75000:0;
+  const taxable=Math.max(0,(+income||0)-std-(+extraDed||0));
+  const slabs=[[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]];
+  let tax=0, prev=0; const rows=[];
+  for(const [limit,rate] of slabs){
+    if(taxable<=prev) break;
+    const amt=Math.min(taxable,limit)-prev;
+    tax+=amt*rate;
+    rows.push({label:'₹'+prev.toLocaleString('en-IN')+' – '+(limit===Infinity?'above':'₹'+limit.toLocaleString('en-IN')), amt:amt*rate});
+    prev=limit;
+  }
+  let rebate=0;
+  if(taxable<=1200000) rebate=Math.min(tax,60000);
+  const afterRebate=tax-rebate;
+  const cess=afterRebate*0.04;
+  return {taxable, tax:tax, rebate, cess, total:afterRebate+cess, rows};
+}
+function usTaxCalc(income, extraDed, status){
+  const std={single:14600,mfj:29200,head:21900}[status]||14600;
+  const taxable=Math.max(0,(+income||0)-std-(+extraDed||0));
+  const B={single:[[11600,.10],[47150,.12],[100525,.22],[191950,.24],[243725,.32],[609350,.35],[Infinity,.37]],
+           mfj:[[23200,.10],[94300,.12],[201050,.22],[383900,.24],[487450,.32],[731200,.35],[Infinity,.37]],
+           head:[[16550,.10],[63100,.12],[100500,.22],[191950,.24],[243700,.32],[609350,.35],[Infinity,.37]]}[status];
+  let tax=0,prev=0; const rows=[];
+  for(const [limit,rate] of B){
+    if(taxable<=prev) break;
+    const amt=Math.min(taxable,limit)-prev;
+    tax+=amt*rate;
+    rows.push({label:'$'+prev.toLocaleString('en-US')+' – '+(limit===Infinity?'above':'$'+limit.toLocaleString('en-US')), amt:amt*rate});
+    prev=limit;
+  }
+  return {taxable, tax, total:tax, rows};
+}
+function setupIncomeTax(o){
+  const out=o.root.querySelector('[data-income-tax-out]'), brk=o.root.querySelector('[data-tax-break]');
+  const grpIn=o.root.querySelector('[data-tax-india]'), grpUs=o.root.querySelector('[data-tax-us]');
+  const fmtIN=(n)=>'₹'+Math.round(n).toLocaleString('en-IN');
+  const fmtUS=(n)=>'$'+Math.round(n).toLocaleString('en-US');
+  const calc=()=>{
+    const country=o.segValue('taxCountry')||'india';
+    if(country==='us'){ if(grpIn) grpIn.hidden=true; if(grpUs) grpUs.hidden=false; }
+    else { if(grpIn) grpIn.hidden=false; if(grpUs) grpUs.hidden=true; }
+    let r, fmt, cur;
+    if(country==='us'){
+      r=usTaxCalc(o.val('taxInUs'), o.val('taxDedUs'), o.segValue('taxStatus')||'single'); fmt=fmtUS; cur='$';
+      if(out) out.textContent=fmt(r.total)+'  (effective '+(r.taxable>0?(r.total/r.taxable*100).toFixed(1):'0')+'% of taxable)';
+    } else {
+      r=indiaTaxCalc(o.val('taxInIn'), o.val('taxDedIn'), !!o.val('taxSalaried')); fmt=fmtIN; cur='₹';
+      if(out) out.textContent=fmt(r.total)+'  (incl. 4% cess'+(r.rebate?' after 87A rebate':'')+')';
+    }
+    if(brk){
+      let html='Taxable income: '+fmt(r.taxable)+'<br>';
+      r.rows.forEach((row)=>{ if(row.amt>0) html+=esc(row.label)+': '+esc(fmt(row.amt))+'<br>'; });
+      if(country!=='us') html+='87A rebate: −'+esc(fmt(r.rebate))+'<br>Health & education cess (4%): '+esc(fmt(r.cess));
+      brk.innerHTML=html;
+    }
+  };
+  o.root.querySelectorAll('input').forEach((el)=>el.addEventListener('input',calc));
+  o.root.querySelectorAll('[data-seg="taxStatus"] .seg-btn, [data-seg="taxCountry"] .seg-btn').forEach((b)=>b.addEventListener('click',()=>setTimeout(calc,0)));
+  calc();
+}
+
+/* 10. Advanced photo editor (canvas adjust/crop/rotate/flip/text/export) */
+function setupPhotoEditor(o){
+  const canvas=o.root.querySelector('[data-pe-canvas]'), out=o.root.querySelector('[data-photo-editor-out]');
+  let img=null, rot=0, flipH=1, flipV=1;
+  const FILTERS={none:'',vivid:'saturate(1.4) contrast(1.1)',mono:'grayscale(1)',sepia:'sepia(0.7)',cool:'hue-rotate(15deg) saturate(1.1)',warm:'sepia(0.35) saturate(1.2) hue-rotate(-10deg)'};
+  function draw(){
+    if(!img||!canvas) return;
+    const ratio=o.segValue('peCrop')||'free';
+    let sw=img.naturalWidth, sh=img.naturalHeight, sx=0, sy=0;
+    if(ratio!=='free'){
+      const parts=ratio.split(':').map(Number); const tr=parts[0]/parts[1], sr=sw/sh;
+      if(sr>tr){ const nw=Math.floor(sh*tr); sx=Math.floor((sw-nw)/2); sw=nw; } else { const nh=Math.floor(sw/tr); sy=Math.floor((sh-nh)/2); sh=nh; }
+    }
+    const swapped=(rot%180!==0);
+    let dw=sw, dh=sh;
+    const targetW=+o.val('peWidth')||0;
+    if(targetW>0){ const sc=targetW/(swapped?sh:sw); dw=Math.round((swapped?sh:sw)*sc); dh=Math.round((swapped?sw:sh)*sc); }
+    canvas.width=dw; canvas.height=dh;
+    const ctx=canvas.getContext('2d');
+    const b=+o.val('peBright')||0, c=+o.val('peContrast')||0, s=+o.val('peSaturation')||0, bl=+o.val('peBlur')||0;
+    const preset=FILTERS[o.segValue('peFilter')||'none']||'';
+    ctx.filter='brightness('+(1+b/100)+') contrast('+(1+c/100)+') saturate('+(1+s/100)+')'+(bl?' blur('+bl+'px)':'')+(preset?' '+preset:'');
+    ctx.save();
+    ctx.translate(dw/2,dh/2); ctx.rotate(rot*Math.PI/180); ctx.scale(flipH,flipV);
+    ctx.drawImage(img,sx,sy,sw,sh, swapped?-dh/2:-dw/2, swapped?-dw/2:-dh/2, swapped?dh:dw, swapped?dw:dh);
+    ctx.restore();
+    ctx.filter='none';
+    const txt=(o.val('peText')||'').trim();
+    if(txt){
+      const size=+o.val('peTextSize')||48;
+      ctx.font='700 '+size+'px Inter, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const pos=o.segValue('peTextPos')||'bottom';
+      const y=pos==='top'?size*1.2:pos==='center'?dh/2:dh-size*1.2;
+      ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=size/6;
+      ctx.fillStyle='#ffffff'; ctx.fillText(txt,dw/2,y);
+      ctx.shadowBlur=0;
+    }
+    ['bright','contrast','sat','blur'].forEach((k)=>{ const el=o.root.querySelector('[data-pe-val="'+k+'"]'); if(el) el.textContent=o.val('pe'+k.charAt(0).toUpperCase()+k.slice(1))||'0'; });
+    if(out) out.textContent=dw+'×'+dh+' px';
+  }
+  o.opt('peFile').addEventListener('change', async ()=>{
+    const f=o.opt('peFile').files&&o.opt('peFile').files[0]; if(!f) return;
+    try{ img=await loadImageFromFile(f); draw(); toast(t('toast.done'),'ok'); }
+    catch(e){ console.error(e); toast(t('error.generic')+': '+e.message,'err'); }
+  });
+  o.root.querySelectorAll('input[type=range], input[type=text], input[type=number]').forEach((el)=>el.addEventListener('input',draw));
+  o.root.querySelectorAll('.seg-btn').forEach((b)=>b.addEventListener('click',()=>setTimeout(draw,0)));
+  o.root.querySelector('[data-pe-rot]').addEventListener('click',()=>{ rot=(rot+90)%360; draw(); });
+  o.root.querySelector('[data-pe-fliph]').addEventListener('click',()=>{ flipH*=-1; draw(); });
+  o.root.querySelector('[data-pe-flipv]').addEventListener('click',()=>{ flipV*=-1; draw(); });
+  o.root.querySelector('[data-pe-reset]').addEventListener('click',()=>{ rot=0; flipH=1; flipV=1; ['peBright','peContrast','peSaturation'].forEach((n)=>{ o.opt(n).value=0; }); o.opt('peBlur').value=0; o.opt('peText').value=''; o.opt('peWidth').value=0; draw(); });
+  o.root.querySelector('[data-pe-dl]').addEventListener('click',()=>{
+    if(!img){ toast(t('error.noFiles'),'err'); return; }
+    const fmt=o.segValue('peFmt')||'png';
+    canvas.toBlob((blob)=>{ if(blob) dlAnchor(URL.createObjectURL(blob),'edited.'+fmt); }, fmt==='png'?'image/png':'image/jpeg', 0.92);
+  });
+}
+/* registrations for the 10 new tools */
+try { setupPdfToWord(proTool('pdf-to-word')); } catch (e) { console.error('setup pdf-to-word failed:', e); }
+try { setupWordToPdf(proTool('word-to-pdf')); } catch (e) { console.error('setup word-to-pdf failed:', e); }
+try { setupPdfToJpg(proTool('pdf-to-jpg')); } catch (e) { console.error('setup pdf-to-jpg failed:', e); }
+try { setupMp4ToMp3(proTool('mp4-to-mp3')); } catch (e) { console.error('setup mp4-to-mp3 failed:', e); }
+try { setupCurrency(proTool('currency-converter')); } catch (e) { console.error('setup currency-converter failed:', e); }
+try { setupSciCalc(proTool('scientific-calculator')); } catch (e) { console.error('setup scientific-calculator failed:', e); }
+try { setupQrScan(proTool('qr-scanner')); } catch (e) { console.error('setup qr-scanner failed:', e); }
+try { setupSpeedTest(proTool('speed-test')); } catch (e) { console.error('setup speed-test failed:', e); }
+try { setupIncomeTax(proTool('income-tax')); } catch (e) { console.error('setup income-tax failed:', e); }
+try { setupPhotoEditor(proTool('photo-editor')); } catch (e) { console.error('setup photo-editor failed:', e); }

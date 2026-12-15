@@ -258,8 +258,10 @@ function buildPage(t) {
 }
 
 /* ---------------------------- write everything -------------------------- */
+const ONLY_SLUG = process.argv[2] || ''; // optional: node build-seo-pages.js <slug> regenerates one page only
 let pages = 0;
 for (const t of TOOLS) {
+  if (ONLY_SLUG && t.slug !== ONLY_SLUG) continue;
   const dir = path.join(ROOT, 'tools', t.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), buildPage(t), 'utf8');
@@ -282,10 +284,10 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => '  <url><loc>' + u.loc + '</loc><lastmod>' + today + '</lastmod><changefreq>' + u.freq + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n') +
   '\n</urlset>\n';
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+if (!ONLY_SLUG) fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
 const robots = 'User-agent: *\nAllow: /\n\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nUser-agent: Mediapartners-Google\nAllow: /\nDisallow: /admin/\nDisallow: /README.md\nDisallow: /ADMIN_SETUP.md\nDisallow: /build-seo-pages.js\nDisallow: /supabase/\n\nSitemap: ' + BASE_URL + '/sitemap.xml\n';
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
+if (!ONLY_SLUG) fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf8');
 
 console.log('Tool pages created:', pages);
 console.log('Sitemap URLs:', urls.length);

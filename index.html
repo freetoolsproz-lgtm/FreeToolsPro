@@ -75,7 +75,7 @@
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
   <script src="analytics.js?v=20261213u" defer></script>
-  <script src="app.js?v=20261214i" defer></script>
+  <script src="app.js?v=20261214j" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
   <script src="tools-extra.js?v=20261213u" defer></script>
   <script src="tools-daily.js?v=20261213u" defer></script>
@@ -84,7 +84,7 @@
   <script src="tools-wasm.js?v=20261213u" defer></script>
   <script src="tools-new.js?v=20261213u" defer></script>
   <script src="tools-form.js?v=20261214b9" defer></script>
-  <script src="tools-45.js?v=20261214b13" defer></script>
+  <script src="tools-45.js?v=20261214b14" defer></script>
   <script src="ui-premium.js?v=20261213u" defer></script>
   <!-- ===================== Google AdSense =====================
        Paste your AdSense verification snippet below and replace
@@ -467,6 +467,16 @@
         <button class="tab-btn" data-route="reading-time-calculator" data-category="text" data-search="reading time calculator"><i data-lucide="book-open" class="tab-ico"></i><span data-i18n="nav.reading-time-calculator">Reading Time Calculator</span></button>
         <button class="tab-btn" data-route="word-frequency-counter" data-category="text" data-search="word frequency counter"><i data-lucide="bar-chart" class="tab-ico"></i><span data-i18n="nav.word-frequency-counter">Word Frequency Counter</span></button>
         <button class="tab-btn" data-route="time-zone-meeting-planner" data-category="daily" data-search="time zone meeting planner"><i data-lucide="globe-2" class="tab-ico"></i><span data-i18n="nav.time-zone-meeting-planner">Time Zone Meeting Planner</span></button>
+        <button class="tab-btn" data-route="pdf-to-word" data-category="pdf" data-search="pdf to word docx converter editable"><i data-lucide="file-text" class="tab-ico"></i><span data-i18n="nav.pdf-to-word">PDF to Word</span></button>
+        <button class="tab-btn" data-route="word-to-pdf" data-category="pdf" data-search="word docx to pdf converter"><i data-lucide="file-type" class="tab-ico"></i><span data-i18n="nav.word-to-pdf">Word to PDF</span></button>
+        <button class="tab-btn" data-route="pdf-to-jpg" data-category="pdf" data-search="pdf to jpg png pages images converter"><i data-lucide="image" class="tab-ico"></i><span data-i18n="nav.pdf-to-jpg">PDF to JPG</span></button>
+        <button class="tab-btn" data-route="mp4-to-mp3" data-category="media" data-search="mp4 video to mp3 audio extract converter"><i data-lucide="music" class="tab-ico"></i><span data-i18n="nav.mp4-to-mp3">MP4 to MP3</span></button>
+        <button class="tab-btn" data-route="currency-converter" data-category="finance" data-search="currency exchange rates converter usd inr"><i data-lucide="coins" class="tab-ico"></i><span data-i18n="nav.currency-converter">Currency</span></button>
+        <button class="tab-btn" data-route="scientific-calculator" data-category="daily" data-search="scientific calculator trig log"><i data-lucide="calculator" class="tab-ico"></i><span data-i18n="nav.scientific-calculator">Sci Calculator</span></button>
+        <button class="tab-btn" data-route="qr-scanner" data-category="docs" data-search="qr code scanner camera scan"><i data-lucide="scan-line" class="tab-ico"></i><span data-i18n="nav.qr-scanner">QR Scanner</span></button>
+        <button class="tab-btn" data-route="speed-test" data-category="dev" data-search="website speed test pagespeed cwvs"><i data-lucide="gauge" class="tab-ico"></i><span data-i18n="nav.speed-test">Speed Test</span></button>
+        <button class="tab-btn" data-route="income-tax" data-category="finance" data-search="income tax calculator india usa slabs"><i data-lucide="landmark" class="tab-ico"></i><span data-i18n="nav.income-tax">Income Tax</span></button>
+        <button class="tab-btn" data-route="photo-editor" data-category="image" data-search="photo editor crop filters adjust"><i data-lucide="sliders-horizontal" class="tab-ico"></i><span data-i18n="nav.photo-editor">Photo Editor</span></button>
         </div>
     </nav>
 
@@ -2931,6 +2941,125 @@ line two</textarea></label>
         <label class="field"><span class="field-label">Duration (minutes)</span><input type="number" class="input" data-opt="tzDur" value="30" dir="ltr"/></label>
         </div>
         <div class="result-big"><span data-i18n="time-zone-meeting-planner.out">Meeting times</span><strong data-time-zone-meeting-planner-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-pdf-to-word" data-tool="pdf-to-word" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file-text" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="pdf-to-word.title">PDF to Word Converter</h2><p class="panel-desc" data-i18n="pdf-to-word.desc">Convert a PDF into an editable DOCX document, entirely in your browser.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">PDF file</span><input type="file" class="input" data-opt="ptwFile" accept=".pdf" /></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-p2w-run>Convert to DOCX</button></div>
+        <div class="result-big"><span data-i18n="pdf-to-word.out">DOCX download</span><strong data-pdf-to-word-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-word-to-pdf" data-tool="word-to-pdf" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="file-type" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="word-to-pdf.title">Word to PDF Converter</h2><p class="panel-desc" data-i18n="word-to-pdf.desc">Convert DOCX and DOC documents into PDF files with text preserved.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Word file (.docx)</span><input type="file" class="input" data-opt="wtpFile" accept=".docx,.doc" /></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-w2p-run>Convert to PDF</button></div>
+        <div class="result-big"><span data-i18n="word-to-pdf.out">PDF download</span><strong data-word-to-pdf-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-pdf-to-jpg" data-tool="pdf-to-jpg" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="image" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="pdf-to-jpg.title">PDF to JPG / PNG Converter</h2><p class="panel-desc" data-i18n="pdf-to-jpg.desc">Render every PDF page as a high-quality JPG or PNG image.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">PDF file</span><input type="file" class="input" data-opt="pjFile" accept=".pdf" /></label>
+            <div class="field"><span class="field-label">Image format</span><div class="segmented" data-seg="pjFmt"><button type="button" class="seg-btn active" data-value="jpg">JPG</button><button type="button" class="seg-btn" data-value="png">PNG</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-pj-run data-i18n="pdf-to-jpg.run">Convert pages</button></div>
+        <div class="result-big"><span data-i18n="pdf-to-jpg.out">Images download</span><strong data-pdf-to-jpg-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-mp4-to-mp3" data-tool="mp4-to-mp3" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="music" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="mp4-to-mp3.title">MP4 to MP3 Converter</h2><p class="panel-desc" data-i18n="mp4-to-mp3.desc">Extract the audio track from a video and download a genuine MP3 file.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Video file</span><input type="file" class="input" data-opt="mp3File" accept="video/*,audio/*" /></label>
+            <label class="field"><span class="field-label">MP3 bitrate</span><select class="select" data-opt="mp3Br"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-mp3-run>Extract MP3</button></div>
+        <div class="result-big"><span data-i18n="mp4-to-mp3.out">MP3 download</span><strong data-mp4-to-mp3-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-currency-converter" data-tool="currency-converter" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="coins" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="currency-converter.title">Currency Converter</h2><p class="panel-desc" data-i18n="currency-converter.desc">Live exchange rates for 160+ world currencies, updated daily.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Amount</span><input type="number" class="input" data-opt="ccAmt" value="100" min="0" step="any" dir="ltr" /></label>
+            <label class="field"><span class="field-label">From</span><select class="select" data-opt="ccFrom"></select></label>
+            <label class="field"><span class="field-label">To</span><select class="select" data-opt="ccTo"></select></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn" data-cc-swap>Swap currencies</button><button type="button" class="btn" data-cc-refresh>Refresh rates</button></div>
+        <div class="result-big"><span data-i18n="currency-converter.out">Converted amount</span><strong data-currency-converter-out>—</strong></div>
+        <p class="field-hint" data-cc-meta>Rates: Frankfurter (ECB). Press Refresh to load live rates.</p>
+      </section>
+      <section class="tool-panel" id="panel-scientific-calculator" data-tool="scientific-calculator" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="calculator" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="scientific-calculator.title">Scientific Calculator</h2><p class="panel-desc" data-i18n="scientific-calculator.desc">Trigonometry, logarithms, powers, roots, percentages and brackets — with keyboard support.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Expression</span><input type="text" class="input" data-opt="sciDisp" placeholder="e.g. sin(30) + sqrt(144)" dir="ltr" /></label>
+            <div class="field"><span class="field-label">Angle unit</span><div class="segmented" data-seg="sciMode"><button type="button" class="seg-btn active" data-value="deg">Degrees</button><button type="button" class="seg-btn" data-value="rad">Radians</button></div></div>
+        </div>
+        <div class="sci-keys" data-sci-keys></div>
+        <div class="result-big"><span data-i18n="scientific-calculator.out">Result</span><strong data-scientific-calculator-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-qr-scanner" data-tool="qr-scanner" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="scan-line" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="qr-scanner.title">QR Code Scanner</h2><p class="panel-desc" data-i18n="qr-scanner.desc">Scan QR codes with your camera or an uploaded image. Decoded content is shown safely as text first.</p></div></div>
+        <div class="options">
+            <video data-qr-video playsinline muted style="width:100%;max-height:320px;border-radius:12px;background:#000"></video>
+            <label class="field"><span class="field-label">Or upload an image</span><input type="file" class="input" data-opt="qrFile" accept="image/*" /></label>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-qr-start>Start camera</button><button type="button" class="btn" data-qr-stop>Stop</button></div>
+        <div class="result-big"><span data-i18n="qr-scanner.out">Decoded content</span><strong data-qr-scanner-out>—</strong></div>
+        <div data-qr-result class="field-hint"></div>
+      </section>
+      <section class="tool-panel" id="panel-speed-test" data-tool="speed-test" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="gauge" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="speed-test.title">Website Speed Test</h2><p class="panel-desc" data-i18n="speed-test.desc">Measure loading speed and lab Core Web Vitals with Google PageSpeed Insights data.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Website URL</span><input type="text" class="input" data-opt="stUrl" placeholder="example.com" dir="ltr" /></label>
+            <div class="field"><span class="field-label">Device</span><div class="segmented" data-seg="stStrategy"><button type="button" class="seg-btn active" data-value="mobile">Mobile</button><button type="button" class="seg-btn" data-value="desktop">Desktop</button></div></div>
+        </div>
+        <div class="panel-actions"><button type="button" class="btn btn-primary" data-st-run>Run speed test</button></div>
+        <div class="stat-grid">
+          <div class="stat-box"><span>Performance</span><strong data-st-perf>—</strong></div>
+          <div class="stat-box"><span>Accessibility</span><strong data-st-acc>—</strong></div>
+          <div class="stat-box"><span>Best Practices</span><strong data-st-bp>—</strong></div>
+          <div class="stat-box"><span>SEO</span><strong data-st-seo>—</strong></div>
+        </div>
+        <div data-st-metrics class="field-hint">Enter a website address and run the test. Scores come from Google PageSpeed Insights lab data.</div>
+        <div class="result-big"><span data-i18n="speed-test.out">Status</span><strong data-speed-test-out>—</strong></div>
+      </section>
+      <section class="tool-panel" id="panel-income-tax" data-tool="income-tax" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="landmark" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="income-tax.title">Income Tax Calculator</h2><p class="panel-desc" data-i18n="income-tax.desc">Estimate income tax with current official slabs for India and the USA.</p></div></div>
+        <div class="options">
+            <div class="field"><span class="field-label">Country</span><div class="segmented" data-seg="taxCountry"><button type="button" class="seg-btn active" data-value="india">India</button><button type="button" class="seg-btn" data-value="us">USA</button></div></div>
+          <div class="tax-india" data-tax-india>
+            <label class="field"><span class="field-label">Annual income (₹)</span><input type="number" class="input" data-opt="taxInIn" value="1500000" min="0" dir="ltr" /></label>
+            <label class="field"><span class="field-label">Extra deductions beyond standard deduction (₹)</span><input type="number" class="input" data-opt="taxDedIn" value="0" min="0" dir="ltr" /></label>
+            <label class="field"><span class="field-label"><input type="checkbox" data-opt="taxSalaried" checked /> Salaried (standard deduction ₹75,000)</span></label>
+          </div>
+          <div class="tax-us" data-tax-us hidden>
+            <label class="field"><span class="field-label">Annual income ($)</span><input type="number" class="input" data-opt="taxInUs" value="85000" min="0" dir="ltr" /></label>
+            <label class="field"><span class="field-label">Extra deductions ($)</span><input type="number" class="input" data-opt="taxDedUs" value="0" min="0" dir="ltr" /></label>
+            <div class="field"><span class="field-label">Filing status</span><div class="segmented" data-seg="taxStatus"><button type="button" class="seg-btn active" data-value="single">Single</button><button type="button" class="seg-btn" data-value="mfj">Married filing jointly</button><button type="button" class="seg-btn" data-value="head">Head of household</button></div></div>
+          </div>
+        </div>
+        <div class="result-big"><span data-i18n="income-tax.out">Estimated tax</span><strong data-income-tax-out>—</strong></div>
+        <div data-tax-break class="field-hint"></div>
+        <p class="field-hint">Estimate only — India: New Regime FY 2025-26 slabs with standard deduction and 87A rebate. USA: Federal 2024 brackets with standard deduction. Not tax advice.</p>
+      </section>
+      <section class="tool-panel" id="panel-photo-editor" data-tool="photo-editor" hidden>
+        <div class="panel-head"><div class="panel-icon"><i data-lucide="sliders-horizontal" class="h-5 w-5"></i></div><div><h2 class="panel-title" data-i18n="photo-editor.title">Advanced Photo Editor</h2><p class="panel-desc" data-i18n="photo-editor.desc">Crop, rotate, flip, adjust brightness, contrast, saturation and add text — export in high quality.</p></div></div>
+        <div class="options">
+            <label class="field"><span class="field-label">Image file</span><input type="file" class="input" data-opt="peFile" accept="image/*" /></label>
+            <canvas data-pe-canvas style="width:100%;border-radius:12px;background:var(--surface-2)"></canvas>
+{seg('Crop ratio','peCrop',[('free','Free'),('1:1','1:1'),('4:3','4:3'),('16:9','16:9')])}
+{seg('Filter preset','peFilter',[('none','None'),('vivid','Vivid'),('mono','Mono'),('sepia','Sepia'),('cool','Cool'),('warm','Warm')])}
+            <label class="field"><span class="field-label">Brightness <span data-pe-val="bright">0</span></label><input type="range" class="input" data-opt="peBright" min="-100" max="100" value="0" /></label>
+            <label class="field"><span class="field-label">Contrast <span data-pe-val="contrast">0</span></label><input type="range" class="input" data-opt="peContrast" min="-100" max="100" value="0" /></label>
+            <label class="field"><span class="field-label">Saturation <span data-pe-val="sat">0</span></label><input type="range" class="input" data-opt="peSaturation" min="-100" max="100" value="0" /></label>
+            <label class="field"><span class="field-label">Blur <span data-pe-val="blur">0</span></label><input type="range" class="input" data-opt="peBlur" min="0" max="20" value="0" /></label>
+            <label class="field"><span class="field-label">Overlay text</span><input type="text" class="input" data-opt="peText" placeholder="Your text" /></label>
+            <label class="field"><span class="field-label">Text size (px)</span><input type="number" class="input" data-opt="peTextSize" value="48" min="8" dir="ltr" /></label>
+{seg('Text position','peTextPos',[('bottom','Bottom'),('center','Center'),('top','Top')])}
+            <label class="field"><span class="field-label">Export width (px, 0 = original)</span><input type="number" class="input" data-opt="peWidth" value="0" min="0" dir="ltr" /></label>
+{seg('Format','peFmt',[('png','PNG'),('jpeg','JPG')])}
+        </div>
+        <div class="panel-actions"><button type="button" class="btn" data-pe-rot>Rotate 90°</button><button type="button" class="btn" data-pe-fliph>Flip horizontal</button><button type="button" class="btn" data-pe-flipv>Flip vertical</button><button type="button" class="btn" data-pe-reset>Reset</button><button type="button" class="btn btn-primary" data-pe-dl>Download image</button></div>
+        <div class="result-big"><span data-i18n="photo-editor.out">Status</span><strong data-photo-editor-out>—</strong></div>
       </section>
       </div>
 

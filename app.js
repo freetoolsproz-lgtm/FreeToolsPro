@@ -242,6 +242,11 @@ const I18N = {
   },
 };
 
+/* New tools (Phase: PDF/Word, MP3, Currency, SciCalc, QR, Speed, Tax, Photo Editor) */
+Object.assign(I18N.en, { 'nav.pdf-to-word': 'PDF to Word', 'pdf-to-word.title': 'PDF to Word', 'nav.word-to-pdf': 'Word to PDF', 'word-to-pdf.title': 'Word to PDF', 'nav.pdf-to-jpg': 'PDF to JPG', 'pdf-to-jpg.title': 'PDF to JPG', 'nav.mp4-to-mp3': 'MP4 to MP3', 'mp4-to-mp3.title': 'MP4 to MP3', 'nav.currency-converter': 'Currency', 'currency-converter.title': 'Currency', 'nav.scientific-calculator': 'Sci Calculator', 'scientific-calculator.title': 'Sci Calculator', 'nav.qr-scanner': 'QR Scanner', 'qr-scanner.title': 'QR Scanner', 'nav.speed-test': 'Speed Test', 'speed-test.title': 'Speed Test', 'nav.income-tax': 'Income Tax', 'income-tax.title': 'Income Tax', 'nav.photo-editor': 'Photo Editor', 'photo-editor.title': 'Photo Editor', 'pdf-to-word.desc': 'Convert PDF pages into an editable DOCX document right in your browser.', 'pdf-to-word.out': 'DOCX download', 'word-to-pdf.desc': 'Convert DOCX and DOC documents into PDF files with text preserved.', 'word-to-pdf.out': 'PDF download', 'pdf-to-jpg.desc': 'Render every PDF page as a high-quality JPG or PNG image.', 'pdf-to-jpg.out': 'Images download', 'mp4-to-mp3.desc': 'Extract the audio track from a video and download a genuine MP3 file.', 'mp4-to-mp3.out': 'MP3 download', 'currency-converter.desc': 'Live exchange rates for 160+ world currencies, updated daily.', 'currency-converter.out': 'Converted amount', 'scientific-calculator.desc': 'Trigonometry, logarithms, powers, roots, percentages and brackets.', 'scientific-calculator.out': 'Result', 'qr-scanner.desc': 'Scan QR codes with your camera or an uploaded image, safely as text.', 'qr-scanner.out': 'Decoded content', 'speed-test.desc': 'Measure loading speed and lab Core Web Vitals with PageSpeed data.', 'speed-test.out': 'Status', 'income-tax.desc': 'Estimate income tax with current official slabs for India and the USA.', 'income-tax.out': 'Estimated tax', 'photo-editor.desc': 'Crop, rotate, flip, adjust brightness and contrast, add text, export.', 'photo-editor.out': 'Status' });
+Object.assign(I18N.hi, { 'nav.pdf-to-word': 'PDF to Word', 'pdf-to-word.title': 'پی ڈی ایف سے ورڈ', 'pdf-to-word.desc': 'PDF کو قابلِ تدوین DOCX دستاویز میں تبدیل کریں — مکمل براؤزر میں۔', 'pdf-to-word.out': 'DOCX ڈاؤن لوڈ', 'nav.word-to-pdf': 'Word to PDF', 'word-to-pdf.title': 'ورڈ سے پی ڈی ایف', 'word-to-pdf.desc': 'DOCX اور DOC دستاویزات کو PDF میں تبدیل کریں، متن برقرار رکھتے ہوئے۔', 'word-to-pdf.out': 'PDF ڈاؤن لوڈ', 'nav.pdf-to-jpg': 'PDF to JPG', 'pdf-to-jpg.title': 'پی ڈی ایف سے تصویریں', 'pdf-to-jpg.desc': 'PDF کے ہر صفحے کو اعلیٰ کوالٹی JPG یا PNG تصویر میں بدلیں۔', 'pdf-to-jpg.out': 'تصاویر ڈاؤن لوڈ', 'nav.mp4-to-mp3': 'MP4 to MP3', 'mp4-to-mp3.title': 'ایم پی 4 سے ایم پی 3', 'mp4-to-mp3.desc': 'ویڈیو سے آڈیو نکال کر حقیقی MP3 فائل ڈاؤن لوڈ کریں۔', 'mp4-to-mp3.out': 'MP3 ڈاؤن لوڈ', 'nav.currency-converter': 'Currency', 'currency-converter.title': 'کرنسی کنورٹر', 'currency-converter.desc': '160 سے زیادہ عالمی کرنسیوں کے لائیو ریٹس۔', 'currency-converter.out': 'بدلی ہوئی رقم', 'nav.scientific-calculator': 'Sci Calculator', 'scientific-calculator.title': 'سائنسی کیلکولیٹر', 'scientific-calculator.desc': 'ٹرائگ، لاگ، طاقت، جذر، فیصد اور بریکٹس — کی بورڈ سپورٹ کے ساتھ۔', 'scientific-calculator.out': 'نتیجہ', 'nav.qr-scanner': 'QR Scanner', 'qr-scanner.title': 'کیو آر سکینر', 'qr-scanner.desc': 'کیمرے یا تصویر سے QR کوڈ سکین کریں — نتیجہ محفوظ متن کی صورت میں دکھاتا ہے۔', 'qr-scanner.out': 'ڈی کوڈ شدہ مواد', 'nav.speed-test': 'Speed Test', 'speed-test.title': 'سپیڈ ٹیسٹ', 'speed-test.desc': 'Google PageSpeed کے لیب ڈیٹا سے لوڈنگ سپیڈ اور Core Web Vitals ناپیں۔', 'speed-test.out': 'حالت', 'nav.income-tax': 'Income Tax', 'income-tax.title': 'انکم ٹیکس', 'income-tax.desc': 'انڈیا اور امریکہ کے موجودہ سرکاری سلیبز سے انکم ٹیکس کا اندازہ لگائیں۔', 'income-tax.out': 'اندازاً ٹیکس', 'nav.photo-editor': 'Photo Editor', 'photo-editor.title': 'فوٹو ایڈیٹر', 'photo-editor.desc': 'کراپ، گھمانا، فلپ، برائٹنس، کنٹراسٹ، فلٹرز اور متن — اعلیٰ کوالٹی ایکسپورٹ۔', 'photo-editor.out': 'حالت' });
+Object.assign(I18N.ur, { 'nav.pdf-to-word': 'PDF to Word', 'pdf-to-word.title': 'پی ڈی ایف سے ورڈ', 'pdf-to-word.desc': 'PDF کو قابلِ تدوین DOCX دستاویز میں تبدیل کریں — مکمل براؤزر میں۔', 'pdf-to-word.out': 'DOCX ڈاؤن لوڈ', 'nav.word-to-pdf': 'Word to PDF', 'word-to-pdf.title': 'ورڈ سے پی ڈی ایف', 'word-to-pdf.desc': 'DOCX اور DOC دستاویزات کو PDF میں تبدیل کریں، متن برقرار رکھتے ہوئے۔', 'word-to-pdf.out': 'PDF ڈاؤن لوڈ', 'nav.pdf-to-jpg': 'PDF to JPG', 'pdf-to-jpg.title': 'پی ڈی ایف سے تصویریں', 'pdf-to-jpg.desc': 'PDF کے ہر صفحے کو اعلیٰ کوالٹی JPG یا PNG تصویر میں بدلیں۔', 'pdf-to-jpg.out': 'تصاویر ڈاؤن لوڈ', 'nav.mp4-to-mp3': 'MP4 to MP3', 'mp4-to-mp3.title': 'ایم پی 4 سے ایم پی 3', 'mp4-to-mp3.desc': 'ویڈیو سے آڈیو نکال کر حقیقی MP3 فائل ڈاؤن لوڈ کریں۔', 'mp4-to-mp3.out': 'MP3 ڈاؤن لوڈ', 'nav.currency-converter': 'Currency', 'currency-converter.title': 'کرنسی کنورٹر', 'currency-converter.desc': '160 سے زیادہ عالمی کرنسیوں کے لائیو ریٹس۔', 'currency-converter.out': 'بدلی ہوئی رقم', 'nav.scientific-calculator': 'Sci Calculator', 'scientific-calculator.title': 'سائنسی کیلکولیٹر', 'scientific-calculator.desc': 'ٹرائگ، لاگ، طاقت، جذر، فیصد اور بریکٹس — کی بورڈ سپورٹ کے ساتھ۔', 'scientific-calculator.out': 'نتیجہ', 'nav.qr-scanner': 'QR Scanner', 'qr-scanner.title': 'کیو آر سکینر', 'qr-scanner.desc': 'کیمرے یا تصویر سے QR کوڈ سکین کریں — نتیجہ محفوظ متن کی صورت میں دکھاتا ہے۔', 'qr-scanner.out': 'ڈی کوڈ شدہ مواد', 'nav.speed-test': 'Speed Test', 'speed-test.title': 'سپیڈ ٹیسٹ', 'speed-test.desc': 'Google PageSpeed کے لیب ڈیٹا سے لوڈنگ سپیڈ اور Core Web Vitals ناپیں۔', 'speed-test.out': 'حالت', 'nav.income-tax': 'Income Tax', 'income-tax.title': 'انکم ٹیکس', 'income-tax.desc': 'انڈیا اور امریکہ کے موجودہ سرکاری سلیبز سے انکم ٹیکس کا اندازہ لگائیں۔', 'income-tax.out': 'اندازاً ٹیکس', 'nav.photo-editor': 'Photo Editor', 'photo-editor.title': 'فوٹو ایڈیٹر', 'photo-editor.desc': 'کراپ، گھمانا، فلپ، برائٹنس، کنٹراسٹ، فلٹرز اور متن — اعلیٰ کوالٹی ایکسپورٹ۔', 'photo-editor.out': 'حالت' });
+Object.assign(I18N.ar, { 'nav.pdf-to-word': 'PDF to Word', 'pdf-to-word.title': 'PDF إلى Word', 'pdf-to-word.desc': 'حوّل PDF إلى مستند DOCX قابل للتحرير بالكامل داخل متصفحك.', 'pdf-to-word.out': 'تنزيل DOCX', 'nav.word-to-pdf': 'Word to PDF', 'word-to-pdf.title': 'Word إلى PDF', 'word-to-pdf.desc': 'حوّل مستندات DOCX وDOC إلى PDF مع الحفاظ على النص.', 'word-to-pdf.out': 'تنزيل PDF', 'nav.pdf-to-jpg': 'PDF to JPG', 'pdf-to-jpg.title': 'PDF إلى صور', 'pdf-to-jpg.desc': 'حوّل كل صفحة PDF إلى صورة JPG أو PNG عالية الجودة.', 'pdf-to-jpg.out': 'تنزيل الصور', 'nav.mp4-to-mp3': 'MP4 to MP3', 'mp4-to-mp3.title': 'MP4 إلى MP3', 'mp4-to-mp3.desc': 'استخرج الصوت من الفيديو ونزّل ملف MP3 حقيقي.', 'mp4-to-mp3.out': 'تنزيل MP3', 'nav.currency-converter': 'Currency', 'currency-converter.title': 'محول العملات', 'currency-converter.desc': 'أسعار صرف حية لأكثر من 160 عملة عالمية، محدثة يومياً.', 'currency-converter.out': 'المبلغ المحول', 'nav.scientific-calculator': 'Sci Calculator', 'scientific-calculator.title': 'آلة حاسبة علمية', 'scientific-calculator.desc': 'دوال مثلثية ولوغاريتمات وقوى وجذور ونسب مئوية وأقواس — مع دعم لوحة المفاتيح.', 'scientific-calculator.out': 'النتيجة', 'nav.qr-scanner': 'QR Scanner', 'qr-scanner.title': 'قارئ QR', 'qr-scanner.desc': 'امسح رموز QR بالكاميرا أو من صورة — يعرض المحتوى كنص آمن.', 'qr-scanner.out': 'المحتوى المفكوك', 'nav.speed-test': 'Speed Test', 'speed-test.title': 'اختبار السرعة', 'speed-test.desc': 'قِس سرعة التحميل ومؤشرات Core Web Vitals من بيانات PageSpeed.', 'speed-test.out': 'الحالة', 'nav.income-tax': 'Income Tax', 'income-tax.title': 'ضريبة الدخل', 'income-tax.desc': 'قدّر ضريبة الدخل باستخدام الشرائح الرسمية الحالية للهند وأمريكا.', 'income-tax.out': 'الضريبة المقدرة', 'nav.photo-editor': 'Photo Editor', 'photo-editor.title': 'محرر الصور', 'photo-editor.desc': 'قص وتدوير وقلب وسطوع وتباين وفلاتر ونص — تصدير بجودة عالية.', 'photo-editor.out': 'الحالة' });
 let currentLang = 'en';
 /* Nested tool pages live at /tools/<slug>/ : shared assets are two levels up. */
 const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.dataset.toolPage) || '';
@@ -1206,6 +1211,8 @@ const LAZY_LIBS = {
   encrypt: { global: 'PDFLib', local: 'vendor/pdf-lib-encrypt.min.js', cdn: '' },
   jsbarcode: { global: 'JsBarcode', local: 'vendor/jsbarcode.min.js', cdn: 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js' },
   imagetracer: { global: 'ImageTracer', local: '', cdn: 'https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js' },
+  lamejs: { global: 'lamejs', local: '', cdn: 'https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js' },
+  jsqr: { global: 'jsQR', local: '', cdn: 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js' },
   ffmpeg: { global: 'FFmpegWASM', local: '', cdn: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js' },
   ffutil: { global: 'FFmpegUtil', local: '', cdn: 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js' },
 };
@@ -1299,6 +1306,16 @@ const TOOL_SUB_KEYS = {
   'instagram-caption-formatter': 'instagram-caption-formatter.desc', 'hashtag-counter': 'hashtag-counter.desc', 'duplicate-text-finder': 'duplicate-text-finder.desc',
   'line-break-remover': 'line-break-remover.desc', 'reading-time-calculator': 'reading-time-calculator.desc', 'word-frequency-counter': 'word-frequency-counter.desc',
   'time-zone-meeting-planner': 'time-zone-meeting-planner.desc',
+  'pdf-to-word': 'pdf-to-word.desc',
+  'word-to-pdf': 'word-to-pdf.desc',
+  'pdf-to-jpg': 'pdf-to-jpg.desc',
+  'mp4-to-mp3': 'mp4-to-mp3.desc',
+  'currency-converter': 'currency-converter.desc',
+  'scientific-calculator': 'scientific-calculator.desc',
+  'qr-scanner': 'qr-scanner.desc',
+  'speed-test': 'speed-test.desc',
+  'income-tax': 'income-tax.desc',
+  'photo-editor': 'photo-editor.desc',
 };
 const CARD_TONES = { image: 0, pdf: 1, text: 2, daily: 3, dev: 4 };
 /* Short card titles (EN): crisp 2-3 word names for Tool Library cards.
@@ -1436,6 +1453,16 @@ const TOOL_SHORT_TITLES = {
   'reading-time-calculator': 'Reading Time',
   'word-frequency-counter': 'Word Frequency',
   'time-zone-meeting-planner': 'Meeting Planner',
+  'pdf-to-word': 'PDF to Word',
+  'word-to-pdf': 'Word to PDF',
+  'pdf-to-jpg': 'PDF to JPG',
+  'mp4-to-mp3': 'MP4 to MP3',
+  'currency-converter': 'Convert Currency',
+  'scientific-calculator': 'Sci Calculator',
+  'qr-scanner': 'QR Scanner',
+  'speed-test': 'Speed Test',
+  'income-tax': 'Income Tax',
+  'photo-editor': 'Photo Editor',
 };
 
 function buildToolGrid() {
