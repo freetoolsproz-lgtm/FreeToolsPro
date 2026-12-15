@@ -169,3 +169,28 @@ create policy "public read resource files"
 drop policy if exists "admin write resource files" on storage.objects;
 create policy "admin write resource files"
   on storage.objects for all to authenticated using (bucket_id = 'resources' and public.is_admin()) with check (bucket_id = 'resources' and public.is_admin());
+
+-- ---------------------------------------------------------------------------
+-- Privileges (REQUIRED): tables created from the SQL editor do NOT get
+-- anon/authenticated grants automatically. Without these statements every
+-- REST call fails with 42501 "permission denied for table ...".
+-- RLS policies above still control which rows each role can see/write.
+-- ---------------------------------------------------------------------------
+grant select, insert on public.visitors to anon;
+grant select, insert on public.page_visits to anon;
+grant select, insert on public.tool_usage to anon;
+grant select on public.blog_posts to anon;
+grant select on public.resources to anon;
+grant select on public.ai_tools_config to anon;
+grant select on public.ads_settings to anon;
+grant select on public.website_settings to anon;
+grant select on public.visitors to authenticated;
+grant select on public.page_visits to authenticated;
+grant select on public.tool_usage to authenticated;
+grant select, insert on public.admin_activity to authenticated;
+grant select on public.admin_users to authenticated;
+grant select, insert, update, delete on public.blog_posts to authenticated;
+grant select, insert, update, delete on public.resources to authenticated;
+grant select, insert, update, delete on public.ai_tools_config to authenticated;
+grant select, insert, update, delete on public.ads_settings to authenticated;
+grant select, insert, update, delete on public.website_settings to authenticated;
