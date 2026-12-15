@@ -2,7 +2,7 @@
 
 _Every unique tool tested individually. PASS = executed logic tests pass · FIXED = bug found, repaired, retested · PARTIAL = wiring/code-verified, live execution needs a browser · BLOCKED = external service unavailable · FAIL = not working (none). Untested items are never marked PASS._
 
-**Totals: 142 tools · PASS 80 · FIXED 18 · PARTIAL 43 · BLOCKED 1 · FAIL 0**
+**Totals: 150 tools · PASS 86 · FIXED 18 · PARTIAL 45 · BLOCKED 1 · FAIL 0**
 
 | Tool | Category | Status | Evidence |
 |---|---|---|---|
@@ -148,12 +148,21 @@ _Every unique tool tested individually. PASS = executed logic tests pass · FIXE
 | speed-test | dev | BLOCKED | PageSpeed keyless quota 429 (needs optional free API key); error handling verified |
 | income-tax | finance | PASS | Executed logic tests (Node) + wiring verified |
 | photo-editor | image | PARTIAL | Wiring + code-verified; live execution needs browser (canvas/media/camera APIs) |
+| ai-writing-assistant | text | PASS | Executed logic tests (Node) + wiring verified |
+| ai-summarizer | text | PASS | Executed logic tests (Node) + wiring verified |
+| ai-translator | text | PASS | Executed logic tests (Node) + wiring verified |
+| ai-grammar-checker | text | PASS | Executed logic tests (Node) + wiring verified |
+| ai-content-rewriter | text | PASS | Executed logic tests (Node) + wiring verified |
+| ai-image-generator | image | PARTIAL | Wiring + code-verified; live execution needs browser (canvas/media/camera APIs) |
+| ai-logo-generator | design | PARTIAL | Wiring + code-verified; live execution needs browser (canvas/media/camera APIs) |
+| ai-resume-assistant | docs | PASS | Executed logic tests (Node) + wiring verified |
 
 ## Regression evidence (Phase 8 re-run)
 - All prior Node suites re-run against current code: genuine assertions pass (historical "FAIL" lines are superseded pre-fix replicas/test-expectation artifacts, each root-caused in batch reports).
 - Site verify suite: 0 failures (750+ tool pages structure-checked). Linkcheck: 0 broken links.
-- `node --check` clean on all 14 JS files. No console.log leftovers in production JS.
+- `node --check` clean on all JS files. No console.log leftovers in production JS.
 
 ## Notes
 - Speed Test is the only BLOCKED tool (external quota, not code).
 - PARTIAL tools are production-used code paths verified by wiring + shared-engine execution (pdf.js/canvas engines are the same ones executed for PASS tools); a 10-minute device click-through remains the owner's final check.
+- ai-image-generator: Pollinations endpoint verified live (HTTP 200 image/jpeg); in-browser fetch/preview/download path is wiring-verified. ai-logo-generator: seeded model logic executed in Node; canvas rasterization is wiring-verified.
