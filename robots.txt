@@ -6,6 +6,14 @@ Disallow: /README.md
 Disallow: /ADMIN_SETUP.md
 Disallow: /build-seo-pages.js
 Disallow: /supabase/
+Disallow: /COMPLETE_TOOL_INVENTORY.md
+Disallow: /EXISTING_FEATURES.md
+Disallow: /BUGS_AND_ERRORS.md
+Disallow: /SEO_AUDIT.md
+Disallow: /PERFORMANCE_AUDIT.md
+Disallow: /SECURITY_AUDIT.md
+Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
+Disallow: /IMPLEMENTATION_ROADMAP.md
 
 User-agent: Googlebot
 Allow: /
@@ -14,6 +22,14 @@ Disallow: /README.md
 Disallow: /ADMIN_SETUP.md
 Disallow: /build-seo-pages.js
 Disallow: /supabase/
+Disallow: /COMPLETE_TOOL_INVENTORY.md
+Disallow: /EXISTING_FEATURES.md
+Disallow: /BUGS_AND_ERRORS.md
+Disallow: /SEO_AUDIT.md
+Disallow: /PERFORMANCE_AUDIT.md
+Disallow: /SECURITY_AUDIT.md
+Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
+Disallow: /IMPLEMENTATION_ROADMAP.md
 
 User-agent: Mediapartners-Google
 Allow: /
@@ -22,5 +38,13 @@ Disallow: /README.md
 Disallow: /ADMIN_SETUP.md
 Disallow: /build-seo-pages.js
 Disallow: /supabase/
+Disallow: /COMPLETE_TOOL_INVENTORY.md
+Disallow: /EXISTING_FEATURES.md
+Disallow: /BUGS_AND_ERRORS.md
+Disallow: /SEO_AUDIT.md
+Disallow: /PERFORMANCE_AUDIT.md
+Disallow: /SECURITY_AUDIT.md
+Disallow: /NEW_FEATURES_GAP_ANALYSIS.md
+Disallow: /IMPLEMENTATION_ROADMAP.md
 
 Sitemap: https://freetoolspro.app/sitemap.xml
