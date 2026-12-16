@@ -2734,9 +2734,10 @@ function enhanceMainNav() {
     st.textContent = '#mobile-quick-nav{display:none}' +
       '@media(max-width:899px){' +
       'a{text-decoration:none!important}' +
-      '#mobile-quick-nav{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:7px;padding:9px 12px 11px;' +
+      '#mobile-quick-nav{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;overflow-x:auto;padding:10px 12px 12px;' +
       'background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--primary-soft, #eef2ff) 50%,#fff));' +
-      'border-bottom:1px solid var(--border,#e5e7eb)}' +
+      'border-bottom:1px solid var(--border,#e5e7eb);scrollbar-width:none;-webkit-overflow-scrolling:touch}' +
+      '#mobile-quick-nav::-webkit-scrollbar{display:none}' +
       '#mobile-quick-nav .mq-link{display:inline-flex!important;align-items:center;gap:7px;flex:0 0 auto;' +
       'padding:9px 15px!important;border-radius:999px!important;border:1px solid var(--border,#e5e7eb)!important;' +
       'background:#fff!important;color:#334155!important;font-size:13.5px!important;font-weight:750!important;' +
