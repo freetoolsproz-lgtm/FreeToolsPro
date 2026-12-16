@@ -120,3 +120,5 @@ body.no-related-tools .related-tools,body.no-tool-faq .tool-faq,body.no-tool-act
   .hero-title-v2 { font-size: 21px !important; }
   .hero-kicker { font-size: 12px !important; margin-top: 6px !important; }
 }
+/* Public links should never browser-underline (Tailwind preflight fallback) */
+a{text-decoration:none}
