@@ -100,3 +100,23 @@ body.no-related-tools .related-tools,body.no-tool-faq .tool-faq,body.no-tool-act
   .app-header .icon-btn{width:31px;height:31px}
   .app-header .icon-btn svg{width:15px;height:15px}
 }
+
+/* ---- Mobile hero: remove duplicate tool strip, keep a compact hero ---- */
+@media (max-width: 768px) {
+  .hero-tools { display: none !important; }
+  .hero-pills { display: none !important; }
+  .hero .hero-inner-wrap { padding: 10px 12px !important; margin-top: 6px !important; }
+  .hero-layout { gap: 6px !important; }
+  .hero-title-v2 { font-size: 23px !important; line-height: 1.12 !important; }
+  .hero-sub-v2 { margin-top: 5px !important; font-size: 12px !important; -webkit-line-clamp: 2 !important; }
+  .hero-actions { margin: 9px 0 0 !important; }
+  .hero-actions .btn { padding: 8px 14px !important; font-size: 12.5px !important; }
+  .hero-trust-row { margin-top: 9px !important; padding-top: 9px !important; display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 10px; }
+  .hero-trust-item { font-size: 11px !important; gap: 5px !important; }
+  .hero-trust-item i { width: 24px !important; height: 24px !important; border-radius: 7px !important; }
+  .hero-trust-item i svg { width: 13px !important; height: 13px !important; }
+}
+@media (max-width: 400px) {
+  .hero-title-v2 { font-size: 21px !important; }
+  .hero-kicker { font-size: 12px !important; margin-top: 6px !important; }
+}
