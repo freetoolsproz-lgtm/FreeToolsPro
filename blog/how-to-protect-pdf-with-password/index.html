@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Protect a PDF with a Password | FreeToolsPro</title>
+<meta name="description" content="Password-protect a PDF or unlock one you already have the password for — free, private, one file at a time, step by step. Works on mobile and desktop." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://freetoolspro.app/blog/how-to-protect-pdf-with-password/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="FreeToolsPro" />
+<meta property="og:title" content="How to Protect a PDF with a Password | FreeToolsPro" />
+<meta property="og:description" content="Password-protect a PDF or unlock one you already have the password for — free, private, one file at a time, step by step. Works on mobile and desktop." />
+<meta property="og:url" content="https://freetoolspro.app/blog/how-to-protect-pdf-with-password/" />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#4f46e5" />
+  <!-- Google AdSense: replace pub-XXXXXXXXXXXXXXXX and uncomment.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7fb; --surface:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --primary:#4f46e5; --primary-soft:#eef2ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1020; --surface:#141b2e; --text:#e6e9f2; --muted:#9aa4bf; --border:#2b3654; --primary:#818cf8; --primary-soft:#1e2547; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Nastaliq Urdu", sans-serif; line-height: 1.7; background: var(--bg); color: var(--text); }
+  a { color: var(--primary); }
+  .site-head { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .site-head-in { max-width: 980px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--text); text-decoration: none; font-size: 15px; }
+  .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg,#6d28d9,#2563eb); color: #fff; font-size: 18px; }
+  .head-links { margin-inline-start: auto; display: flex; gap: 4px; }
+  .head-links a { padding: 8px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .head-links a:hover, .head-links a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); }
+  .page { max-width: 980px; margin: 0 auto; padding: 22px 16px 40px; }
+  .crumb { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .crumb a { text-decoration: none; }
+  .legal-hero { padding: 22px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  h1 { font-size: clamp(24px, 5.5vw, 34px); line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0; }
+  .updated { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  article { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-top: 14px; }
+  h2 { font-size: 18px; margin: 24px 0 8px; }
+  h2:first-of-type { margin-top: 0; }
+  p, li { font-size: 14.5px; }
+  ul, ol { padding-inline-start: 22px; margin: 6px 0; }
+  .notice { padding: 12px 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); font-size: 13.5px; }
+  .form { display: grid; gap: 12px; margin-top: 14px; }
+  .form label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+  .form input, .form textarea { width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+  .form textarea { min-height: 130px; resize: vertical; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 20px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:active { transform: scale(.98); }
+  .mail { font-weight: 700; word-break: break-all; }
+  .site-foot { border-top: 1px solid var(--border); background: var(--surface); }
+  .site-foot-in { max-width: 980px; margin: 0 auto; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .site-foot-in nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .site-foot-in a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .site-foot-in a:hover { color: var(--primary); }
+  @media (max-width: 560px) { .head-links { display: none; } article { padding: 16px; border-radius: 14px; } .legal-hero { padding: 18px 16px; } }
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .tcard{display:block;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--border);text-decoration:none;color:var(--text)}
+  .tcard:hover{border-color:var(--primary)}
+  .tcard strong{display:block;font-size:15px;margin-bottom:3px}
+  .tcard span{font-size:13px;color:var(--muted)}
+  .feat-img{width:100%;border-radius:16px;margin:14px 0}
+  .toc{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:14px 0}
+  .toc ol{margin:6px 0 6px 18px;padding:0}
+  .share{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .share a,.share button{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600;font-size:13px;cursor:pointer}
+  .byline{font-size:13px;color:var(--muted);margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .chip{padding:6px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary);text-decoration:none;font-weight:600;font-size:13px}
+  .pager{display:flex;gap:10px;margin-top:20px}
+  .pager a{padding:9px 16px;border-radius:999px;border:1px solid var(--border);text-decoration:none;font-weight:700}
+</style>
+  <link rel="alternate" hreflang="en" href="https://freetoolspro.app/blog/how-to-protect-pdf-with-password/" />
+  <link rel="alternate" hreflang="x-default" href="https://freetoolspro.app/blog/how-to-protect-pdf-with-password/" />
+  <script src="../../site-settings.js?v=20261216b" defer></script>
+  <link rel="stylesheet" href="../../tool-ui.css?v=20261216h" />
+</head>
+<body>
+<header class="site-head"><div class="site-head-in"><a class="brand" href="../../index.html"><span class="brand-mark">⚡</span><span>FreeToolsPro</span></a><nav class="head-links" aria-label="Main"><a href="../../index.html">Home</a><a href="index.html#/library">Tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav></div></header>
+<main class="page">
+  <div class="crumb"><a href="../../index.html">Home</a> › <a href="../">Blog</a> › How to Protect a PDF with a Password</div>
+  <div class="legal-hero"><h1>How to Protect a PDF with a Password</h1><p class="lead">Password-protect a PDF or unlock one you already have the password for — free, private, one file at a time, step by step.</p><p class="updated">Last updated: 15 December 2026</p></div>
+  <article>
+<p class="byline">By FreeToolsPro Editorial Team · Published 2026-12-16 · Updated 2026-12-16 · 3 min read · Category: <a href="../category/pdf-tutorials/">PDF Tutorials</a></p>
+<img class="feat-img" src="../../images/how-to-protect-pdf-with-password.png" alt="How to Protect a PDF with a Password" />
+<div class="toc"><strong>Table of Contents</strong><ol><li><a href="#quick">Quick reference</a></li><li><a href="#steps">Step-by-step: protect or unlock a PDF</a></li><li><a href="#modes">Protect vs unlock</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#cheatsheet">Quick cheat sheet</a></li><li><a href="#privacy">Privacy note</a></li><li><a href="#faqs">FAQs</a></li></ol></div>
+<p>Some PDFs should not be opened by anyone: contracts, invoices, reports with client details. Without a password, anyone who gets the file can open it and copy the text.</p>
+<p>You do not need Adobe Acrobat or a paid subscription. The Password Protect / Unlock PDF tool does both jobs in the browser: lock a PDF with a password, or unlock one you already own.</p>
+<h2 id="quick">Quick reference</h2>
+<p>The tool has two modes. Pick the one that matches your task:</p>
+<table>
+<thead><tr><th>Task</th><th>Mode</th><th>What you enter</th><th>Output file</th></tr></thead>
+<tbody>
+<tr><td>Lock a PDF</td><td>Protect</td><td>Any password (required)</td><td>name-protected.pdf</td></tr>
+<tr><td>Unlock a PDF</td><td>Unlock</td><td>The correct password</td><td>name-unlocked.pdf</td></tr>
+</tbody>
+</table>
+<h2 id="steps">Step-by-step: protect or unlock a PDF</h2>
+<ol>
+<li>Open the <a href="../../tools/pdf-password/">Password Protect / Unlock PDF</a> tool.</li>
+<li>Choose <b>Protect</b> to lock a file, or <b>Unlock</b> to open one you already have the password for.</li>
+<li>Enter a password in the Password field. The tool refuses to run if the field is empty.</li>
+<li>Drop your PDF in the dropzone.</li>
+<li>Process the file and download the result. The output keeps the original name with <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended.</li>
+</ol>
+<figure class="blog-visual">
+  <img src="../../blog/images/how-to-protect-pdf-with-password-step-1.png" alt="Mockup of the Password Protect / Unlock PDF tool: Mode set to Protect, a password field, a dropzone for a PDF, and a Process button." loading="lazy" />
+  <figcaption>The tool panel: choose Protect or Unlock, type the password, drop the PDF, then press Process.</figcaption>
+</figure>
+<h2 id="modes">Protect vs unlock</h2>
+<p>Protecting encrypts the file. The tool sets both the user password and the owner password to the one you enter, and saves as <code>name-protected.pdf</code>.</p>
+<p>Unlocking rebuilds the pages into a new PDF without the password and saves as <code>name-unlocked.pdf</code>.</p>
+<figure class="blog-visual">
+  <img src="../../blog/images/how-to-protect-pdf-with-password-before-after.png" alt="Left: an unprotected PDF that anyone can open. Right: the same PDF protected with a password." loading="lazy" />
+  <figcaption>Before: an unprotected PDF can be opened by anyone. After: the same file protected with a password.</figcaption>
+</figure>
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li>Leaving the password empty. The tool refuses to run.</li>
+<li>Typing the wrong password in Unlock mode. The tool shows an error and produces no file.</li>
+<li>Trying to unlock a file that was never protected. The tool reports an error because there is nothing to unlock.</li>
+<li>Assuming the output keeps the original name. It gets <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended.</li>
+</ul>
+<figure class="blog-visual">
+  <img src="../../blog/images/how-to-protect-pdf-with-password-mistake.png" alt="Left: a wrong password with a red cross. Right: the correct password with a green check." loading="lazy" />
+  <figcaption>Wrong password: the tool refuses and shows an error. Correct password: the PDF unlocks.</figcaption>
+</figure>
+<h2 id="cheatsheet">Quick cheat sheet</h2>
+<p>Keep this open when you forget the details:</p>
+<figure class="blog-visual">
+  <img src="../../blog/images/how-to-protect-pdf-with-password-cheatsheet.png" alt="Cheat sheet: Protect needs a password and outputs name-protected.pdf; Unlock needs the exact password and outputs name-unlocked.pdf." loading="lazy" />
+  <figcaption>Protect needs a password; unlock needs the exact password. Outputs get -protected.pdf or -unlocked.pdf appended.</figcaption>
+</figure>
+<h2 id="privacy">Privacy note</h2>
+<p>The tool runs entirely in your browser tab: your PDF is read, encrypted or rebuilt, and saved locally. Nothing is sent to a server, no account is needed, and the file only exists on your device until you download the result.</p>
+<h2 id="faqs">FAQs</h2>
+<p><strong>Can I protect a PDF with an empty password?</strong> No. The tool refuses to run; it asks for a password first. An empty password is treated as missing.</p>
+<p><strong>What happens when I unlock a PDF with the wrong password?</strong> The tool shows an error and does not produce a file. Re-enter the correct password; if the PDF is unreadable, the tool also reports an error.</p>
+<p><strong>Where do I find the output file?</strong> The output keeps the original name with <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended. Open the folder you downloaded to it in.</p>
+<p><strong>Does the unlocked PDF keep my content?</strong> Yes. Unlocking rebuilds the pages into a new PDF, so the text and images are still there. The pages are re-rendered, but the visible content is unchanged.</p>
+<h2 id="faq">Frequently Asked Questions</h2><h3>Can I protect a PDF with an empty password?</h3><p>No. The tool refuses to run; it asks for a password first. An empty password is treated as missing.</p><h3>What happens when I unlock a PDF with the wrong password?</h3><p>The tool shows an error and does not produce a file. Re-enter the correct password; if the PDF is unreadable, the tool also reports an error.</p><h3>Where do I find the output file?</h3><p>The output keeps the original name with -protected.pdf or -unlocked.pdf appended. Open the folder you downloaded to it in.</p><h3>Does the unlocked PDF keep my content?</h3><p>Yes. Unlocking rebuilds the pages into a new PDF, so the text and images are still there. The pages are re-rendered, but the visible content is unchanged.</p>
+<div class="share" data-share>
+<a href="https://twitter.com/intent/tweet?text=How%20to%20Protect%20a%20PDF%20with%20a%20Password&url=https%3A%2F%2Ffreetoolspro.app%2Fblog%2Fhow-to-protect-pdf-with-password%2F" target="_blank" rel="noopener">Share on X</a>
+<a href="https://wa.me/?text=How%20to%20Protect%20a%20PDF%20with%20a%20Password%20https%3A%2F%2Ffreetoolspro.app%2Fblog%2Fhow-to-protect-pdf-with-password%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffreetoolspro.app%2Fblog%2Fhow-to-protect-pdf-with-password%2F" target="_blank" rel="noopener">Facebook</a>
+<button type="button" data-copy-link>Copy link</button>
+<button type="button" data-native-share>Share…</button>
+</div>
+<script>
+(function(){var box=document.querySelector('[data-share]');if(!box)return;
+box.querySelector('[data-copy-link]').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){box.querySelector('[data-copy-link]').textContent='Copied!';});});
+box.querySelector('[data-native-share]').addEventListener('click',function(){if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(function(){});else box.querySelector('[data-copy-link]').click();});
+})();
+</script>
+<h2 id="related-tools">Related Tools</h2><div class="cards"><a class="tcard" href="../../tools/pdf-password/"><strong>Pdf Password</strong><span>Free online tool — open it now.</span></a></div>
+<h2 id="related-articles">Related Articles</h2><div class="cards"><a class="tcard" href="../how-to-compress-pdf-without-losing-quality/"><strong>How to Compress a PDF Without Losing Quality</strong><span>Compress PDF files smaller for email and uploads while keeping text and images readable — a practical guide with free browser tools.</span></a><a class="tcard" href="../merge-pdf-files-online-guide/"><strong>Merge PDF Files Online – Free Guide</strong><span>Merge multiple PDFs into one document in seconds — works for assignments, invoices and e-books, right in your browser.</span></a><a class="tcard" href="../pdf-to-word-vs-pdf-to-jpg/"><strong>PDF to Word vs PDF to JPG</strong><span>Editable text or pictures? Compare PDF to Word and PDF to JPG — when to use each, what survives conversion, and privacy notes.</span></a></div>
+  </article>
+</main>
+<footer class="site-foot"><div class="site-foot-in"><span>© 2026 FreeToolsPro. All rights reserved.</span><nav aria-label="Legal"><a href="../../privacy-policy.html">Privacy Policy</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a><a href="../../terms.html">Terms</a><a href="../../disclaimer.html">Disclaimer</a><a href="../../tool-descriptions.html">Tool Description</a><a href="../../categories/ai-tools/">AI Tools</a><a href="../../blog/">Blog</a><a href="../../resources/">Free Resources</a></nav></div></footer>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolspro.app/"}, {"@type": "ListItem", "position": 2, "name": "PDF Tutorials", "item": "https://freetoolspro.app/blog/how-to-protect-pdf-with-password/"}]}
+  </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to Protect a PDF with a Password", "description": "Password-protect a PDF or unlock one you already have the password for — free, private, one file at a time, step by step.", "image": "https://freetoolspro.app/blog/images/how-to-protect-pdf-with-password.png", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "FreeToolsPro Editorial Team", "url": "https://freetoolspro.app/about.html"}, "publisher": {"@type": "Organization", "name": "FreeToolsPro", "url": "https://freetoolspro.app/"}, "mainEntityOfPage": "https://freetoolspro.app/blog/how-to-protect-pdf-with-password/"}
+  </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I protect a PDF with an empty password?","acceptedAnswer":{"@type":"Answer","text":"No. The tool refuses to run; it asks for a password first. An empty password is treated as missing."}},{"@type":"Question","name":"What happens when I unlock a PDF with the wrong password?","acceptedAnswer":{"@type":"Answer","text":"The tool shows an error and does not produce a file. Re-enter the correct password; if the PDF is unreadable, the tool also reports an error."}},{"@type":"Question","name":"Where do I find the output file?","acceptedAnswer":{"@type":"Answer","text":"The output keeps the original name with -protected.pdf or -unlocked.pdf appended. Open the folder you downloaded to it in."}},{"@type":"Question","name":"Does the unlocked PDF keep my content?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlocking rebuilds the pages into a new PDF, so the text and images are still there. The pages are re-rendered, but the visible content is unchanged."}}]}
+  </script>
+</body>
+</html>

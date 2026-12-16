@@ -462,5 +462,45 @@
   ],
   "image": "blog/images/how-to-watermark-pdf-files.png",
   "reading_min": 3
+ },
+ {
+  "slug": "how-to-protect-pdf-with-password",
+  "title": "How to Protect a PDF with a Password",
+  "cat": "pdf-tutorials",
+  "tags": [
+   "PDF",
+   "Password",
+   "Security"
+  ],
+  "date": "2026-12-16",
+  "updated": "2026-12-16",
+  "featured": false,
+  "popular": 0,
+  "trending": false,
+  "tools": [
+   "pdf-password"
+  ],
+  "desc": "Password-protect a PDF or unlock one you already have the password for — free, private, one file at a time, step by step.",
+  "body": "<p>Some PDFs should not be opened by anyone: contracts, invoices, reports with client details. Without a password, anyone who gets the file can open it and copy the text.</p>\n<p>You do not need Adobe Acrobat or a paid subscription. The Password Protect / Unlock PDF tool does both jobs in the browser: lock a PDF with a password, or unlock one you already own.</p>\n<h2 id=\"quick\">Quick reference</h2>\n<p>The tool has two modes. Pick the one that matches your task:</p>\n<table>\n<thead><tr><th>Task</th><th>Mode</th><th>What you enter</th><th>Output file</th></tr></thead>\n<tbody>\n<tr><td>Lock a PDF</td><td>Protect</td><td>Any password (required)</td><td>name-protected.pdf</td></tr>\n<tr><td>Unlock a PDF</td><td>Unlock</td><td>The correct password</td><td>name-unlocked.pdf</td></tr>\n</tbody>\n</table>\n<h2 id=\"steps\">Step-by-step: protect or unlock a PDF</h2>\n<ol>\n<li>Open the <a href=\"../../tools/pdf-password/\">Password Protect / Unlock PDF</a> tool.</li>\n<li>Choose <b>Protect</b> to lock a file, or <b>Unlock</b> to open one you already have the password for.</li>\n<li>Enter a password in the Password field. The tool refuses to run if the field is empty.</li>\n<li>Drop your PDF in the dropzone.</li>\n<li>Process the file and download the result. The output keeps the original name with <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended.</li>\n</ol>\n<figure class=\"blog-visual\">\n  <img src=\"../../blog/images/how-to-protect-pdf-with-password-step-1.png\" alt=\"Mockup of the Password Protect / Unlock PDF tool: Mode set to Protect, a password field, a dropzone for a PDF, and a Process button.\" loading=\"lazy\" />\n  <figcaption>The tool panel: choose Protect or Unlock, type the password, drop the PDF, then press Process.</figcaption>\n</figure>\n<h2 id=\"modes\">Protect vs unlock</h2>\n<p>Protecting encrypts the file. The tool sets both the user password and the owner password to the one you enter, and saves as <code>name-protected.pdf</code>.</p>\n<p>Unlocking rebuilds the pages into a new PDF without the password and saves as <code>name-unlocked.pdf</code>.</p>\n<figure class=\"blog-visual\">\n  <img src=\"../../blog/images/how-to-protect-pdf-with-password-before-after.png\" alt=\"Left: an unprotected PDF that anyone can open. Right: the same PDF protected with a password.\" loading=\"lazy\" />\n  <figcaption>Before: an unprotected PDF can be opened by anyone. After: the same file protected with a password.</figcaption>\n</figure>\n<h2 id=\"mistakes\">Common mistakes</h2>\n<ul>\n<li>Leaving the password empty. The tool refuses to run.</li>\n<li>Typing the wrong password in Unlock mode. The tool shows an error and produces no file.</li>\n<li>Trying to unlock a file that was never protected. The tool reports an error because there is nothing to unlock.</li>\n<li>Assuming the output keeps the original name. It gets <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended.</li>\n</ul>\n<figure class=\"blog-visual\">\n  <img src=\"../../blog/images/how-to-protect-pdf-with-password-mistake.png\" alt=\"Left: a wrong password with a red cross. Right: the correct password with a green check.\" loading=\"lazy\" />\n  <figcaption>Wrong password: the tool refuses and shows an error. Correct password: the PDF unlocks.</figcaption>\n</figure>\n<h2 id=\"cheatsheet\">Quick cheat sheet</h2>\n<p>Keep this open when you forget the details:</p>\n<figure class=\"blog-visual\">\n  <img src=\"../../blog/images/how-to-protect-pdf-with-password-cheatsheet.png\" alt=\"Cheat sheet: Protect needs a password and outputs name-protected.pdf; Unlock needs the exact password and outputs name-unlocked.pdf.\" loading=\"lazy\" />\n  <figcaption>Protect needs a password; unlock needs the exact password. Outputs get -protected.pdf or -unlocked.pdf appended.</figcaption>\n</figure>\n<h2 id=\"privacy\">Privacy note</h2>\n<p>The tool runs entirely in your browser tab: your PDF is read, encrypted or rebuilt, and saved locally. Nothing is sent to a server, no account is needed, and the file only exists on your device until you download the result.</p>\n<h2 id=\"faqs\">FAQs</h2>\n<p><strong>Can I protect a PDF with an empty password?</strong> No. The tool refuses to run; it asks for a password first. An empty password is treated as missing.</p>\n<p><strong>What happens when I unlock a PDF with the wrong password?</strong> The tool shows an error and does not produce a file. Re-enter the correct password; if the PDF is unreadable, the tool also reports an error.</p>\n<p><strong>Where do I find the output file?</strong> The output keeps the original name with <code>-protected.pdf</code> or <code>-unlocked.pdf</code> appended. Open the folder you downloaded to it in.</p>\n<p><strong>Does the unlocked PDF keep my content?</strong> Yes. Unlocking rebuilds the pages into a new PDF, so the text and images are still there. The pages are re-rendered, but the visible content is unchanged.</p>",
+  "faqs": [
+   [
+    "Can I protect a PDF with an empty password?",
+    "No. The tool refuses to run; it asks for a password first. An empty password is treated as missing."
+   ],
+   [
+    "What happens when I unlock a PDF with the wrong password?",
+    "The tool shows an error and does not produce a file. Re-enter the correct password; if the PDF is unreadable, the tool also reports an error."
+   ],
+   [
+    "Where do I find the output file?",
+    "The output keeps the original name with -protected.pdf or -unlocked.pdf appended. Open the folder you downloaded to it in."
+   ],
+   [
+    "Does the unlocked PDF keep my content?",
+    "Yes. Unlocking rebuilds the pages into a new PDF, so the text and images are still there. The pages are re-rendered, but the visible content is unchanged."
+   ]
+  ],
+  "image": "blog/images/how-to-protect-pdf-with-password.png",
+  "reading_min": 3
  }
 ]
