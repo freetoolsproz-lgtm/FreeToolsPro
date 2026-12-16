@@ -2726,13 +2726,44 @@ function enhanceMainNav() {
   bar.appendChild(resWrap);
   bar.appendChild(navLink(root + '#how-it-works', 'navx.about'));
   bar.appendChild(navLink(root + 'contact.html', 'navx.contact'));
-  // Always-visible mobile quick navigation directly under the header.
+  // Always-visible mobile quick navigation. Its styles are injected here so a
+  // stale cached tool-ui.css can never render it as raw text.
+  if (!document.getElementById('mq-critical-style')) {
+    var st = document.createElement('style');
+    st.id = 'mq-critical-style';
+    st.textContent = '#mobile-quick-nav{display:none}' +
+      '@media(max-width:899px){' +
+      '#mobile-quick-nav{display:flex!important;align-items:center;gap:8px;overflow-x:auto;padding:10px 12px 12px;' +
+      'background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--primary-soft, #eef2ff) 55%,#fff));' +
+      'border-bottom:1px solid var(--border,#e5e7eb);scrollbar-width:none;-webkit-overflow-scrolling:touch;' +
+      'position:sticky;top:56px;z-index:35}' +
+      '#mobile-quick-nav::-webkit-scrollbar{display:none}' +
+      '#mobile-quick-nav .mq-link{display:inline-flex!important;align-items:center;gap:7px;flex:0 0 auto;' +
+      'padding:9px 14px!important;border-radius:999px!important;border:1px solid var(--border,#e5e7eb)!important;' +
+      'background:#fff!important;color:#334155!important;font-size:12.5px!important;font-weight:750!important;' +
+      'text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 8px rgba(16,24,40,.06);transition:.16s}' +
+      '#mobile-quick-nav .mq-link svg{width:15px;height:15px;flex:none;color:var(--primary,#4f46e5)}' +
+      '#mobile-quick-nav .mq-link:hover,#mobile-quick-nav .mq-link.active{' +
+      'background:linear-gradient(135deg,var(--primary,#4f46e5),#2563eb)!important;color:#fff!important;' +
+      'border-color:transparent!important;box-shadow:0 4px 14px rgba(79,70,229,.28)}' +
+      '#mobile-quick-nav .mq-link.active svg{color:#fff}' +
+      '#mobile-quick-nav .mq-link:focus-visible{outline:2px solid var(--primary,#4f46e5);outline-offset:2px}}';
+    document.head.appendChild(st);
+  }
   var quick = document.getElementById('mobile-quick-nav');
   if (!quick) {
     quick = document.createElement('nav');
     quick.id = 'mobile-quick-nav';
-    quick.className = 'mobile-quick-nav';
     quick.setAttribute('aria-label', t('bn.nav'));
+    var MQ_ICONS = {
+      'navx.home': '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>',
+      'navx.tools': '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+      'navx.ai': '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/>',
+      'navx.blog': '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+      'navx.resources': '<path d="M4 7h16v13H4z"/><path d="M4 7l2-4h12l2 4"/><path d="M9 11h6"/>',
+      'navx.about': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+      'navx.contact': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+    };
     [
       [root + '#home', 'navx.home'], [root + '#library', 'navx.tools'],
       [root + 'categories/ai-tools/', 'navx.ai'], [root + 'blog/', 'navx.blog'],
@@ -2741,6 +2772,18 @@ function enhanceMainNav() {
     ].forEach((p) => {
       var a = navLink(p[0], p[1], 'mq-link');
       if (p[1] === 'navx.home') a.classList.add('active');
+      if (MQ_ICONS[p[1]]) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = MQ_ICONS[p[1]];
+        a.insertBefore(svg, a.firstChild);
+      }
       quick.appendChild(a);
     });
     var header = document.querySelector('.app-header');
