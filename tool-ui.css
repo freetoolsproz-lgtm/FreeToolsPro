@@ -69,3 +69,34 @@ body.no-related-tools .related-tools,body.no-tool-faq .tool-faq,body.no-tool-act
 .ftp-static-menu a{padding:8px 10px;border-radius:8px;font-size:12px;color:var(--text);text-decoration:none;white-space:nowrap}
 .ftp-static-menu a:hover{background:var(--primary-soft);color:var(--primary)}
 @media(max-width:640px){.ftp-static-nav{padding:8px 10px}.ftp-static-links{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}}
+
+/* ---- Self-contained app header (works even if Tailwind CDN is unavailable) ---- */
+.app-header > div:first-child{display:flex;align-items:center;gap:12px;max-width:1280px;margin-inline:auto;padding:10px 16px}
+.app-header .brand{display:inline-flex;align-items:center;gap:9px;min-width:0;flex:none;text-decoration:none;color:var(--text)!important}
+.app-header .brand:hover{text-decoration:none}
+.app-header .brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;flex:none}
+.app-header .brand-mark svg{width:19px;height:19px;display:block}
+.app-header .brand-copy{display:grid;line-height:1.2;min-width:0}
+.app-header .brand-name{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:visible;text-decoration:none}
+.app-header .brand-sub{display:block;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-decoration:none}
+.app-header .lang-more{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);flex:none}
+.app-header .lang-more svg{width:15px;height:15px;display:block;color:var(--muted)}
+.app-header .lang-more select{max-width:110px;border:0;background:transparent;color:var(--text);font-size:11.5px;font-weight:700;outline:none;cursor:pointer}
+.app-header .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);flex:none;cursor:pointer}
+.app-header .icon-btn svg{width:17px;height:17px;display:block}
+.app-header .top-links{display:none;align-items:center;gap:4px;padding:5px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.app-header .top-links a{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.app-header .top-links a:hover{color:var(--primary);background:var(--surface)}
+@media(min-width:900px){.app-header .top-links{display:flex}}
+@media(max-width:600px){
+  .app-header > div:first-child{padding:7px 10px;gap:7px}
+  .app-header .brand-mark{width:31px;height:31px;border-radius:9px}
+  .app-header .brand-mark svg{width:16px;height:16px}
+  .app-header .brand-name{font-size:12.5px}
+  .app-header .brand-sub{font-size:8px;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  .app-header .lang-more{padding:4px 6px;gap:3px}
+  .app-header .lang-more svg{width:13px;height:13px}
+  .app-header .lang-more select{max-width:68px;font-size:10.5px}
+  .app-header .icon-btn{width:31px;height:31px}
+  .app-header .icon-btn svg{width:15px;height:15px}
+}

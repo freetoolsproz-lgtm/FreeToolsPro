@@ -18,7 +18,7 @@
    ========================================================================== */
 const I18N = {
   en: {
-    'app.name': 'FreeToolsPro', 'app.sub': 'Work Smarter. Faster.',
+    'app.name': 'FreeToolsPro', 'app.sub': 'Work Smarter, Not Harder.',
     'header.privacy': '100% Private — Files never leave your device.',
     'hero.title': 'All Your Image & PDF Tools. One Place. Zero Uploads.', 'hero.l1': 'Work Smarter,', 'hero.l2': 'Not Harder.', 'hero.l3': '150+ free online tools, right in your browser.', 'hero.l4': 'Zero Uploads.', 'hero.explore': 'Explore Tools', 'hero.demo': 'Watch Demo',
     'hero.sub': 'Convert, compress, resize, merge and edit files right in your browser. Fast, secure and completely free.',
@@ -74,7 +74,7 @@ const I18N = {
   },
 
   ur: {
-    'app.name': 'FreeToolsPro', 'app.sub': 'سمارٹ کام کریں۔ تیز کام کریں۔',
+    'app.name': 'FreeToolsPro', 'app.sub': 'سمارٹ کام کریں، سخت نہیں۔',
     'header.privacy': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔',
     'hero.title': 'آپ کے تمام تصویر اور پی ڈی ایف ٹولز۔ ایک جگہ۔ بغیر اپلوڈ۔', 'hero.l1': 'smart تر کام کریں،', 'hero.l2': 'سخت نہیں۔', 'hero.l3': '150+ مفت آن لائن ٹولز، براہِ راست آپ کے براؤزر میں۔', 'hero.l4': 'بغیر اپلوڈ۔', 'hero.explore': 'ٹولز دیکھیں', 'hero.demo': 'ڈیمو دیکھیں',
     'hero.sub': 'تصاویر اور فائلوں کو اپنے براؤزر میں ہی بدلیں، سکیڑیں، ری سائز کریں، ملایں اور الگ کریں۔ کچھ بھی سرور پر نہیں بھیجا جاتا۔',
@@ -130,7 +130,7 @@ const I18N = {
   },
 
   ar: {
-    'app.name': 'FreeToolsPro', 'app.sub': 'اعمل بذكاء. أسرع.',
+    'app.name': 'FreeToolsPro', 'app.sub': 'اعمل بذكاء، لا بجهد.',
     'header.privacy': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.',
     'hero.title': 'كل أدوات الصور و PDF لديك. مكان واحد. بلا رفع.', 'hero.l1': 'اعمل بذكاء،', 'hero.l2': 'الصور و PDF لديك.', 'hero.l3': 'مكان واحد.', 'hero.l4': 'بلا رفع.', 'hero.explore': 'استكشف الأدوات', 'hero.demo': 'شاهد العرض',
     'hero.sub': 'حوّل واضغط وغيّر الحجم وادمج وقسّم الملفات داخل متصفحك. لا يُرسل أي شيء إلى خادم.',
@@ -186,7 +186,7 @@ const I18N = {
   },
 
   hi: {
-    'app.name': 'FreeToolsPro', 'app.sub': 'स्मार्ट काम करें। तेज़ काम करें।',
+    'app.name': 'FreeToolsPro', 'app.sub': 'स्मार्ट काम करें, कठिन नहीं।',
     'header.privacy': '100% निजी — आपकी फ़ाइलें कभी आपके डिवाइस से नहीं जातीं।',
     'hero.title': 'आपके सभी इमेज और PDF टूल। एक जगह। बिना अपलोड।', 'hero.l1': 'आपके सभी', 'hero.l2': 'इमेज और PDF टूल।', 'hero.l3': 'एक जगह।', 'hero.l4': 'बिना अपलोड।', 'hero.explore': 'टूल्स देखें', 'hero.demo': 'डेमो देखें',
     'hero.sub': ' फ़ाइलों को अपने ब्राउज़र में ही बदलें, compress करें, resize करें, मर्ज और स्प्लिट करें। कुछ भी सर्वर पर नहीं भेजा जाता।',
