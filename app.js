@@ -261,6 +261,10 @@ Object.assign(I18N.ar, { 'smart.categories': 'الفئات', 'smart.blog': 'ال
 Object.assign(I18N.hi, { 'hero.l1': 'स्मार्ट काम करें,', 'hero.l2': 'कठिन नहीं।', 'hero.l3': '150+ मुफ़्त ऑनलाइन टूल, सीधे आपके ब्राउज़र में।' });
 Object.assign(I18N.ur, { 'hero.l1': 'سمارٹ کام کریں،', 'hero.l2': 'سخت محنت نہیں۔', 'hero.l3': '150+ مفت آن لائن ٹولز، براہِ راست آپ کے براؤزر میں۔' });
 Object.assign(I18N.ar, { 'hero.l1': 'اعمل بذكاء،', 'hero.l2': 'لا بجهد.', 'hero.l3': 'أكثر من 150 أداة مجانية على الإنترنت، مباشرة في متصفحك.' });
+Object.assign(I18N.en, { 'navx.home': "Home",'navx.tools': "All Tools",'navx.ai': "AI Tools",'navx.blog': "Blog",'navx.resources': "Free Resources",'navx.about': "About",'navx.contact': "Contact",'navx.more': "More",'navx.resmenu': "Resources menu",'navx.templates': "Free Templates",'navx.resume': "Resume Templates",'navx.invoice': "Invoice Templates",'navx.presentation': "Presentation Templates",'navx.fonts': "Free Fonts",'navx.icons': "Free Icons",'navx.certificates': "Certificates",'navx.calendars': "Calendars",'navx.allTools': "Explore All Tools",'navx.allAI': "Explore AI Tools",'navx.allBlog': "Read All Blog Articles",'navx.allRes': "Browse All Free Resources",'navx.allTemplates': "Explore All Templates" });
+Object.assign(I18N.hi, { 'navx.home': "होम",'navx.tools': "सभी टूल्स",'navx.ai': "AI टूल्स",'navx.blog': "ब्लॉग",'navx.resources': "मुफ़्त संसाधन",'navx.about': "परिचय",'navx.contact': "संपर्क",'navx.more': "अधिक",'navx.resmenu': "संसाधन मेन्यू",'navx.templates': "मुफ़्त टेम्पलेट",'navx.resume': "रिज्यूमे टेम्पलेट",'navx.invoice': "इनवॉइस टेम्पलेट",'navx.presentation': "प्रेजेंटेशन टेम्पलेट",'navx.fonts': "मुफ़्त फ़ॉन्ट",'navx.icons': "मुफ़्त आइकन",'navx.certificates': "प्रमाणपत्र",'navx.calendars': "कैलेंडर",'navx.allTools': "सभी टूल्स देखें",'navx.allAI': "सभी AI टूल्स देखें",'navx.allBlog': "सभी ब्लॉग पढ़ें",'navx.allRes': "सभी संसाधन देखें",'navx.allTemplates': "सभी टेम्पलेट देखें" });
+Object.assign(I18N.ur, { 'navx.home': "ہوم",'navx.tools': "تمام ٹولز",'navx.ai': "AI ٹولز",'navx.blog': "بلاگ",'navx.resources': "مفت وسائل",'navx.about': "تعارف",'navx.contact': "رابطہ",'navx.more': "مزید",'navx.resmenu': "وسائل کا مینو",'navx.templates': "مفت ٹیمپلیٹس",'navx.resume': "ریزیومے ٹیمپلیٹ",'navx.invoice': "انوائس ٹیمپلیٹ",'navx.presentation': "پریزنٹیشن ٹیمپلیٹ",'navx.fonts': "مفت فونٹس",'navx.icons': "مفت آئیکنز",'navx.certificates': "سرٹیفیکیٹس",'navx.calendars': "کیلنڈرز",'navx.allTools': "تمام ٹولز دیکھیں",'navx.allAI': "تمام AI ٹولز دیکھیں",'navx.allBlog': "تمام بلاگ پڑھیں",'navx.allRes': "تمام وسائل دیکھیں",'navx.allTemplates': "تمام ٹیمپلیٹس دیکھیں" });
+Object.assign(I18N.ar, { 'navx.home': "الرئيسية",'navx.tools': "كل الأدوات",'navx.ai': "أدوات الذكاء الاصطناعي",'navx.blog': "المدونة",'navx.resources': "الموارد المجانية",'navx.about': "حول",'navx.contact': "اتصل بنا",'navx.more': "المزيد",'navx.resmenu': "قائمة الموارد",'navx.templates': "قوالب مجانية",'navx.resume': "قوالب السيرة الذاتية",'navx.invoice': "قوالب الفواتير",'navx.presentation': "قوالب العروض",'navx.fonts': "خطوط مجانية",'navx.icons': "أيقونات مجانية",'navx.certificates': "شهادات",'navx.calendars': "تقويمات",'navx.allTools': "استكشف كل الأدوات",'navx.allAI': "استكشف أدوات الذكاء الاصطناعي",'navx.allBlog': "اقرأ كل المقالات",'navx.allRes': "تصفح كل الموارد",'navx.allTemplates': "استكشف كل القوالب" });
 let currentLang = 'en';
 /* Nested tool pages live at /tools/<slug>/ : shared assets are two levels up. */
 const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.dataset.toolPage) || '';
@@ -2098,6 +2102,7 @@ function setView(mode) {
   on('home-added', mode === 'home');
   on('home-blog', mode === 'home');
   on('home-downloads', mode === 'home');
+  on('home-templates', mode === 'home');
   on('library-bar', mode === 'category' || mode === 'all');
   on('tool-grid-section', mode === 'category' || mode === 'all');
   on('workspace', mode === 'tool');
@@ -2235,7 +2240,8 @@ function initBottomNav() {
   nav.innerHTML = '<a class="bn-btn" data-bn="home" href="' + root + '#/"><span class="bn-ico">' + BN_ICONS.home + '</span><span class="bn-label" data-i18n="bn.home"></span></a>'
     + '<a class="bn-btn" data-bn="tools" href="' + root + '#/library"><span class="bn-ico">' + BN_ICONS.tools + '</span><span class="bn-label" data-i18n="bn.tools"></span></a>'
     + '<button type="button" class="bn-btn" data-bn="categories" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ICONS.categories + '</span><span class="bn-label" data-i18n="bn.categories"></span></button>'
-    + '<button type="button" class="bn-btn" data-bn="search" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ICONS.search + '</span><span class="bn-label" data-i18n="bn.search"></span></button>';
+    + '<button type="button" class="bn-btn" data-bn="search" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ICONS.search + '</span><span class="bn-label" data-i18n="bn.search"></span></button>'
+    + '<button type="button" class="bn-btn" data-bn="more" aria-haspopup="dialog" aria-expanded="false"><span class="bn-ico">' + BN_ARROW + '</span><span class="bn-label" data-i18n="navx.more"></span></button>';
   document.body.appendChild(nav);
 
   // ---- categories sheet ----
@@ -2295,8 +2301,28 @@ function initBottomNav() {
   searchInput.addEventListener('input', renderSearch);
   renderSearch();
 
+  // ---- more sheet (all sections + resource categories) ----
+  const moreSheet = document.createElement('div');
+  moreSheet.className = 'bn-sheet';
+  moreSheet.id = 'bn-more-sheet';
+  moreSheet.innerHTML = '<div class="bn-backdrop" data-bn-close></div><div class="bn-panel" role="dialog" aria-modal="true"><div class="bn-grabber"></div><div class="bn-sheet-head"><strong data-i18n="navx.more"></strong><button type="button" class="bn-x" data-bn-close aria-label="' + esc(t('bn.close')) + '">&times;</button></div><div class="bn-more-list"></div></div>';
+  document.body.appendChild(moreSheet);
+  const moreList = moreSheet.querySelector('.bn-more-list');
+  [
+    [root + '#home', 'navx.home'], [root + '#library', 'navx.tools'],
+    [root + 'categories/ai-tools/', 'navx.ai'], [root + 'blog/', 'navx.blog'],
+    [root + 'resources/', 'navx.resources'], [root + '#how-it-works', 'navx.about'],
+    [root + 'contact.html', 'navx.contact']
+  ].forEach((p) => moreList.appendChild(navLink(p[0], p[1], 'bn-more-link')));
+  const moreHead = document.createElement('div');
+  moreHead.className = 'bn-more-head';
+  moreHead.setAttribute('data-i18n', 'navx.resmenu');
+  moreHead.textContent = t('navx.resmenu');
+  moreList.appendChild(moreHead);
+  RESOURCE_LINKS.forEach((p) => moreList.appendChild(navLink(root + p[1], p[0], 'bn-more-link bn-more-sub')));
+
   // ---- open / close / active state ----
-  const sheets = { categories: catSheet, search: searchSheet };
+  const sheets = { categories: catSheet, search: searchSheet, more: moreSheet };
   let activeSheet = null;
   const routeTab = () => {
     const h = window.location.hash || '';
@@ -2660,7 +2686,50 @@ async function applyCmsSettings() {
   } catch (e) { /* CMS settings are additive; the site works without them. */ }
 }
 
+/* ===================== UNIFIED NAVIGATION (desktop + mobile) ===================== */
+const RESOURCE_LINKS = [
+  ['navx.templates', 'resources/'],
+  ['navx.resume', 'resources/category/resume-templates/'],
+  ['navx.invoice', 'resources/category/invoice-templates/'],
+  ['navx.presentation', 'resources/category/presentation-templates/'],
+  ['navx.fonts', 'resources/category/free-fonts/'],
+  ['navx.icons', 'resources/category/free-icons/'],
+  ['navx.certificates', 'resources/category/certificate-templates/'],
+  ['navx.calendars', 'resources/category/calendar-templates/'],
+];
+function navLink(href, i18nKey, cls) {
+  const a = document.createElement('a');
+  if (cls) a.className = cls;
+  a.href = href;
+  a.setAttribute('data-i18n', i18nKey);
+  a.textContent = t(i18nKey);
+  return a;
+}
+function enhanceMainNav() {
+  const bar = document.querySelector('.top-links');
+  if (!bar || bar.dataset.navEnhanced) return;
+  bar.dataset.navEnhanced = '1';
+  const root = window.PF_ROOT || '';
+  bar.innerHTML = '';
+  bar.appendChild(navLink(root + '#home', 'navx.home', 'active'));
+  bar.appendChild(navLink(root + '#library', 'navx.tools'));
+  bar.appendChild(navLink(root + 'categories/ai-tools/', 'navx.ai'));
+  bar.appendChild(navLink(root + 'blog/', 'navx.blog'));
+  const resWrap = document.createElement('span');
+  resWrap.className = 'nav-dropdown';
+  resWrap.appendChild(navLink(root + 'resources/', 'navx.resources'));
+  const sub = document.createElement('span');
+  sub.className = 'nav-dropdown-menu';
+  sub.setAttribute('role', 'menu');
+  RESOURCE_LINKS.forEach((p) => sub.appendChild(navLink(root + p[1], p[0])));
+  resWrap.appendChild(sub);
+  bar.appendChild(resWrap);
+  bar.appendChild(navLink(root + '#how-it-works', 'navx.about'));
+  bar.appendChild(navLink(root + 'contact.html', 'navx.contact'));
+}
+
 async function init() {
+  enhanceMainNav();
   // Theme: saved choice, else OS preference.
   const savedTheme = localStorage.getItem('pf-theme');
   setTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);

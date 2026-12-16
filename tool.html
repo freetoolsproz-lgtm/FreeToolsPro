@@ -76,7 +76,7 @@
 
   <!-- Our application (defer guarantees DOM + libraries are ready). -->
   <script src="analytics.js?v=20261213u" defer></script>
-  <script src="app.js?v=20261216b" defer></script>
+  <script src="app.js?v=20261216c" defer></script>
   <!-- Ten additional tools, layered on top without touching the core six. -->
   <script src="tools-extra.js?v=20261215x1" defer></script>
   <script src="tools-daily.js?v=20261215d1" defer></script>
@@ -100,8 +100,8 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zt6n9yvycm");
 </script>
-  <script src="site-settings.js?v=20261216a" defer></script>
-  <link rel="stylesheet" href="tool-ui.css?v=20261216a" />
+  <script src="site-settings.js?v=20261216b" defer></script>
+  <link rel="stylesheet" href="tool-ui.css?v=20261216c" />
 </head>
 
 <body class="min-h-screen antialiased selection:bg-indigo-500/30" data-view="tool">
@@ -306,6 +306,32 @@
       </div>
       <div class="home-cat-grid" id="home-cat-grid"></div>
     </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-resources">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="package"></i></span><div><h2>Free Resources</h2><p>Original templates you can download free — resumes, invoices, posters, icons, fonts and more.</p></div><a class="view-all-btn" href="resources/" data-i18n="navx.allRes">Browse All Free Resources</a></div>
+      <div class="mini-grid"><a class="mini-card" href="resources/resume-template-docx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">resume-template-docx</span></a><a class="mini-card" href="resources/invoice-template-pdf/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">invoice-template-pdf</span></a><a class="mini-card" href="resources/calendar-2026/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">calendar-2026</span></a><a class="mini-card" href="resources/icon-pack-svg/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">icon-pack-svg</span></a><a class="mini-card" href="resources/business-card-modern/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">business-card-modern</span></a><a class="mini-card" href="resources/pitch-deck-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">pitch-deck-template</span></a></div><p style="margin-top:10px"><a href="resources/">Browse the Free Resources Library →</a></p>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-templates">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="layout-template"></i></span><div><h2 data-i18n="navx.templates">Free Templates</h2><p data-i18n="navx.resmenu">Resources menu — ready-to-use templates, fonts and icons</p></div><a class="view-all-btn" href="resources/" data-i18n="navx.allTemplates">Explore All Templates</a></div>
+      <div class="mini-grid">
+        <a class="mini-card" href="resources/category/resume-templates/"><span class="mini-ico"><i data-lucide="file-user"></i></span><span class="mini-label" data-i18n="navx.resume">Resume Templates</span></a>
+        <a class="mini-card" href="resources/category/invoice-templates/"><span class="mini-ico"><i data-lucide="receipt-text"></i></span><span class="mini-label" data-i18n="navx.invoice">Invoice Templates</span></a>
+        <a class="mini-card" href="resources/category/presentation-templates/"><span class="mini-ico"><i data-lucide="presentation"></i></span><span class="mini-label" data-i18n="navx.presentation">Presentation Templates</span></a>
+        <a class="mini-card" href="resources/category/certificate-templates/"><span class="mini-ico"><i data-lucide="award"></i></span><span class="mini-label" data-i18n="navx.certificates">Certificates</span></a>
+        <a class="mini-card" href="resources/category/calendar-templates/"><span class="mini-ico"><i data-lucide="calendar-days"></i></span><span class="mini-label" data-i18n="navx.calendars">Calendars</span></a>
+        <a class="mini-card" href="resources/category/free-fonts/"><span class="mini-ico"><i data-lucide="type"></i></span><span class="mini-label" data-i18n="navx.fonts">Free Fonts</span></a>
+        <a class="mini-card" href="resources/category/free-icons/"><span class="mini-ico"><i data-lucide="shapes"></i></span><span class="mini-label" data-i18n="navx.icons">Free Icons</span></a>
+        <a class="mini-card" href="resources/"><span class="mini-ico"><i data-lucide="folder-open"></i></span><span class="mini-label" data-i18n="navx.templates">Free Templates</span></a>
+      </div>
+      <div class="featured-content-row">
+        <a class="featured-content-card" href="resources/resume-template-docx/"><i data-lucide="file-user"></i><span><b data-i18n="navx.resume">Resume Templates</b><small>DOCX · HTML</small></span></a>
+        <a class="featured-content-card" href="resources/invoice-template-pdf/"><i data-lucide="receipt-text"></i><span><b data-i18n="navx.invoice">Invoice Templates</b><small>PDF · XLSX</small></span></a>
+        <a class="featured-content-card" href="resources/pitch-deck-template/"><i data-lucide="presentation"></i><span><b data-i18n="navx.presentation">Presentation Templates</b><small>PPTX</small></span></a>
+      </div>
+    </section>
+    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-blog">
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="newspaper"></i></span><div><h2>Latest Blog Articles</h2><p>Practical guides paired with the exact free tool that solves it.</p></div><a class="view-all-btn" href="blog/" data-i18n="navx.allBlog">Read All Blog Articles</a></div>
+      <div class="mini-grid"><a class="mini-card" href="blog/photo-editor-complete-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Photo Editor Complete Guide</span></a><a class="mini-card" href="blog/website-speed-test-explained/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Website Speed Test Explained</span></a><a class="mini-card" href="blog/pdf-to-word-vs-pdf-to-jpg/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">PDF to Word vs PDF to JPG</span></a><a class="mini-card" href="blog/ai-background-remover-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">AI Background Remover Guide</span></a></div><p style="margin-top:10px"><a href="blog/">Read the blog →</a></p>
+    </section>
 <section class="home-intro mx-auto max-w-7xl px-4 sm:px-6" id="about-intro" aria-labelledby="home-intro-title">
       <div class="home-intro-copy">
         <h2 id="home-intro-title" data-i18n="home.introTitle">What is FreeToolsPro?</h2>
@@ -331,7 +357,7 @@
     </section>
 <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="featured-section">
       <div class="strip-head"><div><span class="grid-kicker" data-i18n="premium.featuredKicker">Editor's picks</span><h2 data-i18n="premium.featuredTitle">Featured tools</h2></div>
-        <a class="view-all" href="#library"><span data-i18n="lib.viewAll">View all tools</span><i data-lucide="arrow-right"></i></a></div>
+        <a class="view-all" href="#library"><span data-i18n="navx.allTools">Explore All Tools</span><i data-lucide="arrow-right"></i></a></div>
       <div class="mini-grid" id="featured-grid"></div>
     </section>
 <section class="premium-strip mx-auto max-w-7xl px-4 sm:px-6" id="recent-section" hidden>
@@ -339,12 +365,8 @@
       <div class="mini-grid" id="recent-grid"></div>
     </section>
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-ai">
-      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="sparkles"></i></span><div><h2>AI Tools</h2><p>Smart tools that run in your browser — on-device where possible, clearly labeled when a free service is used.</p></div></div>
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="sparkles"></i></span><div><h2>AI Tools</h2><p>Smart tools that run in your browser — on-device where possible, clearly labeled when a free service is used.</p></div><a class="view-all-btn" href="categories/ai-tools/" data-i18n="navx.allAI">Explore AI Tools</a></div>
       <div class="mini-grid"><a class="mini-card" href="tools/ai-summarizer/"><span class="mini-ico"><i data-lucide="align-left"></i></span><span class="mini-label">AI Summarizer</span></a><a class="mini-card" href="tools/ai-translator/"><span class="mini-ico"><i data-lucide="languages"></i></span><span class="mini-label">AI Translator</span></a><a class="mini-card" href="tools/ai-image-generator/"><span class="mini-ico"><i data-lucide="image-plus"></i></span><span class="mini-label">AI Image Gen</span></a><a class="mini-card" href="tools/ai-grammar-checker/"><span class="mini-ico"><i data-lucide="spell-check"></i></span><span class="mini-label">AI Grammar</span></a><a class="mini-card" href="tools/bg-remove/"><span class="mini-ico"><i data-lucide="wand-2"></i></span><span class="mini-label">bg-remove</span></a><a class="mini-card" href="tools/ocr/"><span class="mini-ico"><i data-lucide="text-cursor-input"></i></span><span class="mini-label">OCR Text</span></a></div><p style="margin-top:10px"><a href="categories/ai-tools/">View all AI tools →</a></p>
-    </section>
-    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-resources">
-      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="package"></i></span><div><h2>Free Resources</h2><p>Original templates you can download free — resumes, invoices, posters, icons, fonts and more.</p></div></div>
-      <div class="mini-grid"><a class="mini-card" href="resources/resume-template-docx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">resume-template-docx</span></a><a class="mini-card" href="resources/invoice-template-pdf/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">invoice-template-pdf</span></a><a class="mini-card" href="resources/calendar-2026/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">calendar-2026</span></a><a class="mini-card" href="resources/icon-pack-svg/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">icon-pack-svg</span></a><a class="mini-card" href="resources/business-card-modern/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">business-card-modern</span></a><a class="mini-card" href="resources/pitch-deck-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">pitch-deck-template</span></a></div><p style="margin-top:10px"><a href="resources/">Browse the Free Resources Library →</a></p>
     </section>
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-trending">
       <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="trending-up"></i></span><div><h2>Trending Tools</h2><p>Freshest additions our visitors are exploring right now.</p></div></div>
@@ -354,12 +376,8 @@
       <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="clock"></i></span><div><h2>Recently Added</h2><p>The newest tools, resources and guides just published on FreeToolsPro.</p></div></div>
       <ul class="recent-list"><li><a href="tools/ai-image-generator/"><span>AI Image Generator</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/photo-editor/"><span>Photo Editor</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="resources/calendar-2026/"><span>Calendar 2026 PDF (Resource)</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/income-tax/"><span>Income Tax Calculator</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="blog/website-speed-test-explained/"><span>Website Speed Test Explained (Blog)</span><span class="recent-date">Dec 11, 2026</span></a></li><li><a href="resources/pitch-deck-template/"><span>Pitch Deck Template (Resource)</span><span class="recent-date">Dec 15, 2026</span></a></li><li><a href="tools/currency-converter/"><span>Currency Converter</span><span class="recent-date">Dec 14, 2026</span></a></li><li><a href="blog/how-to-compress-pdf-without-losing-quality/"><span>How to Compress a PDF (Blog)</span><span class="recent-date">Dec 1, 2026</span></a></li></ul>
     </section>
-    <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-blog">
-      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="newspaper"></i></span><div><h2>Latest Blog Articles</h2><p>Practical guides paired with the exact free tool that solves it.</p></div></div>
-      <div class="mini-grid"><a class="mini-card" href="blog/photo-editor-complete-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Photo Editor Complete Guide</span></a><a class="mini-card" href="blog/website-speed-test-explained/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">Website Speed Test Explained</span></a><a class="mini-card" href="blog/pdf-to-word-vs-pdf-to-jpg/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">PDF to Word vs PDF to JPG</span></a><a class="mini-card" href="blog/ai-background-remover-guide/"><span class="mini-ico"><i data-lucide="newspaper"></i></span><span class="mini-label">AI Background Remover Guide</span></a></div><p style="margin-top:10px"><a href="blog/">Read the blog →</a></p>
-    </section>
     <section class="home-categories mx-auto max-w-7xl px-4 sm:px-6" id="home-downloads">
-      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="download"></i></span><div><h2>Featured Downloads</h2><p>Hand-picked templates from the Free Resources Library — original files, free to use.</p></div></div>
+      <div class="home-cat-head our-tools-head"><span class="our-tools-ico"><i data-lucide="download"></i></span><div><h2>Featured Downloads</h2><p>Hand-picked templates from the Free Resources Library — original files, free to use.</p></div><a class="view-all-btn" href="resources/" data-i18n="navx.allTemplates">Explore All Templates</a></div>
       <div class="mini-grid"><a class="mini-card" href="resources/calendar-2026/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">calendar-2026</span></a><a class="mini-card" href="resources/resume-template-docx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">resume-template-docx</span></a><a class="mini-card" href="resources/icon-pack-svg/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">icon-pack-svg</span></a><a class="mini-card" href="resources/instagram-post-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">instagram-post-template</span></a><a class="mini-card" href="resources/certificate-template/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">certificate-template</span></a><a class="mini-card" href="resources/monthly-budget-xlsx/"><span class="mini-ico"><i data-lucide="wrench"></i></span><span class="mini-label">monthly-budget-xlsx</span></a></div><p style="margin-top:10px"><a href="resources/">All free resources →</a></p>
     </section>
 <section class="trust-wrap mx-auto max-w-7xl px-4 sm:px-6" id="trust-strip">

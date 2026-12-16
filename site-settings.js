@@ -192,6 +192,48 @@
     } catch (e) { /* settings are additive; never break the site */ }
   }
 
+/* Lightweight translated nav for static pages (blog/resources/mirrors).
+   App-shell pages already have the full nav from app.js and are skipped. */
+var STATIC_NAV_LABELS = {
+  en: ['Home','All Tools','AI Tools','Blog','Free Resources','About','Contact','Resources menu','Free Templates','Resume Templates','Invoice Templates','Presentation Templates','Free Fonts','Free Icons','Certificates','Calendars'],
+  hi: ['होम','सभी टूल्स','AI टूल्स','ब्लॉग','मुफ़्त संसाधन','परिचय','संपर्क','संसाधन मेन्यू','मुफ़्त टेम्पलेट','रिज्यूमे टेम्पलेट','इनवॉइस टेम्पलेट','प्रेजेंटेशन टेम्पलेट','मुफ़्त फ़ॉन्ट','मुफ़्त आइकन','प्रमाणपत्र','कैलेंडर'],
+  ur: ['ہوم','تمام ٹولز','AI ٹولز','بلاگ','مفت وسائل','تعارف','رابطہ','وسائل کا مینو','مفت ٹیمپلیٹس','ریزیومے ٹیمپلیٹ','انوائس ٹیمپلیٹ','پریزنٹیشن ٹیمپلیٹ','مفت فونٹس','مفت آئیکنز','سرٹیفیکیٹس','کیلنڈرز'],
+  ar: ['الرئيسية','كل الأدوات','أدوات الذكاء الاصطناعي','المدونة','الموارد المجانية','حول','اتصل بنا','قائمة الموارد','قوالب مجانية','قوالب السيرة الذاتية','قوالب الفواتير','قوالب العروض','خطوط مجانية','أيقونات مجانية','شهادات','تقويمات']
+};
+function injectStaticNav() {
+  try {
+    if (document.querySelector('.top-links') || document.body.dataset.toolPage || document.getElementById('ftp-static-nav')) return;
+    var lang = (document.documentElement.lang || 'en').slice(0, 2);
+    if (!STATIC_NAV_LABELS[lang]) lang = 'en';
+    var L = STATIC_NAV_LABELS[lang];
+    var parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+    var depth = 0;
+    if (parts.length) {
+      var last = parts[parts.length - 1];
+      var isIndex = parts[0] === 'image-pdf-converter' || last === 'blog' || last === 'resources' || last === 'categories';
+      depth = isIndex ? parts.length - (parts[0] === 'image-pdf-converter' ? 1 : 0) : parts.length - (parts[0] === 'image-pdf-converter' ? 1 : 0);
+    }
+    // Simplify: count path segments after the project root folder
+    var rootPath = '/image-pdf-converter/';
+    var rel = location.pathname.indexOf(rootPath) === 0 ? location.pathname.slice(rootPath.length) : location.pathname.replace(/^\//, '');
+    var segs = rel.split('/').filter(Boolean);
+    var base = '../'.repeat(Math.max(0, segs.length));
+    if (/\/image-pdf-converter\/$/.test(location.pathname) || /\/image-pdf-converter\/index\.html$/.test(location.pathname)) base = '';
+    var links = [[base + '#home', L[0]], [base + '#library', L[1]], [base + 'categories/ai-tools/', L[2]], [base + 'blog/', L[3]], [base + 'resources/', L[4]], [base + '#how-it-works', L[5]], [base + 'contact.html', L[6]]];
+    var sub = [[base + 'resources/', L[8]], [base + 'resources/category/resume-templates/', L[9]], [base + 'resources/category/invoice-templates/', L[10]], [base + 'resources/category/presentation-templates/', L[11]], [base + 'resources/category/free-fonts/', L[12]], [base + 'resources/category/free-icons/', L[13]], [base + 'resources/category/certificate-templates/', L[14]], [base + 'resources/category/calendar-templates/', L[15]]];
+    var nav = document.createElement('nav');
+    nav.id = 'ftp-static-nav';
+    nav.className = 'ftp-static-nav';
+    var html = '<a class="ftp-static-brand" href="' + (base || './') + '">FreeToolsPro</a><div class="ftp-static-links">' +
+      links.map(function (p, i) { return '<a href="' + p[0] + '">' + p[1] + '</a>'; }).join('') +
+      '<span class="ftp-static-drop"><a href="' + base + 'resources/">' + L[4] + ' ▾</a><span class="ftp-static-menu">' +
+      sub.map(function (p) { return '<a href="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</span></span></div>';
+    nav.innerHTML = html;
+    var target = document.querySelector('.site-head, .page-content, main') || document.body;
+    target.parentNode.insertBefore(nav, target);
+  } catch (e) { /* additive nav; never break the page */ }
+}
+
   async function load() {
     try {
       if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY || String(window.SUPABASE_URL).indexOf('YOUR_') >= 0) return;
@@ -220,6 +262,6 @@
   }
   function refresh() { try { localStorage.removeItem(KEY); } catch (e) {} load(); }
   window.refreshSiteSettings = refresh;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load, { once: true });
-  else load();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { injectStaticNav(); load(); }, { once: true });
+  else { injectStaticNav(); load(); }
 })();
