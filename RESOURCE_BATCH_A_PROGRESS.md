@@ -28,6 +28,10 @@
 
 \* Blocker: the in-app browser is disconnected (`browser.disconnected`), no Chromium/Firefox binary exists on this Android host and Playwright cannot install Linux/Chromium here. Admin login credentials are held by the owner (email `freetoolsproz@gmail.com`; password not shared with the agent). Therefore **Phase 5 (authenticated Admin upload into Supabase Storage) and Phase 6 (real-browser download, open, visual inspection) were not executed.** No fake URLs were entered and no upload was claimed.
 
+**Update 2026-12-16 (after first publish):** the first deployed check found 14 ZIP downloads returning 404 because `.gitignore` (`*.zip`) had silently excluded every resource ZIP from Git (including two pre-existing packs). Fixed by force-adding all 14 ZIPs (commit `828b7405`, deployment success). Re-test: **336/336 deployed URLs (168 pages + 168 files) return HTTP 200** on GitHub Pages. The live `freetoolspro.app` Cloudflare origin still serves the older snapshot (new resource pages/files 404 there, sitemap still 857) until redeployed from `main`.
+
+**Final published resource links (deployed GitHub Pages):** https://freetoolsproz-lgtm.github.io/FreeToolsPro/resources/ and each item at `resources/<slug>/` using the slugs in `resources-data.json` (168 pages).
+
 ## What was actually executed
 - 140 original files generated: PDF (reportlab), XLSX (openpyxl), HTML, PNG (PIL), ZIP (SVG icon sets / CSS font kits), TXT.
 - Integrity validated: **140/140** files open correctly in their native Python parsers; 0 corrupt.
