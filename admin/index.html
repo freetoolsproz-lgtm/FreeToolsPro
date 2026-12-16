@@ -115,7 +115,16 @@
         <section id="view-dashboard" class="view active">
           <h2 class="view-title">Dashboard</h2>
           <div class="stat-grid" id="stat-grid"></div>
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-primary btn-sm" data-nav="blog">+ New Post</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="pages">+ New Page</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="media">Upload Media</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="settings">Website Settings</button>
+            <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">Visit Website</a>
+          </div>
           <div class="chart-grid">
+            <div class="card table-card"><h3>Popular Tools</h3><div id="dash-popular-list" class="hlist"><p class="muted">Loading…</p></div></div>
+            <div class="card table-card"><h3>System Health</h3><div id="dash-health" class="muted">Checking…</div></div>
             <div class="card chart-card span-2">
               <h3>Visitors — last 14 days</h3>
               <canvas id="chart-visits-line"></canvas>
@@ -308,6 +317,12 @@
         </section>
         <section id="view-settings" class="view">
           <h2 class="view-title">Website Settings</h2>
+          <div class="card table-card">
+            <p id="ws-msg" class="login-error" hidden></p>
+            <div id="ws-groups" class="settings-groups"></div>
+            <p><button type="button" class="btn btn-primary" id="ws-save-all">Save All Settings</button> <button type="button" class="btn btn-ghost" id="ws-refresh">Reload from database</button></p>
+            <p class="muted">Settings are saved to <code>cms_settings</code> in Supabase and applied on the public site by <code>site-settings.js</code> within ~1 minute (no rebuild needed). Static SEO pages regenerate on deploy only.</p>
+          </div>
           <div class="card blog-form">
             <p id="set-msg" class="login-error" hidden></p>
             <label>Site name<input type="text" id="set-name" /></label>
@@ -539,5 +554,7 @@
   <script src="js/cms-shell.js?v=20261216b"></script>
   <script src="js/cms-content.js?v=20261216b"></script>
   <script src="js/cms-system.js?v=20261216b"></script>
+  <script src="js/settings-admin.js?v=20261216a"></script>
+  <script src="js/dashboard-extras.js?v=20261216a"></script>
 </body>
 </html>

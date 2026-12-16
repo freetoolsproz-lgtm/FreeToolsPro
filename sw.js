@@ -1,10 +1,10 @@
 /* FreeToolsPro service worker — caches the app shell and libraries for offline use. */
-const CACHE = 'freetoolspro-live-v55';
+const CACHE = 'freetoolspro-live-v56';
 
 const LOCAL = [
   './', './index.html', './tool.html', './style.css',
   './supabase-config.js', './analytics.js',
-  './app.js', './tools-extra.js', './tools-daily.js', './tools-pro.js',
+  './app.js', './site-settings.js', './tool-ui.css', './tools-extra.js', './tools-daily.js', './tools-pro.js',
   './tools-more.js', './tools-new.js', './tools-wasm.js', './tools-form.js',
   './tools-45.js', './ui-premium.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

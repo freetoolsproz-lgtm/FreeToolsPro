@@ -20,7 +20,7 @@ const I18N = {
   en: {
     'app.name': 'FreeToolsPro', 'app.sub': 'Work Smarter. Faster.',
     'header.privacy': '100% Private — Files never leave your device.',
-    'hero.title': 'All Your Image & PDF Tools. One Place. Zero Uploads.', 'hero.l1': 'All Your', 'hero.l2': 'Image & PDF Tools.', 'hero.l3': 'One Place.', 'hero.l4': 'Zero Uploads.', 'hero.explore': 'Explore Tools', 'hero.demo': 'Watch Demo',
+    'hero.title': 'All Your Image & PDF Tools. One Place. Zero Uploads.', 'hero.l1': 'Work Smarter,', 'hero.l2': 'Not Harder.', 'hero.l3': '150+ free online tools, right in your browser.', 'hero.l4': 'Zero Uploads.', 'hero.explore': 'Explore Tools', 'hero.demo': 'Watch Demo',
     'hero.sub': 'Convert, compress, resize, merge and edit files right in your browser. Fast, secure and completely free.',
     'hero.b1': 'No sign-up', 'hero.b2': 'No watermarks', 'hero.b3': 'Unlimited & free',
     'nav.converter': 'Convert', 'nav.compressor': 'Compress', 'nav.resizer': 'Resize',
@@ -76,7 +76,7 @@ const I18N = {
   ur: {
     'app.name': 'FreeToolsPro', 'app.sub': 'سمارٹ کام کریں۔ تیز کام کریں۔',
     'header.privacy': '100% نجی — آپ کی فائل کبھی آپ کے آلے سے نہیں جاتی۔',
-    'hero.title': 'آپ کے تمام تصویر اور پی ڈی ایف ٹولز۔ ایک جگہ۔ بغیر اپلوڈ۔', 'hero.l1': 'آپ کے تمام', 'hero.l2': 'تصویر اور پی ڈی ایف ٹولز۔', 'hero.l3': 'ایک جگہ۔', 'hero.l4': 'بغیر اپلوڈ۔', 'hero.explore': 'ٹولز دیکھیں', 'hero.demo': 'ڈیمو دیکھیں',
+    'hero.title': 'آپ کے تمام تصویر اور پی ڈی ایف ٹولز۔ ایک جگہ۔ بغیر اپلوڈ۔', 'hero.l1': 'smart تر کام کریں،', 'hero.l2': 'سخت نہیں۔', 'hero.l3': '150+ مفت آن لائن ٹولز، براہِ راست آپ کے براؤزر میں۔', 'hero.l4': 'بغیر اپلوڈ۔', 'hero.explore': 'ٹولز دیکھیں', 'hero.demo': 'ڈیمو دیکھیں',
     'hero.sub': 'تصاویر اور فائلوں کو اپنے براؤزر میں ہی بدلیں، سکیڑیں، ری سائز کریں، ملایں اور الگ کریں۔ کچھ بھی سرور پر نہیں بھیجا جاتا۔',
     'hero.b1': 'بغیر سائن اپ', 'hero.b2': 'بغیر واٹر مارک', 'hero.b3': 'لامحدت اور مفت',
     'nav.converter': 'تبدیل کریں', 'nav.compressor': 'کمپریس', 'nav.resizer': 'ری سائز',
@@ -132,7 +132,7 @@ const I18N = {
   ar: {
     'app.name': 'FreeToolsPro', 'app.sub': 'اعمل بذكاء. أسرع.',
     'header.privacy': 'خاصية 100% — ملفاتك لا تغادر جهازك أبداً.',
-    'hero.title': 'كل أدوات الصور و PDF لديك. مكان واحد. بلا رفع.', 'hero.l1': 'كل أدوات', 'hero.l2': 'الصور و PDF لديك.', 'hero.l3': 'مكان واحد.', 'hero.l4': 'بلا رفع.', 'hero.explore': 'استكشف الأدوات', 'hero.demo': 'شاهد العرض',
+    'hero.title': 'كل أدوات الصور و PDF لديك. مكان واحد. بلا رفع.', 'hero.l1': 'اعمل بذكاء،', 'hero.l2': 'الصور و PDF لديك.', 'hero.l3': 'مكان واحد.', 'hero.l4': 'بلا رفع.', 'hero.explore': 'استكشف الأدوات', 'hero.demo': 'شاهد العرض',
     'hero.sub': 'حوّل واضغط وغيّر الحجم وادمج وقسّم الملفات داخل متصفحك. لا يُرسل أي شيء إلى خادم.',
     'hero.b1': 'بلا تسجيل', 'hero.b2': 'بلا علامات مائية', 'hero.b3': 'مجاني بلا حدود',
     'nav.converter': 'تحويل', 'nav.compressor': 'ضغط', 'nav.resizer': 'تغيير الحجم',
@@ -257,6 +257,10 @@ Object.assign(I18N.en, { 'smart.categories': 'Categories', 'smart.blog': 'Blog',
 Object.assign(I18N.hi, { 'smart.categories': 'श्रेणियाँ', 'smart.blog': 'ब्लॉग', 'smart.resources': 'मुफ़्त संसाधन', 'smart.recent': 'हाल की खोजें' });
 Object.assign(I18N.ur, { 'smart.categories': 'زمرے', 'smart.blog': 'بلاگ', 'smart.resources': 'مفت وسائل', 'smart.recent': 'حالیہ تلاشیں' });
 Object.assign(I18N.ar, { 'smart.categories': 'الفئات', 'smart.blog': 'المدونة', 'smart.resources': 'الموارد المجانية', 'smart.recent': 'عمليات بحث سابقة' });
+
+Object.assign(I18N.hi, { 'hero.l1': 'स्मार्ट काम करें,', 'hero.l2': 'कठिन नहीं।', 'hero.l3': '150+ मुफ़्त ऑनलाइन टूल, सीधे आपके ब्राउज़र में।' });
+Object.assign(I18N.ur, { 'hero.l1': 'سمارٹ کام کریں،', 'hero.l2': 'سخت محنت نہیں۔', 'hero.l3': '150+ مفت آن لائن ٹولز، براہِ راست آپ کے براؤزر میں۔' });
+Object.assign(I18N.ar, { 'hero.l1': 'اعمل بذكاء،', 'hero.l2': 'لا بجهد.', 'hero.l3': 'أكثر من 150 أداة مجانية على الإنترنت، مباشرة في متصفحك.' });
 let currentLang = 'en';
 /* Nested tool pages live at /tools/<slug>/ : shared assets are two levels up. */
 const PF_TOOL_SLUG = (document.body && document.body.dataset && document.body.dataset.toolPage) || '';
