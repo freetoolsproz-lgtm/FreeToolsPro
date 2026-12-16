@@ -32,6 +32,30 @@
         if (!mr) { mr = document.createElement('meta'); mr.name = 'robots'; document.head.appendChild(mr); }
         mr.setAttribute('content', values.robots_default);
       }
+      // Brand assets (Settings > General). Only safe, validated URLs are used.
+      if (values.logo_url && /^https:\/\/[^\s"'<>]+$/i.test(values.logo_url)) {
+        var logo = document.querySelector('header img[alt*="logo" i], header .brand img, .site-logo img');
+        if (logo) logo.src = values.logo_url;
+      }
+      if (values.favicon_url && /^https:\/\/[^\s"'<>]+$/i.test(values.favicon_url) && /favicon|icon/i.test(values.favicon_url)) {
+        var icon = document.querySelector('link[rel="icon"], link[rel="apple-touch-icon"]');
+        if (icon) icon.href = values.favicon_url;
+      }
+      var ogImg = document.querySelector('meta[property="og:image"]');
+      if (!ogImg && values.og_image && /^https:\/\/[^\s"'<>]+$/i.test(values.og_image)) {
+        ogImg = document.createElement('meta'); ogImg.setAttribute('property', 'og:image');
+        document.head.appendChild(ogImg);
+      }
+      if (ogImg && values.og_image && /^https:\/\/[^\s"'<>]+$/i.test(values.og_image)) ogImg.setAttribute('content', values.og_image);
+      // Header/footer layout preferences (Settings > Design)
+      if (values.header_style && /^(solid|glass|gradient)$/.test(values.header_style)) {
+        var hdr = document.querySelector('header');
+        if (hdr) hdr.dataset.headerStyle = values.header_style;
+      }
+      if (values.footer_columns && /^[3-5]$/.test(values.footer_columns)) {
+        var foot0 = document.querySelector('footer .site-foot-in, footer');
+        if (foot0) foot0.style.gridTemplateColumns = 'repeat(' + values.footer_columns + ', minmax(0,1fr))';
+      }
       if (/^#[0-9a-f]{6}$/i.test(values.theme_color || '')) {
         document.documentElement.style.setProperty('--primary', values.theme_color);
       }
@@ -142,6 +166,26 @@
       var foot = document.querySelector('footer');
       if (foot && values.contact_email) {
         foot.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + values.contact_email; });
+      }
+      // Social links (Settings > General) — appended once to footer nav only.
+      if (foot) {
+        var socialNav = foot.querySelector('nav');
+        if (socialNav && !byId('cms-social-links')) {
+          var wrap = document.createElement('span');
+          wrap.id = 'cms-social-links';
+          [['GitHub', values.github_url], ['X', values.x_url], ['Facebook', values.facebook_url], ['Instagram', values.instagram_url]].forEach(function (p) {
+            if (!p[1] || !/^https:\/\/[^\s"'<>]+$/i.test(p[1])) return;
+            var a = document.createElement('a');
+            a.href = p[1]; a.textContent = p[0];
+            a.rel = 'noopener noreferrer'; a.target = '_blank';
+            wrap.appendChild(a);
+          });
+          if (wrap.children.length) socialNav.appendChild(wrap);
+        }
+      }
+      // Tagline fallback: only used when the page has no explicit description.
+      if (md && values.tagline && (!md.getAttribute('content') || !md.getAttribute('content').trim())) {
+        md.setAttribute('content', values.tagline);
       }
       window.siteSettings = values;
       document.dispatchEvent(new CustomEvent('ftp:settings-applied', { detail: values }));
