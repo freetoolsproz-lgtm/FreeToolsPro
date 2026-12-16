@@ -2726,6 +2726,27 @@ function enhanceMainNav() {
   bar.appendChild(resWrap);
   bar.appendChild(navLink(root + '#how-it-works', 'navx.about'));
   bar.appendChild(navLink(root + 'contact.html', 'navx.contact'));
+  // Always-visible mobile quick navigation directly under the header.
+  var quick = document.getElementById('mobile-quick-nav');
+  if (!quick) {
+    quick = document.createElement('nav');
+    quick.id = 'mobile-quick-nav';
+    quick.className = 'mobile-quick-nav';
+    quick.setAttribute('aria-label', t('bn.nav'));
+    [
+      [root + '#home', 'navx.home'], [root + '#library', 'navx.tools'],
+      [root + 'categories/ai-tools/', 'navx.ai'], [root + 'blog/', 'navx.blog'],
+      [root + 'resources/', 'navx.resources'], [root + '#how-it-works', 'navx.about'],
+      [root + 'contact.html', 'navx.contact']
+    ].forEach((p) => {
+      var a = navLink(p[0], p[1], 'mq-link');
+      if (p[1] === 'navx.home') a.classList.add('active');
+      quick.appendChild(a);
+    });
+    var header = document.querySelector('.app-header');
+    if (header && header.parentNode) header.parentNode.insertBefore(quick, header.nextSibling);
+    else document.body.insertBefore(quick, document.body.firstChild);
+  }
 }
 
 async function init() {
