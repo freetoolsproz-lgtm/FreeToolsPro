@@ -1,0 +1,6 @@
+Font License Notes TXT
+======================
+
+Plain-language notes on common font licenses.
+
+FreeToolsPro — free for personal and commercial use.
