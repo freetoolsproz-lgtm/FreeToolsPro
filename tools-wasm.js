@@ -359,13 +359,23 @@ async function setupBgRemove(o) {
     wProgress(o, 15, t('wasm.loading'));
     let removed = false;
     try {
-      const mod = await import('https://esm.sh/@imgly/background-removal@1.7.0');
+      const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
       const fn = mod.removeBackground || (mod.default && mod.default.removeBackground);
       if (fn) {
-        const blob = await fn(file);
+        // Model weights come from staticimgly.com (now allowed in CSP connect-src).
+        const blob = await fn(file, {
+          publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+          device: 'cpu',
+          output: { format: 'image/png', quality: 0.9 },
+          progress: (key, cur, total) => {
+            if (total > 0) wProgress(o, 15 + Math.round(80 * cur / total), t('wasm.loading'));
+          },
+        });
         const bitmap = await createImageBitmap(blob);
         c.width = bitmap.width; c.height = bitmap.height;
         c.getContext('2d').drawImage(bitmap, 0, 0);
+        o.root.querySelector('[data-bgr-preview]').classList.add('checker');
+        o.root.querySelector('[data-bgr-notice]').hidden = true;
         removed = true;
       }
     } catch (e) { /* fallback below */ }
@@ -375,12 +385,32 @@ async function setupBgRemove(o) {
       c.width = W; c.height = H;
       const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, W, H);
       const d = ctx.getImageData(0, 0, W, H);
-      const corner = [d.data[0], d.data[1], d.data[2]], tol = 48;
-      for (let i = 0; i < d.data.length; i += 4) {
-        if (Math.abs(d.data[i] - corner[0]) < tol && Math.abs(d.data[i + 1] - corner[1]) < tol && Math.abs(d.data[i + 2] - corner[2]) < tol) d.data[i + 3] = 0;
+      const px = d.data, tol = 46, tol2 = tol * tol * 3;
+      const seen = new Uint8Array(W * H);
+      const queue = new Int32Array(W * H * 2); let qh = 0, qt = 0;
+      function push(idx, r, g, b) { if (seen[idx]) return; seen[idx] = 1; if (qt + 1 < queue.length) { queue[qt++] = idx; queue[qt++] = (r << 16) | (g << 8) | b; } }
+      // Seed from every border pixel — works for plain and gently shaded backgrounds,
+      // unlike the old single-corner colour trick.
+      for (let x = 0; x < W; x++) { for (const y of [0, H - 1]) { const i = y * W + x; push(i, px[i*4], px[i*4+1], px[i*4+2]); } }
+      for (let y = 1; y < H - 1; y++) { for (const x of [0, W - 1]) { const i = y * W + x; push(i, px[i*4], px[i*4+1], px[i*4+2]); } }
+      while (qh < qt) {
+        const idx = queue[qh++], col = queue[qh++];
+        const r = (col >> 16) & 255, g = (col >> 8) & 255, b = col & 255;
+        const x = idx % W, y = (idx / W) | 0;
+        const dr = px[idx*4] - r, dg = px[idx*4+1] - g, db = px[idx*4+2] - b;
+        if (dr*dr + dg*dg + db*db > tol2) continue;
+        px[idx*4+3] = 0;
+        if (x > 0) push(idx - 1, r, g, b);
+        if (x < W - 1) push(idx + 1, r, g, b);
+        if (y > 0) push(idx - W, r, g, b);
+        if (y < H - 1) push(idx + W, r, g, b);
       }
       ctx.putImageData(d, 0, 0);
-      o.root.querySelector('[data-bgr-notice]').hidden = false;
+      // No checkerboard illusion when the AI model could not run.
+      o.root.querySelector('[data-bgr-preview]').classList.remove('checker');
+      const note = o.root.querySelector('[data-bgr-notice]');
+      note.hidden = false;
+      note.textContent = t('bgr.fallback') + ' Works best on plain backgrounds.';
     }
     wProgress(o, 100, t('wasm.done'));
     o.root.querySelector('[data-bgr-dl]').hidden = false;
