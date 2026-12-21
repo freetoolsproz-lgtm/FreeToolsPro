@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Usage — FreeToolsPro Admin</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}
+.wrap{max-width:860px;margin:0 auto}h1{font-size:24px}.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:8px 0;font-size:14px}input{padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;width:100%;max-width:420px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left;font-size:14px}
+.msg{font-size:14px;color:#94a3b8}.err{color:#fca5a5}.ok{color:#86efac}
+</style></head><body><div class="wrap">
+<h1>Smart API — Usage Monitor</h1>
+<p class="msg">Admin-only. Uses your existing Supabase admin session. This page is not linked publicly.</p>
+<div class="card" id="loginCard">
+  <label>Admin email <input id="email" type="email" autocomplete="username"></label>
+  <label>Password <input id="pass" type="password" autocomplete="current-password"></label>
+  <button id="signin">Sign in</button> <span class="msg" id="lmsg"></span>
+</div>
+<div class="card" id="dataCard" hidden>
+  <button id="refresh">Refresh usage</button> <span class="msg" id="dmsg"></span>
+  <div id="stats"></div>
+</div>
+</div>
+<script src="../supabase-config.js"></script>
+<script src="js/vendor/supabase.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var client=null, token='';
+  $('signin').onclick=async function(){
+    $('lmsg').textContent='Signing in…';
+    try{
+      var sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+      var r=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+      if(r.error) throw r.error;
+      var em=(r.data.session.user.email||'').toLowerCase();
+      if(em!=='freetoolsproz@gmail.com') throw new Error('Not an admin account.');
+      token=r.data.session.access_token; client=sb; window.supabaseAuthToken=token;
+      $('loginCard').hidden=true; $('dataCard').hidden=false; load();
+    }catch(e){ $('lmsg').className='msg err'; $('lmsg').textContent=e.message||'Sign-in failed.'; }
+  };
+  $('refresh').onclick=load;
+  async function load(){
+    $('dmsg').textContent='Loading…';
+    try{
+      var r=await fetch('/api/ai/metrics',{headers:{Authorization:'Bearer '+token}});
+      var j=await r.json();
+      if(r.status===401||r.status===403){ $('dmsg').className='msg err'; $('dmsg').textContent=j.error.message; return; }
+      if(!j.ok) throw new Error(j.error?.message||'Failed');
+      var rows=Object.keys(j.byProvider||{}).map(function(k){return '<tr><td>'+k+'</td><td>'+j.byProvider[k]+'</td></tr>'.replace(k,k)}).join('');
+      $('stats').innerHTML='<table><tr><th>Metric</th><th>Value</th></tr>'+
+        '<tr><td>Total requests</td><td>'+j.total+'</td></tr>'+
+        '<tr><td>Successful</td><td>'+j.success+'</td></tr>'+
+        '<tr><td>Failed</td><td>'+j.failed+'</td></tr>'+
+        '<tr><td>Rate limited</td><td>'+j.rateLimited+'</td></tr>'+
+        '<tr><td>Avg response</td><td>'+j.avgResponseMs+' ms</td></tr>'+
+        '<tr><td>Today</td><td>'+j.today+'</td></tr>'+
+        '<tr><td>Availability</td><td>'+JSON.stringify(j.availability)+'</td></tr>'+rows+'</table>';
+      $('dmsg').className='msg ok'; $('dmsg').textContent='Updated '+new Date().toLocaleTimeString();
+    }catch(e){ $('dmsg').className='msg err'; $('dmsg').textContent=e.message||'Unavailable (backend may not be deployed).'; }
+  }
+})();
+</script></body></html>
