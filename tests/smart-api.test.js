@@ -1,0 +1,146 @@
+/* FreeToolsPro Smart API Manager — Node tests with mocked provider fetches.
+ * Run: node --test tests/smart-api.test.js
+ */
+import { test, beforeEach, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { onRequest } from '../functions/api/ai.js';
+
+const realFetch = globalThis.fetch;
+let calls;
+
+function ctx(url, method = 'GET', body, env = {}, headers = {}) {
+  const h = { origin: 'https://freetoolspro.app', ...headers };
+  if (method === 'POST') h['content-type'] = 'application/json';
+  const req = new Request(url, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  return { request: req, env, params: { path: '' }, waitUntil: () => {} };
+}
+function pathCtx(p, method, body, env, headers) {
+  const c = ctx('https://freetoolspro.app/api/ai/' + p, method, body, env, headers);
+  c.params.path = p;
+  return c;
+}
+function resp(status, data, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', ...headers } });
+}
+
+beforeEach(() => { calls = []; });
+after(() => { globalThis.fetch = realFetch; });
+
+test('health reports provider configuration without exposing keys', async () => {
+  const r = await onRequest(pathCtx('health', 'GET', null, { GEMINI_API_KEY: 'SECRET123' }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.providers.find((p) => p.id === 'gemini').configured, true);
+  assert.equal(JSON.stringify(j).includes('SECRET123'), false);
+});
+
+test('no keys configured => honest NO_PROVIDER error, no fake output', async () => {
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-writing', input: 'Hello' }, {}));
+  assert.equal(r.status, 503);
+  const j = await r.json();
+  assert.equal(j.ok, false);
+  assert.equal(j.error.code, 'NO_PROVIDER');
+  assert.equal(j.output, undefined);
+});
+
+test('unknown task and empty/oversized input are rejected', async () => {
+  const a = await onRequest(pathCtx('generate', 'POST', { task: 'nope', input: 'x' }, {}));
+  assert.equal(a.status, 400);
+  const b = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: '' }, {}));
+  assert.equal(b.status, 400);
+  const c = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'x'.repeat(9000) }, {}));
+  assert.equal(c.status, 400);
+});
+
+test('Gemini success path normalizes response and hides key', async () => {
+  globalThis.fetch = async (url, init) => {
+    calls.push(url);
+    if (url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    assert.equal(String(init.headers?.['content-type'] || '').includes('json'), true);
+    assert.equal(JSON.stringify(init.body).includes('SECRET123'), false);
+    return resp(200, { candidates: [{ content: { parts: [{ text: 'A clean draft.' }] } }], usageMetadata: { totalTokenCount: 12 } });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-writing', input: 'Write an email' }, { GEMINI_API_KEY: 'SECRET123' }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.ok, true);
+  assert.equal(j.provider, 'gemini');
+  assert.equal(j.output, 'A clean draft.');
+  assert.equal(j.meta.tokens, 12);
+  assert.equal(JSON.stringify(j).includes('SECRET123'), false);
+  assert.equal(calls.length, 2);
+});
+
+test('429 is retried with backoff, then succeeds', async () => {
+  let gen = 0;
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    gen++;
+    if (gen === 1) return resp(429, { error: 'rate limit' });
+    return resp(200, { candidates: [{ content: { parts: [{ text: 'OK after retry' }] } }] });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'Hi' }, { GEMINI_API_KEY: 'K' }));
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).output, 'OK after retry');
+  assert.equal(gen, 2);
+});
+
+test('Gemini 5xx falls back to compatible Groq provider', async () => {
+  globalThis.fetch = async (url, init) => {
+    calls.push(url);
+    if (url.includes('generativelanguage') && url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    if (url.includes('generativelanguage')) return resp(500, { error: 'server error' });
+    if (url.includes('groq') && url.includes('/models')) return resp(200, { data: [{ id: 'llama-3.1-8b-instant' }] });
+    assert.equal(String(init.headers?.Authorization || '').startsWith('Bearer '), true);
+    return resp(200, { choices: [{ message: { content: 'Groq answer' } }], usage: { total_tokens: 9 } });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-summarize', input: 'Long text here' },
+    { GEMINI_API_KEY: 'K1', GROQ_API_KEY: 'K2' }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.provider, 'groq');
+  assert.equal(j.meta.fallbackUsed, true);
+  assert.deepEqual(j.meta.failedProviders, ['gemini']);
+  assert.equal(j.output, 'Groq answer');
+  assert.equal(calls.some((u) => String(u).includes('K1') && !String(u).includes('models?')), true);
+});
+
+test('all providers failing => clear error, never a fake success', async () => {
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.includes('models')) return resp(200, url.includes('groq') ? { data: [{ id: 'llama-3.1-8b-instant' }] } : { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    return resp(503, { error: 'down' });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'Hi' },
+    { GEMINI_API_KEY: 'K1', GROQ_API_KEY: 'K2' }));
+  assert.equal(r.status, 503);
+  const j = await r.json();
+  assert.equal(j.ok, false);
+  assert.match(j.error.code, /PROVIDERS_UNAVAILABLE/);
+  assert.equal(j.output, undefined);
+});
+
+test('method restriction and CORS preflight', async () => {
+  const bad = await onRequest(ctx('https://freetoolspro.app/api/ai/generate', 'DELETE'));
+  assert.equal(bad.status, 405);
+  const pre = await onRequest(ctx('https://freetoolspro.app/api/ai/generate', 'OPTIONS'));
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('access-control-allow-origin'), 'https://freetoolspro.app');
+});
+
+test('metrics requires admin session (no public dashboard)', async () => {
+  const r = await onRequest(pathCtx('metrics', 'GET'));
+  assert.equal(r.status, 401);
+});
+
+test('frontend client reports honest failure with no backend', async () => {
+  globalThis.fetch = async () => resp(503, { ok: false, error: { code: 'NO_PROVIDER', message: 'No AI provider is configured.' } });
+  await import('../api-manager.js');
+  const api = globalThis.FreeToolsAPI;
+  assert.equal(typeof api.callAI, 'function');
+  const out = await api.callAI('ai-chat', 'hello', { cache: false });
+  assert.equal(out.ok, false);
+  assert.equal(out.error.code, 'NO_PROVIDER');
+  assert.equal(out.output, undefined);
+});
