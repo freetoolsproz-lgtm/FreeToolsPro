@@ -211,3 +211,85 @@ test('KV snapshot stores aggregate counters only, never PII or keys', async () =
   assert.ok(snap.failureCategories);
   assert.ok(snap.note.includes('no IP'));
 });
+
+test('Workers AI success path validates response and hides Account ID / token', async () => {
+  globalThis.fetch = async (url, init) => {
+    calls.push(url);
+    assert.equal(String(init.headers?.Authorization || '').startsWith('Bearer '), true);
+    if (url.includes('/ai/models/search')) return resp(200, { success: true, result: [{ id: '@cf/meta/llama-3.1-8b-instruct' }, { id: '@cf/tts/foo' }] });
+    if (url.includes('/ai/run/')) return resp(200, { success: true, result: { response: 'Workers AI answer', tokens: 7 } });
+    return resp(200, {});
+  };
+  const env = { CLOUDFLARE_ACCOUNT_ID: 'ACCOUNT123', CLOUDFLARE_API_TOKEN: 'TOKEN123' };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hello' }, env));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.provider, 'workersai');
+  assert.equal(j.output, 'Workers AI answer');
+  assert.equal(j.meta.tokens, 7);
+  assert.equal(JSON.stringify(j).includes('ACCOUNT123'), false);
+  assert.equal(JSON.stringify(j).includes('TOKEN123'), false);
+});
+
+test('Workers AI invalid response is rejected (no fake success)', async () => {
+  globalThis.fetch = async (url) => {
+    if (url.includes('/ai/models/search')) return resp(200, { success: true, result: [{ id: '@cf/meta/llama-3.1-8b-instruct' }] });
+    return resp(200, { success: true, result: {} });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' },
+    { CLOUDFLARE_ACCOUNT_ID: 'A', CLOUDFLARE_API_TOKEN: 'T' }));
+  assert.equal(r.status, 503);
+  assert.equal((await r.json()).output, undefined);
+});
+
+test('fallback chain Gemini -> Groq -> Workers AI', async () => {
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.includes('generativelanguage') && url.endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    if (url.includes('generativelanguage')) return resp(500, { error: 'down' });
+    if (url.includes('groq') && url.includes('/models')) return resp(200, { data: [{ id: 'llama-test' }] });
+    if (url.includes('groq')) return resp(503, { error: 'down' });
+    if (url.includes('/ai/models/search')) return resp(200, { success: true, result: [{ id: '@cf/meta/llama-3.1-8b-instruct' }] });
+    if (url.includes('/ai/run/')) return resp(200, { success: true, result: { response: 'Third provider used' } });
+    return resp(200, {});
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' }, {
+    GEMINI_API_KEY: 'K1', GROQ_API_KEY: 'K2', CLOUDFLARE_ACCOUNT_ID: 'A3', CLOUDFLARE_API_TOKEN: 'K3',
+  }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.provider, 'workersai');
+  assert.equal(j.output, 'Third provider used');
+  assert.equal(j.meta.fallbackUsed, true);
+  assert.deepEqual(j.meta.failedProviders, ['gemini', 'groq']);
+  assert.equal(JSON.stringify(j).includes('K1') || JSON.stringify(j).includes('K2') || JSON.stringify(j).includes('K3'), false);
+});
+
+test('health shows all three providers and no Cloudflare secrets', async () => {
+  const r = await onRequest(pathCtx('health', 'GET', null, {
+    GEMINI_API_KEY: 'G_SECRET', GROQ_API_KEY: 'Q_SECRET', CLOUDFLARE_ACCOUNT_ID: 'A_SECRET', CLOUDFLARE_API_TOKEN: 'T_SECRET', WORKERS_AI_MODEL: '@cf/custom-model',
+  }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.deepEqual(j.providers.map((p) => p.id), ['gemini', 'groq', 'workersai']);
+  assert.equal(j.providers.find((p) => p.id === 'workersai').status, 'configured');
+  assert.equal(j.providers.find((p) => p.id === 'workersai').modelSource, 'explicit_override');
+  assert.equal(JSON.stringify(j).includes('SECRET'), false);
+});
+
+test('Workers AI explicit model override avoids discovery call', async () => {
+  let discoveryCalled = false;
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.includes('/ai/models/search')) { discoveryCalled = true; return resp(200, { success: true, result: [] }); }
+    if (url.includes('/ai/run/')) return resp(200, { success: true, result: { response: 'Override OK' } });
+    return resp(200, {});
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' }, {
+    CLOUDFLARE_ACCOUNT_ID: 'A', CLOUDFLARE_API_TOKEN: 'T', WORKERS_AI_MODEL: '@cf/meta/custom',
+  }));
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).output, 'Override OK');
+  assert.equal(discoveryCalled, false);
+  assert.equal(calls.some((u) => decodeURIComponent(String(u)).includes('@cf/meta/custom')), true);
+});

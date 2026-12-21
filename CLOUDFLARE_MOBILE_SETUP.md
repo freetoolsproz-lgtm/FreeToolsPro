@@ -20,10 +20,12 @@ Create the rule exactly as written in `CLOUDFLARE_WAF_SETUP.md`: Path contains `
 4. Add only the keys you actually have:
    - `GEMINI_API_KEY` — from Google AI Studio.
    - `GROQ_API_KEY` — from Groq console.
-5. Optional secrets: `GEMINI_MODEL`, `GROQ_MODEL` (exact model IDs from your account), `ADMIN_EMAILS` (comma separated).
+   - `CLOUDFLARE_ACCOUNT_ID` — Workers AI → Use REST API → copy Account ID.
+   - `CLOUDFLARE_API_TOKEN` — Workers AI → Create a Workers AI API Token (needs Workers AI Read/Edit or Metadata Read). Copy once; it is hidden afterwards.
+5. Optional secrets: `GEMINI_MODEL`, `GROQ_MODEL`, `WORKERS_AI_MODEL` (exact model ID from your account, e.g. `@cf/meta/llama-3.1-8b-instruct`), `ADMIN_EMAILS` (comma separated). If `WORKERS_AI_MODEL` is omitted, the manager discovers available text models from your account via the official Models Search API.
 6. Tap **Save**. Secrets are encrypted and never shown again. Do not paste them in GitHub, chat, or any frontend file.
 
-If you add no keys, the site still works; AI endpoints honestly return `NO_PROVIDER`.
+If you add no keys, the site still works; AI endpoints honestly return `NO_PROVIDER`. Fallback order is Gemini → Groq → Workers AI. Workers AI is included in the Free Workers plan with a daily neuron allocation; check quota in the dashboard, and never enable paid billing automatically.
 
 ## C. Optional monitoring persistence (KV)
 
@@ -49,7 +51,7 @@ If Supabase is not configured and you want zero monitoring calls:
 | URL | Expected |
 |---|---|
 | `https://freetoolspro.app/` | normal homepage |
-| `https://freetoolspro.app/api/ai/health` | JSON with `status: "ready"` or `"local_only"` |
+| `https://freetoolspro.app/api/ai/health` | JSON with `status: "ready"` or `"local_only"`; `providers` lists gemini, groq, workersai with `configured` booleans — never key values |
 | `https://freetoolspro.app/blog/` | normal blog |
 | `https://freetoolspro.app/admin/api-monitor.html` | admin sign-in only |
 | 5 rapid AI requests | 5th blocked by WAF (429) if rule enabled |

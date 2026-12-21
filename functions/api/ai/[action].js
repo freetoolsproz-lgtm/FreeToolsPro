@@ -133,7 +133,7 @@ function noteUsage(provider, ok, ms, rateLimited) {
   usage.total++;
   if (ok) usage.success++; else usage.failed++;
   if (rateLimited) usage.rateLimited++;
-  if (provider && ['gemini', 'groq'].includes(provider)) {
+  if (provider && ['gemini', 'groq', 'workersai'].includes(provider)) {
     usage.byProvider[provider] = (usage.byProvider[provider] || 0) + 1;
   }
   usage.latencySum += ms;
@@ -259,6 +259,64 @@ const PROVIDERS = [
       return { output: out, tokens: j.usage?.total_tokens ?? null };
     },
   },
+  {
+    id: 'workersai',
+    label: 'Cloudflare Workers AI',
+    timeoutMs: 20000,
+    supports: () => true,
+    configured: (env) => Boolean(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN),
+    async discoverModels(env) {
+      if (env.WORKERS_AI_MODEL) return [env.WORKERS_AI_MODEL];
+      const account = env.CLOUDFLARE_ACCOUNT_ID;
+      // Official endpoint: GET /accounts/{account_id}/ai/models/search
+      // task filter keeps this to text-generation models available to THIS account.
+      const r = await withTimeout(
+        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/models/search?task=Text%20Generation&hide_experimental=true&per_page=100`,
+        { method: 'GET', headers: { Authorization: 'Bearer ' + env.CLOUDFLARE_API_TOKEN, accept: 'application/json' } },
+        this.timeoutMs,
+      );
+      if (!r.ok) { const e = new Error('workersai models HTTP ' + r.status); e.status = r.status; throw e; }
+      const j = await r.json();
+      if (j.success === false) throw new Error('workersai models API reported failure');
+      const list = Array.isArray(j.result) ? j.result : (Array.isArray(j.data) ? j.data : []);
+      const models = list
+        .map((m) => String(m.id || m.name || '').trim())
+        .filter((id) => id && id.startsWith('@cf/') && !/(tts|embed|image|vision|speech|whisper|guard|ocr)/i.test(id));
+      if (!models.length) throw new Error('no text-generation Workers AI model for this account');
+      return models;
+    },
+    async run(model, spec, text, env) {
+      const account = env.CLOUDFLARE_ACCOUNT_ID;
+      // Official endpoint: POST /accounts/{account_id}/ai/run/{model_name}
+      const r = await withTimeout(
+        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/run/${encodeURIComponent(model)}`,
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            Authorization: 'Bearer ' + env.CLOUDFLARE_API_TOKEN,
+          },
+          body: JSON.stringify({
+            prompt: spec.system + '\n\n' + text,
+            max_tokens: spec.maxOutput,
+            temperature: 0.4,
+          }),
+        },
+        this.timeoutMs,
+      );
+      if (!r.ok) {
+        const e = new Error('workersai HTTP ' + r.status);
+        e.status = r.status;
+        e.retryAfter = r.headers.get('retry-after');
+        throw e;
+      }
+      const j = await r.json();
+      if (j.success === false) throw new Error('workersai API reported failure');
+      const out = typeof j.result?.response === 'string' ? j.result.response.trim() : '';
+      if (!out) throw new Error('empty workersai output');
+      return { output: out, tokens: j.result?.tokens ?? null };
+    },
+  },
 ];
 
 async function callProvider(provider, env, spec, text) {
@@ -373,7 +431,8 @@ async function persistUsage(env) {
 function handleHealth(request, env) {
   const providers = PROVIDERS.map((p) => {
     const configured = p.configured(env);
-    const override = p.id === 'gemini' ? env.GEMINI_MODEL : env.GROQ_MODEL;
+    const overrides = { gemini: env.GEMINI_MODEL, groq: env.GROQ_MODEL, workersai: env.WORKERS_AI_MODEL };
+    const override = overrides[p.id];
     return {
       id: p.id,
       label: p.label,
