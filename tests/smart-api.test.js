@@ -293,3 +293,42 @@ test('Workers AI explicit model override avoids discovery call', async () => {
   assert.equal(discoveryCalled, false);
   assert.equal(calls.some((u) => decodeURIComponent(String(u)).includes('@cf/meta/custom')), true);
 });
+
+test('app-level rate limit returns 429 after 20 requests per IP', async () => {
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    return resp(200, { candidates: [{ content: { parts: [{ text: 'ok' }] } }] });
+  };
+  const env = { GEMINI_API_KEY: 'K' };
+  let codes = [];
+  for (let i = 0; i < 22; i++) {
+    const c = pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' }, env, { 'cf-connecting-ip': 'rate-limit-test-ip' });
+    codes.push((await onRequest(c)).status);
+  }
+  assert.equal(codes.filter((c) => c === 200).length, 20);
+  assert.equal(codes.filter((c) => c === 429).length, 2);
+});
+
+test('timeout (AbortError) is retried then reported honestly', async () => {
+  globalThis.fetch = async () => { const e = new Error('aborted'); e.name = 'AbortError'; throw e; };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' }, { GEMINI_API_KEY: 'K' }, { 'cf-connecting-ip': 'timeout-test-ip' }));
+  assert.equal(r.status, 503);
+  const j = await r.json();
+  assert.equal(j.ok, false);
+  assert.equal(j.output, undefined);
+});
+
+test('timeout on primary falls back to next provider', async () => {
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.includes('generativelanguage')) { const e = new Error('aborted'); e.name = 'AbortError'; throw e; }
+    if (url.includes('groq') && url.includes('/models')) return resp(200, { data: [{ id: 'llama-test' }] });
+    return resp(200, { choices: [{ message: { content: 'Groq after timeout' } }] });
+  };
+  const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-chat', input: 'hi' }, { GEMINI_API_KEY: 'K1', GROQ_API_KEY: 'K2' }, { 'cf-connecting-ip': 'timeout-fallback-test-ip' }));
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.provider, 'groq');
+  assert.equal(j.meta.fallbackUsed, true);
+  assert.equal(j.output, 'Groq after timeout');
+});
