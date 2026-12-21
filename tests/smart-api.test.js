@@ -145,3 +145,69 @@ test('frontend client reports honest failure with no backend', async () => {
   assert.equal(out.error.code, 'NO_PROVIDER');
   assert.equal(out.output, undefined);
 });
+
+test('health reports explicit ready/local_only status without calling providers', async () => {
+  globalThis.fetch = async () => { throw new Error('health must not call providers'); };
+  const local = await onRequest(pathCtx('health', 'GET', null, {}));
+  const lj = await local.json();
+  assert.equal(lj.ok, true);
+  assert.equal(lj.status, 'local_only');
+  assert.equal(lj.ready, false);
+  assert.equal(lj.providers.find((p) => p.id === 'gemini').status, 'not_configured');
+  const ready = await onRequest(pathCtx('health', 'GET', null, { GEMINI_API_KEY: 'SECRET123' }));
+  const rj = await ready.json();
+  assert.equal(rj.status, 'ready');
+  assert.equal(rj.ready, true);
+  assert.equal(rj.providers.find((p) => p.id === 'gemini').modelSource, 'account_discovery');
+  assert.equal(JSON.stringify(rj).includes('SECRET123'), false);
+});
+
+test('monitoring can be disabled without breaking the API', async () => {
+  const r = await onRequest(pathCtx('metrics', 'GET', null, { DISABLE_MONITORING: 'true' }, { authorization: 'Bearer token' }));
+  assert.equal(r.status, 503);
+  assert.equal((await r.json()).error.code, 'MONITORING_DISABLED');
+  const h = await onRequest(pathCtx('health', 'GET', null, { DISABLE_MONITORING: 'true' }));
+  assert.equal((await h.json()).ok, true);
+});
+
+test('admin allowlist enforced server-side after Supabase token verification', async () => {
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (String(url).includes('/auth/v1/user')) return resp(200, { email: 'attacker@example.com' });
+    return resp(200, {});
+  };
+  const denied = await onRequest(pathCtx('metrics', 'GET', null, {}, { authorization: 'Bearer fake' }));
+  assert.equal(denied.status, 403);
+  assert.equal((await denied.json()).error.code, 'FORBIDDEN');
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (String(url).includes('/auth/v1/user')) return resp(200, { email: 'freetoolsproz@gmail.com' });
+    return resp(200, {});
+  };
+  const allowed = await onRequest(pathCtx('metrics', 'GET', null, {}, { authorization: 'Bearer fake' }));
+  assert.equal(allowed.status, 200);
+  assert.equal((await allowed.json()).ok, true);
+});
+
+test('KV snapshot stores aggregate counters only, never PII or keys', async () => {
+  let saved = null;
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    if (url.endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    return resp(200, { candidates: [{ content: { parts: [{ text: 'OK' }] } }] });
+  };
+  const env = { GEMINI_API_KEY: 'SECRET123', API_USAGE: { put: async (k, v) => { saved = { k, v }; } } };
+  const c = pathCtx('generate', 'POST', { task: 'ai-chat', input: 'private user text' }, env);
+  c.waitUntil = (p) => p; // execute synchronously for the test
+  const r = await onRequest(c);
+  assert.equal(r.status, 200);
+  await Promise.resolve();
+  assert.ok(saved, 'KV put was called');
+  assert.equal(saved.k, 'smart-api:counters');
+  assert.equal(saved.v.includes('SECRET123'), false);
+  assert.equal(saved.v.includes('private user text'), false);
+  const snap = JSON.parse(saved.v);
+  assert.equal(typeof snap.total, 'number');
+  assert.ok(snap.failureCategories);
+  assert.ok(snap.note.includes('no IP'));
+});

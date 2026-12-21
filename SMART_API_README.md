@@ -27,7 +27,9 @@ Website (existing static pages)
 | `_routes.json` | `include: ["/api/*"]` — static pages/files never invoke Functions; preserves free static hosting |
 | `api-manager.js` | Frontend client `window.FreeToolsAPI.callAI(task, input, opts)` — no keys, honest failures |
 | `admin/api-monitor.html` | Admin-only usage page — uses existing Supabase sign-in + server-side email allowlist. Not linked publicly |
-| `tests/smart-api.test.js` | 10 mocked Node tests (success, 429 retry, 5xx fallback, key-less, validation, CORS, auth) |
+| `tests/smart-api.test.js` | 14 mocked Node tests (success, 429 retry, 5xx fallback, key-less, validation, CORS, admin allowlist, health, KV privacy) |
+| `CLOUDFLARE_WAF_SETUP.md` | Verified Free-plan WAF facts + exact rate-limiting rule |
+| `CLOUDFLARE_MOBILE_SETUP.md` | Phone-friendly Cloudflare dashboard steps |
 
 No existing source file was edited. `main` was untouched.
 
@@ -38,7 +40,7 @@ No existing source file was edited. `main` was untouched.
 - Provider keys are read only from Cloudflare Pages environment/Secrets, never from frontend JS.
 - Models are discovered from each provider account at runtime (`GEMINI_MODEL` / `GROQ_MODEL` override if set). No deprecated model name is hardcoded.
 - Output is capped; input is capped; identical in-flight calls are de-duplicated and results cached 5 minutes in memory only.
-- Per-IP best-effort limit: 20 requests / minute (per isolate, not a distributed guarantee).
+- Per-IP best-effort limit: 20 requests / minute (per isolate, not a distributed guarantee). Edge protection: see `CLOUDFLARE_WAF_SETUP.md` — on Free, 1 rule, path-only, 4 requests/10s is the closest safe rule; verify in your dashboard, never assume availability.
 
 ## Cloudflare configuration (owner action)
 
@@ -84,7 +86,7 @@ Example integration in a *new* AI-backed feature only:
 
 ## Testing (actually executed)
 
-`node --test tests/smart-api.test.js` → **10/10 PASS**:
+`node --test tests/smart-api.test.js` → **14/14 PASS**:
 1. health hides keys
 2. no keys → honest `NO_PROVIDER`
 3. unknown/empty/oversized input rejected
@@ -95,6 +97,10 @@ Example integration in a *new* AI-backed feature only:
 8. method restriction + CORS
 9. metrics requires admin session
 10. frontend client reports honest failure without backend
+11. explicit health status (ready / local_only), no provider calls, no key leak
+12. monitoring can be disabled (`DISABLE_MONITORING=true`) without breaking API
+13. admin allowlist enforced server-side after Supabase token verification
+14. KV snapshot holds aggregate counters only — no IP, user text, tokens or keys
 
 Also: existing 150 tool routes smoke test → **150/150 opened without JS exception, 0 failures** (unchanged).
 
@@ -113,10 +119,16 @@ Also: existing 150 tool routes smoke test → **150/150 opened without JS except
 - Groq: `max_tokens` → `max_completion_tokens` (official docs deprecate the former); model filter widened to all chat models (gpt-oss, kimi, etc.).
 - All 10 mocked tests re-run and PASS after these fixes.
 
+## Monitoring / Supabase resilience
+- `/api/ai/metrics` is **optional**. If Supabase is not configured the public defaults are used; if unreachable it returns 401/503 without affecting `/api/ai/generate` or any website tool.
+- Set `DISABLE_MONITORING=true` to turn monitoring off entirely — health, generation and all static pages keep working.
+- Admin allowlisting is enforced **server-side** (Supabase token verified at `/auth/v1/user`, then email checked against allowlist). Frontend values cannot bypass it.
+- `API_USAGE` KV, when bound, stores only aggregate counters with bounded daily keys (max 30 days) and failure categories (rate_limited / unavailable / invalid / other). No IP addresses, user input, tokens or keys are ever stored.
+
 ## Deployment checklist
 
 1. Review branch `smart-api-manager`; merge into `main` when satisfied.
-2. Add Cloudflare Secrets above (leave unset to keep everything local/honest).
+2. Add Cloudflare Secrets above (leave unset to keep everything local/honest). Follow `CLOUDFLARE_MOBILE_SETUP.md`; WAF rule per `CLOUDFLARE_WAF_SETUP.md` only if available in your account.
 3. Cloudflare rebuilds automatically on push; purge cache once.
 4. Open `https://freetoolspro.app/api/ai/health` → expect `configured:false` until keys are added.
 5. Sign in at `https://freetoolspro.app/admin/api-monitor.html` → usage view (backend must be deployed).

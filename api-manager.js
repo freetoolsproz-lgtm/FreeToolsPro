@@ -129,6 +129,7 @@
     }, 8000);
     if (res.status === 401) return normalizeError('UNAUTHORIZED', 'Session expired. Sign in again.');
     if (res.status === 403) return normalizeError('FORBIDDEN', 'Admin access only.');
+    if (res.status === 503 && res.data?.error?.code === 'MONITORING_DISABLED') return normalizeError('MONITORING_DISABLED', 'Monitoring is disabled; all tools still work.');
     if (!res.data || res.data.ok !== true) return normalizeError('METRICS_FAILED', 'Usage data unavailable.');
     return res.data;
   }

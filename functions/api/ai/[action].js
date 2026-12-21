@@ -115,8 +115,17 @@ async function sleep(ms) {
 /* ------------------------- usage / rate limit ------------------------- */
 const usage = {
   total: 0, success: 0, failed: 0, rateLimited: 0, byProvider: {},
-  latencySum: 0, days: {},
+  failureCategories: {}, latencySum: 0, days: {},
 };
+// Only non-sensitive categories are ever counted (never input text, IP or tokens).
+function noteFailure(category) {
+  const key = ['rate_limited', 'unavailable', 'invalid'].includes(category) ? category : 'other';
+  usage.failureCategories[key] = (usage.failureCategories[key] || 0) + 1;
+}
+function boundDays() {
+  const keys = Object.keys(usage.days).sort();
+  while (keys.length > 30) delete usage.days[keys.shift()];
+}
 const ipWindow = new Map(); // best-effort, per-isolate
 const IP_LIMIT = 20;        // requests / minute / IP
 
@@ -124,10 +133,13 @@ function noteUsage(provider, ok, ms, rateLimited) {
   usage.total++;
   if (ok) usage.success++; else usage.failed++;
   if (rateLimited) usage.rateLimited++;
-  if (provider) usage.byProvider[provider] = (usage.byProvider[provider] || 0) + 1;
+  if (provider && ['gemini', 'groq'].includes(provider)) {
+    usage.byProvider[provider] = (usage.byProvider[provider] || 0) + 1;
+  }
   usage.latencySum += ms;
   const day = new Date().toISOString().slice(0, 10);
   usage.days[day] = (usage.days[day] || 0) + 1;
+  boundDays();
 }
 
 function checkRateLimit(ip) {
@@ -294,7 +306,7 @@ async function handleGenerate(request, env, ctx) {
 
   const ip = clientIp(request);
   if (!checkRateLimit(ip)) {
-    noteUsage('none', false, 0, true);
+    noteUsage('none', false, 0, true); noteFailure('rate_limited');
     return safeError('RATE_LIMITED', 'Too many requests. Try again shortly.', 429);
   }
 
@@ -327,10 +339,12 @@ async function handleGenerate(request, env, ctx) {
     } catch (err) {
       const status = err.status || 0;
       failures.push({ provider: provider.id, status, reason: status === 429 ? 'rate_limited' : 'unavailable' });
-      if (status === 429) noteUsage(provider.id, false, 0, true);
+      if (status === 429) { noteUsage(provider.id, false, 0, true); noteFailure('rate_limited'); }
+      else noteFailure('unavailable');
     }
   }
   noteUsage('all', false, Date.now() - started, false);
+  noteFailure('unavailable');
   ctx?.waitUntil?.(persistUsage(env));
   return safeError(
     'PROVIDERS_UNAVAILABLE',
@@ -342,20 +356,46 @@ async function handleGenerate(request, env, ctx) {
 async function persistUsage(env) {
   if (!env.API_USAGE) return; // optional KV binding — no paid dependency
   try {
-    await env.API_USAGE.put('smart-api:counters', JSON.stringify({
-      ...usage,
+    const snapshot = {
+      total: usage.total, success: usage.success, failed: usage.failed,
+      rateLimited: usage.rateLimited,
+      byProvider: { ...usage.byProvider },
+      failureCategories: { ...usage.failureCategories },
       avgMs: usage.success ? Math.round(usage.latencySum / usage.success) : 0,
+      days: { ...usage.days },
       updated: new Date().toISOString(),
-    }));
+      note: 'Aggregate counters only — no IP, user text, tokens or keys are stored.',
+    };
+    await env.API_USAGE.put('smart-api:counters', JSON.stringify(snapshot));
   } catch (_) { /* monitoring must never break the tool */ }
 }
 
 function handleHealth(request, env) {
+  const providers = PROVIDERS.map((p) => {
+    const configured = p.configured(env);
+    const override = p.id === 'gemini' ? env.GEMINI_MODEL : env.GROQ_MODEL;
+    return {
+      id: p.id,
+      label: p.label,
+      configured,
+      status: configured ? 'configured' : 'not_configured',
+      modelSource: override ? 'explicit_override' : (configured ? 'account_discovery' : 'none'),
+      note: configured
+        ? 'Key is set in Cloudflare. Model compatibility is verified at request time via the account model list.'
+        : 'No key configured — AI tasks return NO_PROVIDER; local tools keep working.',
+    };
+  });
+  const ready = providers.some((p) => p.configured);
   return json({
     ok: true,
-    providers: PROVIDERS.map((p) => ({ id: p.id, label: p.label, configured: p.configured(env) })),
+    ready,
+    status: ready ? 'ready' : 'local_only',
+    providers,
     tasks: Object.keys(TASKS),
-    note: 'Keys live in Cloudflare Secrets. No key value is ever exposed here.',
+    rateLimit: { appLevel: '20 requests/minute per IP (best effort)', edge: 'Configure Cloudflare WAF rate limiting; free plan allows 1 rule, path-only, 10s period' },
+    monitoring: env.DISABLE_MONITORING === 'true' || !env.SUPABASE_URL
+      ? 'optional_supabase_defaults' : 'configured',
+    note: 'No key value is exposed here. Health never calls a provider and never spends quota.',
   }, 200, corsHeaders(request.headers.get('origin'), request));
 }
 
@@ -363,6 +403,9 @@ async function handleMetrics(request, env) {
   const auth = request.headers.get('authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   if (!token) return safeError('UNAUTHORIZED', 'Admin session required.', 401);
+  if (env.DISABLE_MONITORING === 'true') {
+    return safeError('MONITORING_DISABLED', 'Monitoring is disabled. The website and AI endpoints keep working.', 503);
+  }
   const supaUrl = env.SUPABASE_URL || 'https://ixtzkiuxrmqvebmtfigj.supabase.co';
   const anon = env.SUPABASE_ANON_KEY || 'sb_publishable_8i07RFHwzX4p58hshwlTjw_5fhH-VMY';
   let email = '';
@@ -375,9 +418,12 @@ async function handleMetrics(request, env) {
   } catch (_) {
     return safeError('UNAUTHORIZED', 'Could not verify session.', 401);
   }
+  if (!email || !email.includes('@')) return safeError('UNAUTHORIZED', 'Invalid admin identity.', 401);
   const allowed = (env.ADMIN_EMAILS || DEFAULT_ADMIN_EMAILS.join(','))
     .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (!allowed.includes(email)) return safeError('FORBIDDEN', 'Admin access only.', 403);
+  // Allowlisting is enforced here, on the server, after Supabase verifies the token.
+  // No frontend value can bypass this check.
 
   const day = new Date().toISOString().slice(0, 10);
   return json({
