@@ -7,7 +7,8 @@ Additive system on branch `smart-api-manager`. It does **not** change any existi
 ```
 Website (existing static pages)
    └─ api-manager.js  (frontend router: local-first, cache, debounce, honest errors)
-        └─ /api/ai/*  ──► Cloudflare Pages Function: functions/api/ai.js
+        └─ /api/ai/*  ──► Cloudflare Pages Function: functions/api/ai/[action].js
+                      + _routes.json (only /api/* invokes Functions)
                               ├─ validation / timeout / rate-limit / CORS
                               ├─ central provider registry
                               │     ├─ Gemini adapter  (key from Cloudflare Secret)
@@ -22,7 +23,8 @@ Website (existing static pages)
 
 | File | Purpose |
 |---|---|
-| `functions/api/ai.js` | Cloudflare Pages Function — `POST /api/ai/generate`, `GET /api/ai/health`, `GET /api/ai/metrics` |
+| `functions/api/ai/[action].js` | Cloudflare Pages Function — `POST /api/ai/generate`, `GET /api/ai/health`, `GET /api/ai/metrics` (dynamic route) |
+| `_routes.json` | `include: ["/api/*"]` — static pages/files never invoke Functions; preserves free static hosting |
 | `api-manager.js` | Frontend client `window.FreeToolsAPI.callAI(task, input, opts)` — no keys, honest failures |
 | `admin/api-monitor.html` | Admin-only usage page — uses existing Supabase sign-in + server-side email allowlist. Not linked publicly |
 | `tests/smart-api.test.js` | 10 mocked Node tests (success, 429 retry, 5xx fallback, key-less, validation, CORS, auth) |
@@ -54,7 +56,7 @@ In **Cloudflare Pages → project → Settings → Environment variables** add S
 
 Deploy from `main` (or this branch) via the existing GitHub → Cloudflare Pages connection. The Pages Functions directory is detected automatically. **No `wrangler.toml` is required** for dashboard-configured Pages.
 
-GitHub Pages: the workflow uploads the whole repo as a static artifact; `functions/*.js` are harmless static files there and `/api/*` will simply 404 (the frontend reports this honestly). This does not break the existing GitHub Pages deploy.
+GitHub Pages: the workflow uploads the whole repo as a static artifact; `functions/**` and `_routes.json` are harmless static files there and `/api/*` will simply 404 (the frontend reports this honestly). This does not break the existing GitHub Pages deploy.
 
 ## Supported tasks (opt-in for future tools)
 
@@ -103,6 +105,13 @@ Also: existing 150 tool routes smoke test → **150/150 opened without JS except
 - `/api/ai/metrics` counters are per-isolate in memory unless optional KV is bound; numbers can reset on worker restart.
 - Rate limiting is best-effort per isolate; production abuse protection should additionally use Cloudflare WAF/rate-limiting rules.
 - `freetoolspro.app` (Cloudflare) still needs its own deploy + cache purge by the owner.
+
+## Pre-production review fixes (branch only, not deployed)
+- Fixed Pages routing: `functions/api/ai.js` → `functions/api/ai/[action].js` (the old path only matched `/api/ai`, not `/api/ai/generate|health|metrics`).
+- Added `_routes.json` (`include: ["/api/*"]`) so the ~860 static pages do not consume Functions requests.
+- Gemini key moved from URL query to `x-goog-api-key` header; image/embedding models excluded; output token headroom added for thinking models.
+- Groq: `max_tokens` → `max_completion_tokens` (official docs deprecate the former); model filter widened to all chat models (gpt-oss, kimi, etc.).
+- All 10 mocked tests re-run and PASS after these fixes.
 
 ## Deployment checklist
 

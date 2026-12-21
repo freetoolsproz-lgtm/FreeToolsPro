@@ -3,7 +3,7 @@
  */
 import { test, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequest } from '../functions/api/ai.js';
+import { onRequest } from '../functions/api/ai/[action].js';
 
 const realFetch = globalThis.fetch;
 let calls;
@@ -16,7 +16,7 @@ function ctx(url, method = 'GET', body, env = {}, headers = {}) {
 }
 function pathCtx(p, method, body, env, headers) {
   const c = ctx('https://freetoolspro.app/api/ai/' + p, method, body, env, headers);
-  c.params.path = p;
+  c.params.action = p;
   return c;
 }
 function resp(status, data, headers = {}) {
@@ -55,9 +55,10 @@ test('unknown task and empty/oversized input are rejected', async () => {
 test('Gemini success path normalizes response and hides key', async () => {
   globalThis.fetch = async (url, init) => {
     calls.push(url);
-    if (url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    if (url.endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
     assert.equal(String(init.headers?.['content-type'] || '').includes('json'), true);
     assert.equal(JSON.stringify(init.body).includes('SECRET123'), false);
+    assert.equal(String(init.headers?.['x-goog-api-key'] || '') === 'SECRET123', true);
     return resp(200, { candidates: [{ content: { parts: [{ text: 'A clean draft.' }] } }], usageMetadata: { totalTokenCount: 12 } });
   };
   const r = await onRequest(pathCtx('generate', 'POST', { task: 'ai-writing', input: 'Write an email' }, { GEMINI_API_KEY: 'SECRET123' }));
@@ -75,7 +76,7 @@ test('429 is retried with backoff, then succeeds', async () => {
   let gen = 0;
   globalThis.fetch = async (url) => {
     calls.push(url);
-    if (url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    if (url.endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
     gen++;
     if (gen === 1) return resp(429, { error: 'rate limit' });
     return resp(200, { candidates: [{ content: { parts: [{ text: 'OK after retry' }] } }] });
@@ -89,7 +90,7 @@ test('429 is retried with backoff, then succeeds', async () => {
 test('Gemini 5xx falls back to compatible Groq provider', async () => {
   globalThis.fetch = async (url, init) => {
     calls.push(url);
-    if (url.includes('generativelanguage') && url.includes('/models?')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
+    if (url.includes('generativelanguage') && url.endsWith('/v1beta/models')) return resp(200, { models: [{ name: 'models/test-model', supportedGenerationMethods: ['generateContent'] }] });
     if (url.includes('generativelanguage')) return resp(500, { error: 'server error' });
     if (url.includes('groq') && url.includes('/models')) return resp(200, { data: [{ id: 'llama-3.1-8b-instant' }] });
     assert.equal(String(init.headers?.Authorization || '').startsWith('Bearer '), true);
@@ -103,7 +104,7 @@ test('Gemini 5xx falls back to compatible Groq provider', async () => {
   assert.equal(j.meta.fallbackUsed, true);
   assert.deepEqual(j.meta.failedProviders, ['gemini']);
   assert.equal(j.output, 'Groq answer');
-  assert.equal(calls.some((u) => String(u).includes('K1') && !String(u).includes('models?')), true);
+  assert.equal(String(calls.join(' ')).includes('K1'), false);
 });
 
 test('all providers failing => clear error, never a fake success', async () => {

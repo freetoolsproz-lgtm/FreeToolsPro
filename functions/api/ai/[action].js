@@ -153,8 +153,8 @@ const PROVIDERS = [
       const key = env.GEMINI_API_KEY;
       if (env.GEMINI_MODEL) return [env.GEMINI_MODEL]; // explicit account model wins
       const r = await withTimeout(
-        `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`,
-        { method: 'GET', headers: { accept: 'application/json' } },
+        'https://generativelanguage.googleapis.com/v1beta/models',
+        { method: 'GET', headers: { accept: 'application/json', 'x-goog-api-key': key } },
         this.timeoutMs,
       );
       if (!r.ok) throw new Error('gemini models list HTTP ' + r.status);
@@ -162,21 +162,21 @@ const PROVIDERS = [
       const models = (j.models || [])
         .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
         .map((m) => String(m.name || '').replace(/^models\//, ''))
-        .filter(Boolean);
+        .filter((n) => n && !/(image|embedding|veo|imagen|tts)/i.test(n));
       if (!models.length) throw new Error('no generateContent models for this account');
       return models;
     },
     async run(model, spec, text, env) {
       const key = env.GEMINI_API_KEY;
       const r = await withTimeout(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          headers: { 'content-type': 'application/json', accept: 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: spec.system }] },
             contents: [{ role: 'user', parts: [{ text }] }],
-            generationConfig: { maxOutputTokens: spec.maxOutput, temperature: 0.4 },
+            generationConfig: { maxOutputTokens: spec.maxOutput + 1024, temperature: 0.4 },
           }),
         },
         this.timeoutMs,
@@ -210,7 +210,7 @@ const PROVIDERS = [
       );
       if (!r.ok) throw new Error('groq models list HTTP ' + r.status);
       const j = await r.json();
-      const models = (j.data || []).map((m) => m.id).filter((id) => /llama|mixtral|gemma|qwen/i.test(id));
+      const models = (j.data || []).map((m) => m.id).filter((id) => id && !/(whisper|tts|guard|embed)/i.test(id));
       if (!models.length) throw new Error('no chat models for this account');
       return models;
     },
@@ -229,7 +229,7 @@ const PROVIDERS = [
               { role: 'system', content: spec.system },
               { role: 'user', content: text },
             ],
-            max_tokens: spec.maxOutput,
+            max_completion_tokens: spec.maxOutput,
             temperature: 0.4,
           }),
         },
@@ -402,7 +402,7 @@ export async function onRequest(context) {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: cors });
   }
-  const sub = Array.isArray(params?.path) ? params.path.join('/') : (params?.path || '');
+  const sub = params?.action || (Array.isArray(params?.path) ? params.path.join('/') : (params?.path || ''));
   const path = String(sub || '').replace(/^\/+/, '');
 
   if (request.method === 'GET' && path === 'health') return handleHealth(request, env);

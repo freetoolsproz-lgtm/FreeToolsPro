@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;bord
       if(r.error) throw r.error;
       var em=(r.data.session.user.email||'').toLowerCase();
       if(em!=='freetoolsproz@gmail.com') throw new Error('Not an admin account.');
-      token=r.data.session.access_token; client=sb;
+      token=r.data.session.access_token; client=sb; window.supabaseAuthToken=token;
       $('loginCard').hidden=true; $('dataCard').hidden=false; load();
     }catch(e){ $('lmsg').className='msg err'; $('lmsg').textContent=e.message||'Sign-in failed.'; }
   };
