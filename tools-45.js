@@ -236,14 +236,22 @@ function setupTzMeeting(o){
     el.textContent = fmt(tzA, t1) + ' (in ' + tzA + ') · ' + fmt(tzB, t1) + ' (in ' + tzB + ')';
   });
 }
-setupSmCheck(proTool('social-media-image-size-checker'));
-setupIgCaption(proTool('instagram-caption-formatter'));
-setupHashtag(proTool('hashtag-counter'));
-setupDupFinder(proTool('duplicate-text-finder'));
-setupLbr(proTool('line-break-remover'));
-setupReadingTime(proTool('reading-time-calculator'));
-setupWordFreq(proTool('word-frequency-counter'));
-setupTzMeeting(proTool('time-zone-meeting-planner'));
+var o = proTool('social-media-image-size-checker');
+if (o) setupSmCheck(o);
+var o = proTool('instagram-caption-formatter');
+if (o) setupIgCaption(o);
+var o = proTool('hashtag-counter');
+if (o) setupHashtag(o);
+var o = proTool('duplicate-text-finder');
+if (o) setupDupFinder(o);
+var o = proTool('line-break-remover');
+if (o) setupLbr(o);
+var o = proTool('reading-time-calculator');
+if (o) setupReadingTime(o);
+var o = proTool('word-frequency-counter');
+if (o) setupWordFreq(o);
+var o = proTool('time-zone-meeting-planner');
+if (o) setupTzMeeting(o);
 
 /* ---------------- file / async tools ---------------- */
 function setupSvgToPng(o){
@@ -395,14 +403,22 @@ function setupYtThumbnail(o){
     }).catch(function (e) { console.error(e); toast(t('error.generic') + ': ' + e.message, 'err'); });
   });
 }
-try { setupSvgToPng(proTool('svg-to-png')); } catch (e) { console.error('setup svg-to-png failed:', e); }
-try { setupWebpToPng(proTool('webp-to-png')); } catch (e) { console.error('setup webp-to-png failed:', e); }
-try { setupImgColorReplace(proTool('image-color-replacement')); } catch (e) { console.error('setup image-color-replacement failed:', e); }
-try { setupImageDpi(proTool('image-dpi-changer')); } catch (e) { console.error('setup image-dpi-changer failed:', e); }
-try { setupHeicToJpg(proTool('heic-to-jpg')); } catch (e) { console.error('setup heic-to-jpg failed:', e); }
-try { setupPdfToGray(proTool('pdf-to-grayscale')); } catch (e) { console.error('setup pdf-to-grayscale failed:', e); }
-try { setupImageToExcel(proTool('image-to-excel')); } catch (e) { console.error('setup image-to-excel failed:', e); }
-try { setupYtThumbnail(proTool('youtube-thumbnail-resizer')); } catch (e) { console.error('setup youtube-thumbnail-resizer failed:', e); }
+var o = proTool('svg-to-png');
+if (o) { try { setupSvgToPng(o); } catch (e) { console.error('setup svg-to-png failed:', e); } }
+var o = proTool('webp-to-png');
+if (o) { try { setupWebpToPng(o); } catch (e) { console.error('setup webp-to-png failed:', e); } }
+var o = proTool('image-color-replacement');
+if (o) { try { setupImgColorReplace(o); } catch (e) { console.error('setup image-color-replacement failed:', e); } }
+var o = proTool('image-dpi-changer');
+if (o) { try { setupImageDpi(o); } catch (e) { console.error('setup image-dpi-changer failed:', e); } }
+var o = proTool('heic-to-jpg');
+if (o) { try { setupHeicToJpg(o); } catch (e) { console.error('setup heic-to-jpg failed:', e); } }
+var o = proTool('pdf-to-grayscale');
+if (o) { try { setupPdfToGray(o); } catch (e) { console.error('setup pdf-to-grayscale failed:', e); } }
+var o = proTool('image-to-excel');
+if (o) { try { setupImageToExcel(o); } catch (e) { console.error('setup image-to-excel failed:', e); } }
+var o = proTool('youtube-thumbnail-resizer');
+if (o) { try { setupYtThumbnail(o); } catch (e) { console.error('setup youtube-thumbnail-resizer failed:', e); } }
 
 /* ---------------- DNS / IP lookup (network tools) ---------------- */
 function dohQuery(name, type){
@@ -451,8 +467,10 @@ function setupIpLookup(o){
   el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(run, 500); });
   run();
 }
-try { setupDnsLookup(proTool('dns-lookup')); } catch (e) { console.error('dns setup failed:', e); }
-try { setupIpLookup(proTool('ip-lookup')); } catch (e) { console.error('ip setup failed:', e); }
+var o = proTool('dns-lookup');
+if (o) { try { setupDnsLookup(o); } catch (e) { console.error('dns setup failed:', e); } }
+var o = proTool('ip-lookup');
+if (o) { try { setupIpLookup(o); } catch (e) { console.error('ip setup failed:', e); } }
 
 /* ===================== NEW TOOLS (10 professional tools) ===================== */
 function xmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -630,7 +648,8 @@ function setupCurrency(o){
   fromEl.addEventListener('change',load);
   o.root.querySelector('[data-cc-swap]').addEventListener('click',()=>{ const t=fromEl.value; fromEl.value=toEl.value; toEl.value=t; load(); });
   o.root.querySelector('[data-cc-refresh]').addEventListener('click',load);
-  load();
+  // Only fetch live rates when this tool's own page is active.
+  if (location.pathname.indexOf(o.cfg.id) !== -1) load();
 }
 
 /* 6. Scientific calculator — safe recursive-descent evaluator (no eval) */
@@ -966,16 +985,26 @@ function setupPhotoEditor(o){
   });
 }
 /* registrations for the 10 new tools */
-try { setupPdfToWord(proTool('pdf-to-word')); } catch (e) { console.error('setup pdf-to-word failed:', e); }
-try { setupWordToPdf(proTool('word-to-pdf')); } catch (e) { console.error('setup word-to-pdf failed:', e); }
-try { setupPdfToJpg(proTool('pdf-to-jpg')); } catch (e) { console.error('setup pdf-to-jpg failed:', e); }
-try { setupMp4ToMp3(proTool('mp4-to-mp3')); } catch (e) { console.error('setup mp4-to-mp3 failed:', e); }
-try { setupCurrency(proTool('currency-converter')); } catch (e) { console.error('setup currency-converter failed:', e); }
-try { setupSciCalc(proTool('scientific-calculator')); } catch (e) { console.error('setup scientific-calculator failed:', e); }
-try { setupQrScan(proTool('qr-scanner')); } catch (e) { console.error('setup qr-scanner failed:', e); }
-try { setupSpeedTest(proTool('speed-test')); } catch (e) { console.error('setup speed-test failed:', e); }
-try { setupIncomeTax(proTool('income-tax')); } catch (e) { console.error('setup income-tax failed:', e); }
-try { setupPhotoEditor(proTool('photo-editor')); } catch (e) { console.error('setup photo-editor failed:', e); }
+var o = proTool('pdf-to-word');
+if (o) { try { setupPdfToWord(o); } catch (e) { console.error('setup pdf-to-word failed:', e); } }
+var o = proTool('word-to-pdf');
+if (o) { try { setupWordToPdf(o); } catch (e) { console.error('setup word-to-pdf failed:', e); } }
+var o = proTool('pdf-to-jpg');
+if (o) { try { setupPdfToJpg(o); } catch (e) { console.error('setup pdf-to-jpg failed:', e); } }
+var o = proTool('mp4-to-mp3');
+if (o) { try { setupMp4ToMp3(o); } catch (e) { console.error('setup mp4-to-mp3 failed:', e); } }
+var o = proTool('currency-converter');
+if (o) { try { setupCurrency(o); } catch (e) { console.error('setup currency-converter failed:', e); } }
+var o = proTool('scientific-calculator');
+if (o) { try { setupSciCalc(o); } catch (e) { console.error('setup scientific-calculator failed:', e); } }
+var o = proTool('qr-scanner');
+if (o) { try { setupQrScan(o); } catch (e) { console.error('setup qr-scanner failed:', e); } }
+var o = proTool('speed-test');
+if (o) { try { setupSpeedTest(o); } catch (e) { console.error('setup speed-test failed:', e); } }
+var o = proTool('income-tax');
+if (o) { try { setupIncomeTax(o); } catch (e) { console.error('setup income-tax failed:', e); } }
+var o = proTool('photo-editor');
+if (o) { try { setupPhotoEditor(o); } catch (e) { console.error('setup photo-editor failed:', e); } }
 
 /* ===================== AI TOOLS (Phase 6) ===================== */
 /* Honest implementations: extractive summarizer, rule-based grammar,
@@ -1258,11 +1287,19 @@ function setupAiResume(o){
   });
 }
 /* registrations for AI tools */
-try { setupAiWriter(proTool('ai-writing-assistant')); } catch (e) { console.error('setup ai-writing-assistant failed:', e); }
-try { setupAiSummarizer(proTool('ai-summarizer')); } catch (e) { console.error('setup ai-summarizer failed:', e); }
-try { setupAiTranslator(proTool('ai-translator')); } catch (e) { console.error('setup ai-translator failed:', e); }
-try { setupAiGrammar(proTool('ai-grammar-checker')); } catch (e) { console.error('setup ai-grammar-checker failed:', e); }
-try { setupAiRewriter(proTool('ai-content-rewriter')); } catch (e) { console.error('setup ai-content-rewriter failed:', e); }
-try { setupAiImageGen(proTool('ai-image-generator')); } catch (e) { console.error('setup ai-image-generator failed:', e); }
-try { setupAiLogo(proTool('ai-logo-generator')); } catch (e) { console.error('setup ai-logo-generator failed:', e); }
-try { setupAiResume(proTool('ai-resume-assistant')); } catch (e) { console.error('setup ai-resume-assistant failed:', e); }
+var o = proTool('ai-writing-assistant');
+if (o) { try { setupAiWriter(o); } catch (e) { console.error('setup ai-writing-assistant failed:', e); } }
+var o = proTool('ai-summarizer');
+if (o) { try { setupAiSummarizer(o); } catch (e) { console.error('setup ai-summarizer failed:', e); } }
+var o = proTool('ai-translator');
+if (o) { try { setupAiTranslator(o); } catch (e) { console.error('setup ai-translator failed:', e); } }
+var o = proTool('ai-grammar-checker');
+if (o) { try { setupAiGrammar(o); } catch (e) { console.error('setup ai-grammar-checker failed:', e); } }
+var o = proTool('ai-content-rewriter');
+if (o) { try { setupAiRewriter(o); } catch (e) { console.error('setup ai-content-rewriter failed:', e); } }
+var o = proTool('ai-image-generator');
+if (o) { try { setupAiImageGen(o); } catch (e) { console.error('setup ai-image-generator failed:', e); } }
+var o = proTool('ai-logo-generator');
+if (o) { try { setupAiLogo(o); } catch (e) { console.error('setup ai-logo-generator failed:', e); } }
+var o = proTool('ai-resume-assistant');
+if (o) { try { setupAiResume(o); } catch (e) { console.error('setup ai-resume-assistant failed:', e); } }

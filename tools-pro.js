@@ -196,6 +196,7 @@ Object.keys(PRO_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lan
 /* -------------------------- Shared helpers -------------------------------- */
 function proTool(id) {
   const root = document.getElementById('panel-' + id);
+  if (!root) return null;
   const o = {
     cfg: { id }, root, items: [],
     opt(n) { return root.querySelector('[data-opt="' + n + '"]'); },
@@ -853,15 +854,16 @@ function initProTools() {
   tools.push(bw); bw.syncSegments(); bw.renderList(); bw.renderOutput();
 
   // Custom tools
-  const mk = proTool('device-mockup'); setupMockup(mk);
-  setupQuote(proTool('quote-card'));
-  const pal = proTool('palette-extractor');
-  pal.process = procPalette;
-  pal.clear = function () { this.root.querySelector('[data-palette-box]').hidden = true; this.root.querySelector('[data-palette-grid]').innerHTML = ''; };
-  setupSignature(proTool('signature-pad'));
-  setupInvoice(proTool('invoice-generator'));
-  setupMarkdown(proTool('markdown-pdf'));
-  setupJson(proTool('json-tools'));
-  setupRegex(proTool('regex-tester'));
-  setupJwt(proTool('jwt-hash'));
+  const mk = proTool('device-mockup'); if (mk) setupMockup(mk);
+  const quote = proTool('quote-card'); if (quote) setupQuote(quote);
+  const pal = proTool('palette-extractor'); if (pal) {
+    pal.process = procPalette;
+    pal.clear = function () { this.root.querySelector('[data-palette-box]').hidden = true; this.root.querySelector('[data-palette-grid]').innerHTML = ''; };
+  }
+  const sig = proTool('signature-pad'); if (sig) setupSignature(sig);
+  const inv = proTool('invoice-generator'); if (inv) setupInvoice(inv);
+  const md = proTool('markdown-pdf'); if (md) setupMarkdown(md);
+  const jt = proTool('json-tools'); if (jt) setupJson(jt);
+  const rx = proTool('regex-tester'); if (rx) setupRegex(rx);
+  const jwt = proTool('jwt-hash'); if (jwt) setupJwt(jwt);
 }

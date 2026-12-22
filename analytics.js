@@ -94,7 +94,6 @@
 
   function start() {
     trackVisit();
-    window.addEventListener('hashchange', trackVisit);
   }
 
   if (document.readyState === 'loading') {

@@ -1930,6 +1930,8 @@ function countryLookup(country) {
 function detectCountryLang() {
   if (manualLang() || cachedAutoLang()) return;
   if (typeof fetch !== 'function') return;
+  if (window.__ftpCountryLookupDone) return;
+  window.__ftpCountryLookupDone = true;
   const tryCountry = (country) => {
     const code = countryLookup(country);
     if (!code) return false;

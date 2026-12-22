@@ -2,13 +2,18 @@
  * FreeToolsPro — Playwright browser smoke test (manual trigger only).
  *
  * Starts a local static server for the repo root, then opens a batch of
- * tool pages (10-15) and records:
+ * tool pages and records:
  *   - console errors
  *   - uncaught page errors
  *   - failed network responses (status >= 400)
  *   - request failures
- *   - first button click (text before/after)
+ *   - first button (with visible text) click: button text + page text change
  *   - horizontal overflow at 375px viewport
+ *
+ * Usage:
+ *   node tests/browser-test.mjs                # default batch (12 AI/utility tools)
+ *   node tests/browser-test.mjs --batch=nonai # non-AI tools (pdf-to-word, word-to-pdf, pdf-to-jpg, mp4-to-mp3, currency-converter, scientific-calculator, qr-scanner, speed-test, income-tax, photo-editor)
+ *   node tests/browser-test.mjs --tools=a,b,c  # custom list
  *
  * Output: a JSON report on stdout.
  */
@@ -21,11 +26,17 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-// Batch of tool pages (10-15)
-const TOOLS = [
+// Default batch (12 tools)
+const DEFAULT_TOOLS = [
   'age-date', 'agreement-generator', 'ai-content-rewriter', 'ai-grammar-checker',
   'ai-image-generator', 'ai-logo-generator', 'ai-resume-assistant', 'ai-summarizer',
   'ai-translator', 'ai-writing-assistant', 'aspect-dpi', 'attendance-calculator'
+];
+
+// Non-AI batch (10 tools)
+const NON_AI_TOOLS = [
+  'pdf-to-word', 'word-to-pdf', 'pdf-to-jpg', 'mp4-to-mp3', 'currency-converter',
+  'scientific-calculator', 'qr-scanner', 'speed-test', 'income-tax', 'photo-editor'
 ];
 
 const MIME = {
@@ -75,6 +86,7 @@ async function testTool(page, base, toolName) {
     failedResponses: [],
     requestFailures: [],
     buttonClick: null,
+    pageTextChanged: null,
     mobileOverflow: null
   };
 
@@ -85,14 +97,16 @@ async function testTool(page, base, toolName) {
 
   await page.goto(url, { waitUntil: 'load', timeout: 15000 });
 
-  // First button click
-  const btn = page.locator('button').first();
+  // Find the first button that has visible text
+  const btn = page.locator('button:visible').filter({ hasText: /.+/ }).first();
   if (await btn.count()) {
-    const before = (await btn.textContent())?.trim();
+    const beforeText = (await page.evaluate(() => document.body.innerText)) || '';
+    const beforeBtn = (await btn.textContent())?.trim();
     await btn.click();
     await page.waitForTimeout(500);
-    const after = (await btn.textContent())?.trim();
-    data.buttonClick = { before, after };
+    const afterText = (await page.evaluate(() => document.body.innerText)) || '';
+    const afterBtn = (await btn.textContent())?.trim();
+    data.buttonClick = { before: beforeBtn, after: afterBtn, textChanged: beforeText !== afterText };
   }
 
   // 375px mobile layout check
@@ -104,6 +118,14 @@ async function testTool(page, base, toolName) {
   });
 
   return data;
+}
+
+// Parse CLI args
+let TOOLS = DEFAULT_TOOLS;
+if (process.argv.includes('--batch=nonai')) TOOLS = NON_AI_TOOLS;
+else if (process.argv.includes('--tools=')) {
+  const idx = process.argv.indexOf('--tools=');
+  TOOLS = process.argv[idx].split('=')[1].split(',');
 }
 
 const browser = await chromium.launch();
@@ -131,7 +153,14 @@ const summary = {
   toolsWithPageErrors: results.filter((r) => r.pageErrors && r.pageErrors.length > 0).length,
   toolsWithFailedResponses: results.filter((r) => r.failedResponses && r.failedResponses.length > 0).length,
   toolsWithRequestFailures: results.filter((r) => r.requestFailures && r.requestFailures.length > 0).length,
-  toolsWithMobileOverflow: results.filter((r) => r.mobileOverflow === true).length
+  toolsWithMobileOverflow: results.filter((r) => r.mobileOverflow === true).length,
+  toolsWithButtonClick: results.filter((r) => r.buttonClick && r.buttonClick.before !== '').length
 };
 
-console.log(JSON.stringify({ summary, results }, null, 2));
+const report = {
+  summary,
+  note: 'Local static server: /api/ai/* endpoints are not available (Cloudflare Pages Function not deployed); AI tools will report honest failures.',
+  results
+};
+
+console.log(JSON.stringify(report, null, 2));
