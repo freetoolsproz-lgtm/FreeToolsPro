@@ -357,7 +357,7 @@ async function setupBgRemove(o) {
     if (!img || !file) throw new Error(t('error.noFiles'));
     const c = o.root.querySelector('[data-bgr-canvas]');
     wProgress(o, 15, t('wasm.loading'));
-    let removed = false;
+    let removed = false, aiError = '';
     try {
       const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
       const fn = mod.removeBackground || (mod.default && mod.default.removeBackground);
@@ -365,6 +365,7 @@ async function setupBgRemove(o) {
         // Model weights come from staticimgly.com (now allowed in CSP connect-src).
         const blob = await fn(file, {
           publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+          model: 'small', // ~44 MB quantized isnet (mobile-friendly)
           device: 'cpu',
           output: { format: 'image/png', quality: 0.9 },
           progress: (key, cur, total) => {
@@ -378,19 +379,34 @@ async function setupBgRemove(o) {
         o.root.querySelector('[data-bgr-notice]').hidden = true;
         removed = true;
       }
-    } catch (e) { /* fallback below */ }
+    } catch (e) { aiError = (e && e.message) || 'model failed to load'; console.warn('[bg-remove] AI model failed:', aiError); }
     if (!removed) {
-      // Smart solid-background fallback: remove pixels close to the corner color.
+      // Conservative plain-background fallback: flood-fill from the border,
+      // stopping at strong colour edges (subject outlines / clothing texture)
+      // so white subjects against white walls are not erased.
       const W = Math.min(900, img.naturalWidth), H = Math.round(W * img.naturalHeight / img.naturalWidth);
       c.width = W; c.height = H;
       const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, W, H);
       const d = ctx.getImageData(0, 0, W, H);
-      const px = d.data, tol = 46, tol2 = tol * tol * 3;
+      const px = d.data, tol = 34, tol2 = tol * tol * 3, EDGE2 = 42 * 42 * 3;
+      const edge = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = y * W + x, p = i * 4;
+          let m = 0;
+          if (x + 1 < W) { const q = p + 4; const dd = (px[p]-px[q])**2 + (px[p+1]-px[q+1])**2 + (px[p+2]-px[q+2])**2; if (dd > m) m = dd; }
+          if (y + 1 < H) { const q = p + W * 4; const dd = (px[p]-px[q])**2 + (px[p+1]-px[q+1])**2 + (px[p+2]-px[q+2])**2; if (dd > m) m = dd; }
+          if (m > EDGE2) edge[i] = 1;
+        }
+      }
       const seen = new Uint8Array(W * H);
       const queue = new Int32Array(W * H * 2); let qh = 0, qt = 0;
-      function push(idx, r, g, b) { if (seen[idx]) return; seen[idx] = 1; if (qt + 1 < queue.length) { queue[qt++] = idx; queue[qt++] = (r << 16) | (g << 8) | b; } }
-      // Seed from every border pixel — works for plain and gently shaded backgrounds,
-      // unlike the old single-corner colour trick.
+      function push(idx, r, g, b) {
+        if (seen[idx] || edge[idx]) return;
+        seen[idx] = 1;
+        if (qt + 1 < queue.length) { queue[qt++] = idx; queue[qt++] = (r << 16) | (g << 8) | b; }
+      }
+      // Seed only from plain border pixels (never from an edge).
       for (let x = 0; x < W; x++) { for (const y of [0, H - 1]) { const i = y * W + x; push(i, px[i*4], px[i*4+1], px[i*4+2]); } }
       for (let y = 1; y < H - 1; y++) { for (const x of [0, W - 1]) { const i = y * W + x; push(i, px[i*4], px[i*4+1], px[i*4+2]); } }
       while (qh < qt) {
@@ -400,17 +416,22 @@ async function setupBgRemove(o) {
         const dr = px[idx*4] - r, dg = px[idx*4+1] - g, db = px[idx*4+2] - b;
         if (dr*dr + dg*dg + db*db > tol2) continue;
         px[idx*4+3] = 0;
-        if (x > 0) push(idx - 1, r, g, b);
-        if (x < W - 1) push(idx + 1, r, g, b);
-        if (y > 0) push(idx - W, r, g, b);
-        if (y < H - 1) push(idx + W, r, g, b);
+        if (x > 0 && !edge[idx - 1]) push(idx - 1, r, g, b);
+        if (x < W - 1 && !edge[idx + 1]) push(idx + 1, r, g, b);
+        if (y > 0 && !edge[idx - W]) push(idx - W, r, g, b);
+        if (y < H - 1 && !edge[idx + W]) push(idx + W, r, g, b);
       }
-      ctx.putImageData(d, 0, 0);
+      // Safety guard: if the fallback removed almost the entire image,
+      // restore the original rather than destroy the user's photo.
+      let cleared = 0;
+      for (let i = 3; i < px.length; i += 4) if (px[i] === 0) cleared++;
+      if (cleared > W * H * 0.85) ctx.drawImage(img, 0, 0, W, H);
+      else ctx.putImageData(d, 0, 0);
       // No checkerboard illusion when the AI model could not run.
       o.root.querySelector('[data-bgr-preview]').classList.remove('checker');
       const note = o.root.querySelector('[data-bgr-notice]');
       note.hidden = false;
-      note.textContent = t('bgr.fallback') + ' Works best on plain backgrounds.';
+      note.textContent = t('bgr.fallback') + (aiError ? ' (' + String(aiError).slice(0, 90) + ')' : '') + ' Works best on plain backgrounds.';
     }
     wProgress(o, 100, t('wasm.done'));
     o.root.querySelector('[data-bgr-dl]').hidden = false;
